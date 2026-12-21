@@ -4,5 +4,5 @@ import { NEWS_ARCHIVE } from "@/data/subpagesData";
 
 export default function WorldClimbingNewsPage() {
   const journalStories = NEWS_ARCHIVE.filter((n) => n.category !== "CONVERSATIONS");
-  return <NewsArchiveView bannerTitle="KOOHII STORIES" items={journalStories} />;
+  return <NewsArchiveView bannerTitle="JAVANICA STORIES" items={journalStories} />;
 }

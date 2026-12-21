@@ -8,7 +8,6 @@ import { ArchiveVideoItem, VIDEOS_ARCHIVE } from "@/data/subpagesData";
 
 export default function VideosArchivePage() {
   const [activeVideo, setActiveVideo] = useState<ArchiveVideoItem | null>(null);
-  const [page, setPage] = useState(1);
 
   const featured = VIDEOS_ARCHIVE[0];
   const topRightFour = VIDEOS_ARCHIVE.slice(1, 5);
@@ -17,8 +16,8 @@ export default function VideosArchivePage() {
   return (
     <div className="bg-white">
       <SubpageBanner
-        title="BREW FILMS & VIDEOS"
-        subtitle="EXTRACTION GUIDES · TEA RITUALS · ROASTERY STORIES"
+        title="INSIDE THE ROASTERY"
+        subtitle="ROASTING PROFILES · WEST JAVA ORIGINS · JL. BKR 155 BANDUNG"
         theme="silver"
       />
 
@@ -146,28 +145,6 @@ export default function VideosArchivePage() {
                 </article>
               );
             })}
-          </div>
-
-          <div className="mt-12 flex items-center justify-center gap-6">
-            {page > 1 && (
-              <button
-                type="button"
-                onClick={() => setPage((p) => p - 1)}
-                className="text-[16px] font-bold uppercase tracking-wider text-[#2d7a4f] hover:text-[#ff6002] cursor-pointer"
-              >
-                &larr; previous
-              </button>
-            )}
-            <span className="text-sm font-semibold text-[#767d78]">Page {page} of 2</span>
-            {page < 2 && (
-              <button
-                type="button"
-                onClick={() => setPage((p) => p + 1)}
-                className="text-[16px] font-bold uppercase tracking-wider text-[#2d7a4f] hover:text-[#ff6002] cursor-pointer"
-              >
-                next &rarr;
-              </button>
-            )}
           </div>
         </div>
       </section>

@@ -3,5 +3,5 @@ import { NewsArchiveView } from "@/components/NewsArchiveView";
 import { NEWS_ARCHIVE } from "@/data/subpagesData";
 
 export default function JournalPage() {
-  return <NewsArchiveView bannerTitle="KOOHII JOURNAL" items={NEWS_ARCHIVE} />;
+  return <NewsArchiveView bannerTitle="ROASTERY JOURNAL" items={NEWS_ARCHIVE} />;
 }
