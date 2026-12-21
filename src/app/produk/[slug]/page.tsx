@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getBeanBySlug, ROASTERY_BEANS } from "@/data/javanicaContent";
 import { BeanDetailClient } from "@/components/BeanDetailClient";
+import { SITE_URL } from "@/lib/metaPixel";
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
@@ -16,11 +17,29 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const { slug } = await params;
   const bean = getBeanBySlug(slug);
   if (!bean) {
-    return { title: "Produk Tidak Ditemukan — Javanica Coffee & Roastery" };
+    return { title: "Produk Tidak Ditemukan" };
   }
+  const title = `${bean.name} (${bean.category})`;
+  const description = `${bean.subtitle}. ${bean.description} Tasting notes: ${bean.tastingNotes.join(", ")}.`;
+  const url = `${SITE_URL}/produk/${bean.slug}`;
+
   return {
-    title: `${bean.name} (${bean.category}) — Javanica Coffee & Roastery Bandung`,
-    description: `${bean.subtitle}. ${bean.description} Tasting notes: ${bean.tastingNotes.join(", ")}.`,
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "website",
+      url,
+      title: `${title} — Javanica Coffee & Roastery`,
+      description,
+      images: [{ url: bean.image, alt: bean.name }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} — Javanica Coffee & Roastery`,
+      description,
+      images: [bean.image],
+    },
   };
 }
 
