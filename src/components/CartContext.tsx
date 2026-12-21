@@ -1,0 +1,88 @@
+"use client";
+
+import React, { createContext, useContext, useMemo, useState } from "react";
+
+export interface BagItem {
+  id: string;
+  name: string;
+  price: number;
+  image: string;
+  variant?: string;
+  qty: number;
+}
+
+interface CartContextValue {
+  items: BagItem[];
+  isOpen: boolean;
+  totalCount: number;
+  subtotal: number;
+  openBag: () => void;
+  closeBag: () => void;
+  addItem: (item: Omit<BagItem, "qty">) => void;
+  updateQty: (id: string, variant: string | undefined, delta: number) => void;
+  removeItem: (id: string, variant?: string) => void;
+  clearBag: () => void;
+}
+
+const CartContext = createContext<CartContextValue | null>(null);
+
+export function CartProvider({ children }: { children: React.ReactNode }) {
+  const [items, setItems] = useState<BagItem[]>([]);
+  const [isOpen, setIsOpen] = useState(false);
+
+  const addItem = (incoming: Omit<BagItem, "qty">) => {
+    setItems((prev) => {
+      const idx = prev.findIndex(
+        (i) => i.id === incoming.id && i.variant === incoming.variant
+      );
+      if (idx >= 0) {
+        const next = [...prev];
+        next[idx] = { ...next[idx], qty: next[idx].qty + 1 };
+        return next;
+      }
+      return [...prev, { ...incoming, qty: 1 }];
+    });
+    setIsOpen(true);
+  };
+
+  const updateQty = (id: string, variant: string | undefined, delta: number) => {
+    setItems((prev) =>
+      prev
+        .map((i) =>
+          i.id === id && i.variant === variant ? { ...i, qty: i.qty + delta } : i
+        )
+        .filter((i) => i.qty > 0)
+    );
+  };
+
+  const removeItem = (id: string, variant?: string) => {
+    setItems((prev) => prev.filter((i) => !(i.id === id && i.variant === variant)));
+  };
+
+  const clearBag = () => setItems([]);
+
+  const value = useMemo<CartContextValue>(() => {
+    const totalCount = items.reduce((sum, i) => sum + i.qty, 0);
+    const subtotal = items.reduce((sum, i) => sum + i.price * i.qty, 0);
+    return {
+      items,
+      isOpen,
+      totalCount,
+      subtotal,
+      openBag: () => setIsOpen(true),
+      closeBag: () => setIsOpen(false),
+      addItem,
+      updateQty,
+      removeItem,
+      clearBag,
+    };
+  }, [items, isOpen]);
+
+  return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
+}
+
+export function useCart() {
+  const ctx = useContext(CartContext);
+  if (!ctx) throw new Error("useCart must be used within CartProvider");
+  return ctx;
+}

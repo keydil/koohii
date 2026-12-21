@@ -3,21 +3,22 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, Search, X } from "lucide-react";
+import { ChevronDown, Menu, Search, ShoppingBag, X } from "lucide-react";
 import { BrandMark } from "./BrandMark";
-import { NAV_ITEMS, NavItem } from "@/data/siteContent";
+import { FNB_NAV_ITEMS, NavEntry } from "@/data/fnbContent";
+import { useCart } from "./CartContext";
 
-function isNavItemActive(item: NavItem, pathname: string): boolean {
+function isNavItemActive(item: NavEntry, pathname: string): boolean {
   if (item.href && pathname === item.href) return true;
-  if (item.href === "/rankings/world" && pathname.startsWith("/rankings")) return true;
   if (item.dropdown) {
-    return item.dropdown.some((sub) => pathname === sub.href);
+    return item.dropdown.some((sub) => pathname === sub.href.split("#")[0]);
   }
   return false;
 }
 
 export function Header() {
   const pathname = usePathname();
+  const { totalCount, openBag } = useCart();
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileAccordion, setMobileAccordion] = useState<string | null>(null);
@@ -52,14 +53,14 @@ export function Header() {
     <>
       <header className="fixed top-0 left-0 right-0 z-50 h-[76px] lg:h-[100px] bg-[#0e291e] text-white flex items-center shadow-[0_2px_14px_rgba(10,31,22,0.34)] border-b border-white/5">
         <div ref={navRef} className="wc-container flex items-center justify-between gap-4">
-          {/* Left: Logo + Primary Nav */}
-          <div className="flex items-center gap-4 xl:gap-7">
-            <Link href="/" className="mr-2 shrink-0" aria-label="KOOHII Coffee & Tea Homepage">
+          {/* Left: Logo + F&B Primary Nav */}
+          <div className="flex items-center gap-4 xl:gap-6">
+            <Link href="/" className="mr-2 shrink-0" aria-label="Homepage">
               <BrandMark size="header" />
             </Link>
 
             <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-3 xl:gap-5">
-              {NAV_ITEMS.map((item) => {
+              {FNB_NAV_ITEMS.map((item) => {
                 const isOpen = openDropdown === item.label;
                 const isActive = isNavItemActive(item, pathname);
 
@@ -76,7 +77,7 @@ export function Header() {
                         onClick={() => setOpenDropdown(isOpen ? null : item.label)}
                         aria-expanded={isOpen}
                         className={[
-                          "relative inline-flex items-center gap-1 py-2 text-[15px] xl:text-[18px] 2xl:text-[19px]",
+                          "relative inline-flex items-center gap-1 py-2 text-[14px] xl:text-[17px] 2xl:text-[18px]",
                           "font-semibold uppercase leading-[40px] tracking-[0.6px] transition-colors cursor-pointer whitespace-nowrap",
                           isOpen ? "text-[#ff6002]" : "text-white hover:text-[#ff7f33]",
                         ].join(" ")}
@@ -90,10 +91,10 @@ export function Header() {
                         )}
                       </button>
 
-                      {/* Skewed -11deg Tea-Leaf Forest Dropdown */}
+                      {/* Skewed -11deg Deep Tea-Leaf Dropdown */}
                       {isOpen && (
                         <div className="absolute top-full -left-4 pt-0 z-50">
-                          <div className="min-w-[235px] p-6 bg-[#0e291e] -skew-x-[11deg] origin-top flex flex-col gap-3 shadow-2xl border-t-2 border-[#ff6002]">
+                          <div className="min-w-[240px] p-6 bg-[#0e291e] -skew-x-[11deg] origin-top flex flex-col gap-3 shadow-2xl border-t-2 border-[#ff6002]">
                             {item.dropdown.map((sub) => {
                               const subActive = pathname === sub.href;
                               return (
@@ -102,7 +103,7 @@ export function Header() {
                                   href={sub.href}
                                   onClick={() => setOpenDropdown(null)}
                                   className={[
-                                    "skew-x-[11deg] text-[17px] xl:text-[18px] font-medium italic uppercase leading-[24px] tracking-[0.03em] transition-colors whitespace-nowrap",
+                                    "skew-x-[11deg] text-[16px] xl:text-[17px] font-medium italic uppercase leading-[24px] tracking-[0.03em] transition-colors whitespace-nowrap",
                                     subActive
                                       ? "text-[#ff6002]"
                                       : "text-[#f5efe4] hover:text-[#ff7f33]",
@@ -124,7 +125,7 @@ export function Header() {
                     key={item.label}
                     href={item.href || "/"}
                     className={[
-                      "relative py-2 text-[15px] xl:text-[18px] 2xl:text-[19px] font-semibold uppercase leading-[40px] tracking-[0.6px] transition-colors whitespace-nowrap",
+                      "relative py-2 text-[14px] xl:text-[17px] 2xl:text-[18px] font-semibold uppercase leading-[40px] tracking-[0.6px] transition-colors whitespace-nowrap",
                       isActive ? "text-[#ff7f33]" : "text-white hover:text-[#ff7f33]",
                     ].join(" ")}
                   >
@@ -141,21 +142,35 @@ export function Header() {
             </nav>
           </div>
 
-          {/* Right: Search Route Link + Mobile Hamburger */}
-          <div className="flex items-center gap-4">
+          {/* Right: Search + Order Bag Trigger + Mobile Hamburger */}
+          <div className="flex items-center gap-3 sm:gap-5">
             <Link
               href="/search"
               className={[
-                "inline-flex items-center gap-2 text-[16px] xl:text-[18px] font-semibold uppercase tracking-[0.6px] transition-colors",
+                "inline-flex items-center gap-1.5 text-[15px] font-semibold uppercase tracking-[0.5px] transition-colors",
                 pathname === "/search"
                   ? "text-[#ff6002]"
-                  : "text-white hover:text-[#ff7f33]",
+                  : "text-white/90 hover:text-[#ff7f33]",
               ].join(" ")}
-              aria-label="Search Koohii"
+              aria-label="Search menu and outlets"
             >
               <Search className="w-5 h-5" strokeWidth={2.2} />
-              <span className="hidden sm:inline">SEARCH</span>
             </Link>
+
+            <button
+              type="button"
+              onClick={openBag}
+              aria-label="Open order bag"
+              className="relative inline-flex items-center gap-2 py-2 px-4 before:content-[''] before:absolute before:inset-0 before:-skew-x-12 before:bg-[#ff6002] hover:before:bg-[#ff7f33] before:transition-colors text-white font-semibold uppercase text-[13px] xl:text-[15px] tracking-[0.05em] cursor-pointer"
+            >
+              <ShoppingBag className="w-4 h-4 relative z-10" strokeWidth={2.3} />
+              <span className="relative z-10 hidden sm:inline">ORDER</span>
+              {totalCount > 0 && (
+                <span className="relative z-10 ml-0.5 px-1.5 py-0.5 text-[11px] leading-none rounded-full bg-[#0e291e] text-[#ff7f33] font-bold">
+                  {totalCount}
+                </span>
+              )}
+            </button>
 
             <button
               type="button"
@@ -174,7 +189,7 @@ export function Header() {
       {mobileOpen && (
         <div className="fixed inset-0 top-[76px] z-40 bg-[#0e291e] text-white overflow-y-auto lg:hidden p-6">
           <nav className="flex flex-col gap-2">
-            {NAV_ITEMS.map((item) => {
+            {FNB_NAV_ITEMS.map((item) => {
               const isActive = isNavItemActive(item, pathname);
               if (item.dropdown) {
                 const expanded = mobileAccordion === item.label;
