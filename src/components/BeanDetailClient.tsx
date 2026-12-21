@@ -541,9 +541,9 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
 
       {/* FLOATING STICKY BOTTOM ACTION BAR (Direct 1-Tap — Zero Popup / Zero Sheet!) */}
       <div className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#e5ded0] shadow-[0_-8px_28px_rgba(10,31,22,0.1)]">
-        <div className="wc-container py-2.5 sm:py-3 flex items-center justify-between gap-2.5 sm:gap-4">
-          {/* Left: Chat WA + Cart Icon + Live Selected Variant & Price */}
-          <div className="flex items-center gap-2 sm:gap-3.5 min-w-0">
+        <div className="max-w-[1584px] mx-auto px-3 sm:px-6 lg:px-12 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4">
+          {/* Left: Chat WA + (sm+) Cart Icon + (md+) Live Selected Variant & Price */}
+          <div className="flex items-center gap-2 sm:gap-3.5 shrink-0 md:min-w-0 md:shrink">
             <a
               href={waAskUrl}
               target="_blank"
@@ -556,10 +556,11 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
               <span className="text-[9px] font-bold uppercase mt-0.5 leading-none">Chat</span>
             </a>
 
+            {/* Shown on sm+ (mobile already has fixed Cart icon in top navbar to avoid crowding) */}
             <Link
               href="/keranjang"
               aria-label="Buka halaman keranjang"
-              className="relative w-11 h-11 rounded-xl border border-[#e5ded0] hover:border-[#ff6002] text-[#0e291e] hover:text-[#ff6002] flex flex-col items-center justify-center transition-colors shrink-0"
+              className="hidden sm:flex relative w-11 h-11 rounded-xl border border-[#e5ded0] hover:border-[#ff6002] text-[#0e291e] hover:text-[#ff6002] flex-col items-center justify-center transition-colors shrink-0"
             >
               <ShoppingBag className="w-4 h-4" />
               <span className="text-[9px] font-bold uppercase mt-0.5 leading-none">Tas</span>
@@ -591,20 +592,20 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
           </div>
 
           {/* Right: Direct 1-Click Actions (+ Keranjang & Beli Sekarang) */}
-          <div className="flex items-center gap-2 flex-1 md:flex-none justify-end">
+          <div className="grid grid-cols-2 sm:flex items-center gap-2 flex-1 md:flex-none justify-end min-w-0">
             <button
               type="button"
               onClick={() => handleAction(false)}
-              className="flex-1 md:flex-none h-11 sm:h-12 px-3.5 sm:px-5 rounded-xl border-2 border-[#ff6002] bg-[#fff4ee] hover:bg-[#ffe8db] text-[#ff6002] font-bold text-[12px] sm:text-[13px] uppercase tracking-[0.06em] inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+              className="h-11 sm:h-12 px-2 sm:px-5 rounded-xl border-2 border-[#ff6002] bg-[#fff4ee] hover:bg-[#ffe8db] text-[#ff6002] font-bold text-[11.5px] sm:text-[13px] uppercase tracking-[0.03em] sm:tracking-[0.06em] inline-flex items-center justify-center gap-1 sm:gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
             >
-              <Plus className="w-4 h-4" strokeWidth={2.6} />
+              <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" strokeWidth={2.6} />
               <span>Keranjang</span>
             </button>
 
             <button
               type="button"
               onClick={() => handleAction(true)}
-              className="flex-1 md:flex-none h-11 sm:h-12 px-4 sm:px-6 rounded-xl bg-[#ff6002] hover:bg-[#e85500] text-white font-bold text-[12px] sm:text-[13px] uppercase tracking-[0.06em] inline-flex items-center justify-center gap-1.5 transition-colors shadow-sm cursor-pointer whitespace-nowrap"
+              className="h-11 sm:h-12 px-2 sm:px-6 rounded-xl bg-[#ff6002] hover:bg-[#e85500] text-white font-bold text-[11.5px] sm:text-[13px] uppercase tracking-[0.03em] sm:tracking-[0.06em] inline-flex items-center justify-center gap-1.5 transition-colors shadow-sm cursor-pointer whitespace-nowrap"
             >
               <span>Beli Sekarang</span>
             </button>
