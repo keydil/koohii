@@ -2,8 +2,18 @@
 
 import React, { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { PARTNERS_LIST, PHOTO_GALLERIES, PhotoGallery } from "@/data/siteContent";
+import { PHOTO_GALLERIES, PhotoGallery } from "@/data/siteContent";
+import { getBrandIdentity } from "@/lib/brandConfig";
 import { SkewedButton } from "./SkewedButton";
+import {
+  CikajangLogo,
+  GunungManikLogo,
+  ManglayangLogo,
+  PapandayanLogo,
+  SumedangLogo,
+} from "./OriginLogos";
+import { GoFoodBadge, ShopeeBadge, TokopediaBadge } from "./MarketplaceLogos";
+import { ScrollReveal } from "./ScrollReveal";
 
 export function PhotoGalleriesSection() {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -17,12 +27,14 @@ export function PhotoGalleriesSection() {
     <section id="photo-galleries" className="py-10 lg:py-14 bg-white">
       {/* Header inside container */}
       <div className="wc-container mb-8 lg:mb-10">
-        <div className="flex flex-wrap items-center gap-5 lg:gap-8">
-          <h2 className="text-[28px] lg:text-[36px] font-semibold uppercase leading-[115%] text-[#0a1f16]">
-            PHOTO GALLERIES
-          </h2>
-          <SkewedButton href="/photos/index">ALL GALLERIES</SkewedButton>
-        </div>
+        <ScrollReveal>
+          <div className="flex flex-wrap items-center gap-5 lg:gap-8">
+            <h2 className="text-[28px] lg:text-[36px] font-semibold uppercase leading-[115%] text-[#0a1f16]">
+              PHOTO GALLERIES
+            </h2>
+            <SkewedButton href="/photos/index">ALL GALLERIES</SkewedButton>
+          </div>
+        </ScrollReveal>
       </div>
 
       {/* Edge-to-edge full-bleed horizontal carousel */}
@@ -115,29 +127,69 @@ export function PhotoGalleriesSection() {
 }
 
 export function PartnersSection() {
+  const brand = getBrandIdentity();
+
   return (
     <section id="partners" className="py-12 lg:py-16 bg-white">
       <div className="wc-container">
-        <h2 className="text-center text-[20px] lg:text-[24px] font-semibold uppercase tracking-[0.04em] text-[#0a1f16] mb-8 lg:mb-10">
-          KOOHII CRAFT PARTNERS
-        </h2>
+        <ScrollReveal>
+          <h2 className="text-center text-[20px] lg:text-[24px] font-semibold uppercase tracking-[0.04em] text-[#0a1f16] mb-8 lg:mb-10">
+            WEST JAVA ORIGINS &amp; OFFICIAL CHANNELS
+          </h2>
 
-        {/* Centered Flex-Wrap Strip (5 + 3 at 1440px) */}
-        <div className="flex flex-row justify-center flex-wrap gap-4 max-w-[1240px] mx-auto">
-          {PARTNERS_LIST.map((partner) => (
-            <div
-              key={partner.name}
-              className="w-[228px] h-[58px] px-4 rounded flex flex-col items-center justify-center border border-[#e8e1d5] bg-[#faf8f4] hover:border-[#2d7a4f] hover:bg-white transition-all select-none group"
-            >
-              <span className="text-[16px] font-extrabold tracking-[0.14em] text-[#0e291e] group-hover:text-[#ff6002] transition-colors">
-                {partner.name}
-              </span>
-              <span className="text-[9px] font-semibold tracking-[0.22em] text-[#6d7670] uppercase">
-                {partner.tagline}
-              </span>
+          {/* Mobile & Tablet: Clean Symmetrical 2-Column Grid (8 logos = 4x2) */}
+          <div className="grid grid-cols-2 gap-x-2 gap-y-4 sm:gap-x-6 sm:gap-y-5 max-w-[560px] mx-auto lg:hidden">
+            <ManglayangLogo />
+            <PapandayanLogo />
+            <CikajangLogo />
+            <GunungManikLogo />
+            <SumedangLogo />
+            <TokopediaBadge
+              href={brand.marketplaces.tokopedia}
+              variant="bare"
+              subtitle="Coffee Mart"
+            />
+            <ShopeeBadge
+              href={brand.marketplaces.shopee}
+              variant="bare"
+              subtitle="Roasted Beans"
+            />
+            <GoFoodBadge
+              href={brand.marketplaces.gofood}
+              variant="bare"
+              subtitle="Bar BKR 155"
+            />
+          </div>
+
+          {/* Desktop (lg+): Classic Reference 5 + 3 Centered Strip */}
+          <div className="hidden lg:block">
+            <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 max-w-[1260px] mx-auto">
+              <ManglayangLogo />
+              <PapandayanLogo />
+              <CikajangLogo />
+              <GunungManikLogo />
+              <SumedangLogo />
             </div>
-          ))}
-        </div>
+
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-12 gap-y-4 max-w-[900px] mx-auto">
+              <TokopediaBadge
+                href={brand.marketplaces.tokopedia}
+                variant="bare"
+                subtitle="Javanica Coffee Mart"
+              />
+              <ShopeeBadge
+                href={brand.marketplaces.shopee}
+                variant="bare"
+                subtitle="Roasted Coffee Beans"
+              />
+              <GoFoodBadge
+                href={brand.marketplaces.gofood}
+                variant="bare"
+                subtitle="Bar Jl. BKR 155"
+              />
+            </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

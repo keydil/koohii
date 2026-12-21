@@ -4,6 +4,7 @@ import React, { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import { VIDEOS_DATA, VideoItem } from "@/data/siteContent";
 import { SkewedButton } from "./SkewedButton";
+import { ScrollReveal } from "./ScrollReveal";
 
 export function VideosSection() {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -48,12 +49,14 @@ export function VideosSection() {
 
       {/* Section Header */}
       <div className="wc-container relative z-10">
-        <div className="flex flex-wrap items-center gap-5 lg:gap-8 mb-8 lg:mb-10">
-          <h2 className="text-[32px] lg:text-[48px] font-bold uppercase leading-[115%] text-white">
-            BREW FILMS
-          </h2>
-          <SkewedButton href="/videos/index">ALL VIDEOS</SkewedButton>
-        </div>
+        <ScrollReveal>
+          <div className="flex flex-wrap items-center gap-5 lg:gap-8 mb-8 lg:mb-10">
+            <h2 className="text-[32px] lg:text-[48px] font-bold uppercase leading-[115%] text-white">
+              INSIDE THE ROASTERY
+            </h2>
+            <SkewedButton href="/videos/index">ALL VIDEOS</SkewedButton>
+          </div>
+        </ScrollReveal>
 
         {/* Right-Bleed Carousel Container */}
         <div className="relative wc-overflow-right">
@@ -114,7 +117,7 @@ export function VideosSection() {
                 </div>
 
                 {/* Circular Play Icon hovering to #ff6002 */}
-                <span className="absolute bottom-6 right-5 w-12 h-12 rounded-full border-2 border-white flex items-center justify-center text-white bg-black/25 group-hover:bg-[#ff6002] group-hover:border-[#ff6002] group-hover:text-white transition-colors">
+                <span className="absolute bottom-6 right-5 w-12 h-12 rounded-full border-2 border-white flex items-center justify-center text-white bg-black/25 group-hover:bg-[#ff6002] group-hover:border-[#ff6002] group-hover:text-white group-hover:scale-110 transition-all duration-300">
                   <Play className="w-5 h-5 fill-current ml-0.5" />
                 </span>
               </button>
@@ -150,7 +153,7 @@ export function VideosSection() {
                   {activeVideo.title}
                 </h3>
                 <p className="text-sm text-[#e8dec8]/80 mt-2">
-                  Koohii Brew Film preview — ready to embed YouTube or Vimeo reels.
+                  Javanica Roastery Reel preview — ready to embed YouTube or Instagram Reels.
                 </p>
               </div>
               <button
