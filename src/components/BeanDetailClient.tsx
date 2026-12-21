@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -26,6 +26,7 @@ import {
   WeightOption,
 } from "@/data/javanicaContent";
 import { getBrandIdentity } from "@/lib/brandConfig";
+import { trackAddToCart, trackContact, trackViewContent } from "@/lib/metaPixel";
 import { useCart } from "./CartContext";
 import { ShopeeBadge, TokopediaBadge } from "./MarketplaceLogos";
 
@@ -66,6 +67,15 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
   const [qty, setQty] = useState<number>(1);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
+  useEffect(() => {
+    trackViewContent({
+      id: bean.id,
+      name: bean.name,
+      category: bean.category,
+      value: bean.basePrice200g,
+    });
+  }, [bean.id, bean.name, bean.category, bean.basePrice200g]);
+
   const unitPrice = calcBeanPrice(bean.basePrice200g, weight, bean.isGreenBean);
   const totalPrice = unitPrice * qty;
   const activeGrindObj = GRIND_OPTIONS.find((g) => g.id === grind) || GRIND_OPTIONS[0];
@@ -94,6 +104,14 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
       },
       qty
     );
+
+    trackAddToCart({
+      id: bean.id,
+      name: bean.name,
+      variant: currentVariantLabel,
+      value: totalPrice,
+      qty,
+    });
 
     if (goToCart) {
       router.push("/keranjang");
@@ -530,6 +548,7 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
               href={waAskUrl}
               target="_blank"
               rel="noreferrer"
+              onClick={() => trackContact(`WhatsApp Product: ${bean.name}`)}
               aria-label="Chat WhatsApp tentang produk ini"
               className="w-11 h-11 rounded-xl border border-[#e5ded0] hover:border-[#2d7a4f] text-[#0e291e] hover:text-[#2d7a4f] flex flex-col items-center justify-center transition-colors shrink-0"
             >

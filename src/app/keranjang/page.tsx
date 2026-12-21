@@ -17,6 +17,7 @@ import { SubpageBanner } from "@/components/SubpageBanner";
 import { useCart } from "@/components/CartContext";
 import { AccentKey, formatRupiah, ROASTERY_BEANS } from "@/data/javanicaContent";
 import { getBrandIdentity } from "@/lib/brandConfig";
+import { trackInitiateCheckout } from "@/lib/metaPixel";
 import { ShopeeBadge, TokopediaBadge } from "@/components/MarketplaceLogos";
 
 type DeliveryMethod = "pickup" | "instant" | "ekspedisi";
@@ -394,6 +395,13 @@ export default function CartPage() {
                     href={buildWhatsAppCheckoutUrl()}
                     target="_blank"
                     rel="noreferrer"
+                    onClick={() =>
+                      trackInitiateCheckout({
+                        contentIds: items.map((i) => i.id),
+                        numItems: totalCount,
+                        value: subtotal,
+                      })
+                    }
                     className="w-full h-[52px] px-6 rounded-md bg-[#ff6002] hover:bg-[#e85500] text-white font-bold uppercase text-[13.5px] tracking-[0.09em] inline-flex items-center justify-center gap-2 transition-colors shadow-sm"
                   >
                     <MessageCircle className="w-4 h-4" />
@@ -434,6 +442,13 @@ export default function CartPage() {
               href={buildWhatsAppCheckoutUrl()}
               target="_blank"
               rel="noreferrer"
+              onClick={() =>
+                trackInitiateCheckout({
+                  contentIds: items.map((i) => i.id),
+                  numItems: totalCount,
+                  value: subtotal,
+                })
+              }
               className="h-11 px-5 rounded-xl bg-[#ff6002] hover:bg-[#e85500] text-white font-bold uppercase text-[12.5px] tracking-[0.07em] inline-flex items-center gap-2 shadow-sm shrink-0"
             >
               <MessageCircle className="w-4 h-4" />
