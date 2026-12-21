@@ -7,14 +7,12 @@ import { SubpageBanner } from "@/components/SubpageBanner";
 import { PartnersSection } from "@/components/GalleriesAndPartnersSections";
 import {
   ACTIVE_PROMOS,
+  BAR_MENU_ITEMS,
   formatRupiah,
-  MENU_ITEMS,
-  OUTLET_LOCATIONS,
-  SHOP_PRODUCTS,
-} from "@/data/fnbContent";
-import { NEWS_ARCHIVE } from "@/data/subpagesData";
+  ROASTERY_BEANS,
+} from "@/data/javanicaContent";
 
-type SearchFilter = "ALL" | "MENU" | "SHOP" | "OUTLETS" | "PROMO" | "JOURNAL";
+type SearchFilter = "ALL" | "BEANS" | "BAR MENU" | "PROMO";
 
 interface SearchResultItem {
   type: Exclude<SearchFilter, "ALL">;
@@ -29,44 +27,28 @@ export default function SearchPage() {
 
   const allItems = useMemo<SearchResultItem[]>(() => {
     const list: SearchResultItem[] = [];
-    MENU_ITEMS.forEach((m) =>
+    ROASTERY_BEANS.forEach((b) =>
       list.push({
-        type: "MENU",
+        type: "BEANS",
+        title: `${b.name} (${b.subtitle}) — mulai ${formatRupiah(b.basePrice200g)}`,
+        meta: `${b.category} · ${b.origin} · ${b.tastingNotes.join(", ")}`,
+        href: `/produk/${b.slug}`,
+      })
+    );
+    BAR_MENU_ITEMS.forEach((m) =>
+      list.push({
+        type: "BAR MENU",
         title: `${m.name} — ${formatRupiah(m.price)}`,
-        meta: `${m.category} · ${m.tastingNotes.join(", ")}`,
+        meta: `${m.category} · Base: ${m.beanUsed}`,
         href: "/menu",
-      })
-    );
-    SHOP_PRODUCTS.forEach((p) =>
-      list.push({
-        type: "SHOP",
-        title: `${p.name} — ${formatRupiah(p.price)}`,
-        meta: `${p.category} · ${p.weightOrSize}`,
-        href: "/shop",
-      })
-    );
-    OUTLET_LOCATIONS.forEach((o) =>
-      list.push({
-        type: "OUTLETS",
-        title: o.name,
-        meta: `${o.city} · ${o.hours} · ${o.address}`,
-        href: "/outlets",
       })
     );
     ACTIVE_PROMOS.forEach((pr) =>
       list.push({
         type: "PROMO",
         title: pr.title,
-        meta: `CODE: ${pr.code} · ${pr.validUntil}`,
+        meta: `KODE: ${pr.code} · ${pr.validUntil}`,
         href: "/events",
-      })
-    );
-    NEWS_ARCHIVE.forEach((n) =>
-      list.push({
-        type: "JOURNAL",
-        title: n.title,
-        meta: `${n.category} · ${n.date}`,
-        href: "/journal",
       })
     );
     return list;
@@ -83,7 +65,7 @@ export default function SearchPage() {
 
   return (
     <div className="bg-white">
-      <SubpageBanner title="SEARCH MENU & OUTLETS" theme="silver" />
+      <SubpageBanner title="CARI BIJI KOPI & MENU BAR" theme="silver" />
 
       <section className="py-12 lg:py-16">
         <div className="wc-container max-w-[1040px]">
@@ -93,39 +75,37 @@ export default function SearchPage() {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search matcha latte, espresso, Jakarta outlet, beans, promos..."
+              placeholder="Cari Full Moon, Red Blossom, Milky Way, Lemon Japanese, Garut..."
               className="w-full text-[17px] text-[#0a1f16] placeholder:text-[#767d78] focus:outline-none"
             />
           </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-2 border-b border-[#e3dcd0] pb-4">
-            {(["ALL", "MENU", "SHOP", "OUTLETS", "PROMO", "JOURNAL"] as SearchFilter[]).map(
-              (tab) => {
-                const active = filter === tab;
-                return (
-                  <button
-                    key={tab}
-                    type="button"
-                    onClick={() => setFilter(tab)}
-                    className={[
-                      "px-4 py-1.5 rounded text-[13px] font-bold uppercase tracking-[0.06em] transition-colors cursor-pointer",
-                      active
-                        ? "bg-[#ff6002] text-white"
-                        : "bg-[#f7f4ee] text-[#0e291e] hover:bg-[#e8dec8]",
-                    ].join(" ")}
-                  >
-                    {tab}
-                  </button>
-                );
-              }
-            )}
+            {(["ALL", "BEANS", "BAR MENU", "PROMO"] as SearchFilter[]).map((tab) => {
+              const active = filter === tab;
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setFilter(tab)}
+                  className={[
+                    "px-4 py-1.5 rounded text-[13px] font-bold uppercase tracking-[0.06em] transition-colors cursor-pointer",
+                    active
+                      ? "bg-[#ff6002] text-white"
+                      : "bg-[#f7f4ee] text-[#0e291e] hover:bg-[#e8dec8]",
+                  ].join(" ")}
+                >
+                  {tab}
+                </button>
+              );
+            })}
             <span className="ml-auto text-sm font-semibold text-[#767d78]">
-              {results.length} results
+              {results.length} hasil
             </span>
           </div>
 
           <div className="mt-6 divide-y divide-[#f0eae0]">
-            {results.slice(0, 24).map((item, idx) => (
+            {results.map((item, idx) => (
               <Link
                 key={`${item.type}-${idx}`}
                 href={item.href}

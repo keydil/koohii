@@ -4,70 +4,75 @@ import React, { useState } from "react";
 import { SubpageBanner } from "@/components/SubpageBanner";
 import { PartnersSection } from "@/components/GalleriesAndPartnersSections";
 import { SkewedButton } from "@/components/SkewedButton";
+import { GRIND_OPTIONS } from "@/data/javanicaContent";
 
 const GUIDES = [
   {
     id: "espresso",
-    label: "ESPRESSO",
-    title: "House Espresso Extraction",
-    dose: "19g",
-    yieldAmount: "38g – 40g",
+    label: "ESPRESSO · FULL MOON",
+    title: "House Espresso (Full Moon / Aurora)",
+    grind: "Fine (Halus)",
+    dose: "18g – 19g",
+    yieldAmount: "36g – 40g",
     temp: "93°C",
-    time: "28 – 30 sec",
+    time: "27 – 30 sec",
     image: "/images/news-1.jpg",
     steps: [
-      "Grind 19g of freshly rested Koohii House Espresso Blend to fine, uniform espresso texture.",
-      "Distribute evenly with a WDT tool and tamp level at firm consistent pressure.",
-      "Lock in immediately and extract at 9 bars aiming for syrupy tiger-striped crema by second 7.",
-      "Stop the shot at 38g–40g yield (~29 seconds). Stir gently before sipping or pouring steamed milk.",
+      "Gunakan biji Full Moon (100% Arabica) atau Aurora (50:50) dengan gilingan Fine.",
+      "Distribusi bubuk kopi secara merata di portafilter lalu tamp rata dan mantap.",
+      "Ekstraksi 9 bar — targetkan crema keemasan keluar stabil di detik ke-6 sampai ke-8.",
+      "Stop di 38g dalam ~29 detik. Cocok langsung diminum, jadi Americano, atau basis Es Kopi Susu.",
+    ],
+  },
+  {
+    id: "lemon-japanese",
+    label: "LEMON JAPANESE COFFEE",
+    title: "Lemon Japanese Iced Filter (Black Citrus)",
+    grind: "Medium Fine",
+    dose: "15g",
+    yieldAmount: "150ml Air + 100g Es",
+    temp: "92°C",
+    time: "2:20 min",
+    image: "/images/video-3.jpg",
+    steps: [
+      "Siapkan 100g es batu bersih di dalam server kaca bersama 1–2 irisan lemon segar.",
+      "Gunakan 15g single origin Black Citrus (Fully Washed) gilingan Medium Fine di dripper V60.",
+      "Tuang 35ml air 92°C untuk blooming selama 35 detik agar aroma citrus keluar maksimal.",
+      "Lanjutkan 2 tuangan hingga total air 150ml, aduk ringan dengan es & lemon — siap disajikan dingin!",
+    ],
+  },
+  {
+    id: "v60",
+    label: "V60 · RED BLOSSOM",
+    title: "Manual Brew V60 (Red Blossom / Fairy Floss)",
+    grind: "Medium Fine",
+    dose: "15g",
+    yieldAmount: "240ml Air",
+    temp: "91°C",
+    time: "2:40 min",
+    image: "/images/hero.jpg",
+    steps: [
+      "Bilas paper filter dengan air panas agar server hangat dan bau kertas hilang.",
+      "Masukkan 15g Red Blossom (Natural) atau Fairy Floss (Honey) dengan gilingan Medium Fine.",
+      "Blooming 40ml selama 40 detik, lalu tuang melingkar perlahan hingga 140ml dan 240ml.",
+      "Tunggu drawdown tuntas di 2:40 — nikmati manis berry & floral khas pegunungan Jawa Barat.",
     ],
   },
   {
     id: "matcha",
     label: "CEREMONIAL MATCHA",
-    title: "Uji Usucha Whisking Ritual",
+    title: "Bar-Style Ceremonial Matcha Whisk",
+    grind: "Stone-Milled Powder",
     dose: "2g",
-    yieldAmount: "60ml Water",
+    yieldAmount: "60ml Air",
     temp: "78°C",
     time: "45 sec",
     image: "/images/video-2.jpg",
     steps: [
-      "Pre-warm your ceramic chawan and soak the bamboo chasen tines briefly in warm water.",
-      "Sift 2g of first-harvest Uji ceremonial matcha through a fine mesh strainer to eliminate clumps.",
-      "Add 60ml of 78°C soft mineral water (never boiling, which scorches delicate tea leaves).",
-      "Whisk briskly in a tight 'M' or 'W' motion using your wrist until a fine jade microfoam crowns the surface.",
-    ],
-  },
-  {
-    id: "pourover",
-    label: "V60 POUR OVER",
-    title: "Kyoto 4:6 Hand-Drip Method",
-    dose: "15g",
-    yieldAmount: "250ml Water",
-    temp: "92°C",
-    time: "2:45 min",
-    image: "/images/video-3.jpg",
-    steps: [
-      "Rinse paper filter thoroughly with hot water to preheat the glass server and remove paper taste.",
-      "Add 15g medium-coarse ground Gayo Honey beans and pour 45ml water for a 40-second aromatic bloom.",
-      "Pour a second 55ml circle to lock in sweetness (first 40% controls acidity/sweetness balance).",
-      "Finish with three steady 50ml pours every 35 seconds for a crisp, sparkling drawdown by 2:45.",
-    ],
-  },
-  {
-    id: "coldbrew",
-    label: "COLD BREW & TEA",
-    title: "Mizudashi Cold-Steep Sencha",
-    dose: "10g",
-    yieldAmount: "600ml Cold Water",
-    temp: "4°C – 8°C",
-    time: "8 Hours",
-    image: "/images/calendar-bg.jpg",
-    steps: [
-      "Place 10g whole Shizuoka sencha leaves into a clean glass carafe or filter bottle.",
-      "Pour 600ml chilled soft spring water gently over the leaves with a handful of clear ice.",
-      "Refrigerate for 8 hours overnight—cold extraction unlocks sweet L-theanine with zero bitterness.",
-      "Swirl gently and pour into chilled glassware for a refreshing botanical afternoon cup.",
+      "Ayak 2g bubuk ceremonial matcha ke dalam chawan agar halus dan tidak menggumpal.",
+      "Tuang 60ml air hangat 78°C (hindari air mendidih agar tidak pahit).",
+      "Kocok cepat membentuk huruf 'M' atau 'W' dengan chasen sampai muncul microfoam hijau pekat.",
+      "Nikmati langsung sebagai Usucha atau tuang di atas es batu dan susu segar / oat milk.",
     ],
   },
 ];
@@ -79,14 +84,37 @@ export default function BrewGuidesPage() {
   return (
     <div className="bg-white">
       <SubpageBanner
-        title="HOME BREW GUIDES"
-        subtitle="RECIPES & RATIOS STRAIGHT FROM KOOHII HEAD BARISTAS"
+        title="GRIND & BREW GUIDES"
+        subtitle="PANDUAN LEVEL GILINGAN JAVANICA & RESEP SEDUH DI RUMAH"
         theme="silver"
       />
 
+      {/* Javanica 5 Grind Size Reference Strip */}
+      <section className="py-10 bg-[#f7f4ee] border-b border-[#e8e1d5]">
+        <div className="wc-container">
+          <h2 className="text-[20px] font-bold uppercase tracking-[0.04em] text-[#0a1f16] mb-5">
+            PANDUAN PILIH GILINGAN SAAT ORDER BEANS
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {GRIND_OPTIONS.map((g) => (
+              <div
+                key={g.id}
+                className="bg-white rounded-lg p-4 border border-[#e8e1d5] shadow-xs"
+              >
+                <p className="text-[14px] font-bold uppercase text-[#ff6002]">{g.shortLabel}</p>
+                <p className="text-[12px] font-semibold text-[#0a1f16] mt-0.5">{g.label}</p>
+                <p className="text-[12px] text-[#5b6961] mt-1.5 leading-snug">
+                  {g.recommendedFor}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive Recipes */}
       <section className="py-12 lg:py-16">
         <div className="wc-container max-w-[1220px]">
-          {/* Guide Selector Tabs */}
           <div className="flex flex-wrap gap-2 pb-6 mb-10 border-b border-[#e8e1d5]">
             {GUIDES.map((g) => (
               <button
@@ -107,22 +135,17 @@ export default function BrewGuidesPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
             <div className="relative rounded-xl overflow-hidden aspect-[4/3] bg-[#0e291e] shadow-lg">
-              <img
-                src={guide.image}
-                alt={guide.title}
-                className="w-full h-full object-cover"
-              />
+              <img src={guide.image} alt={guide.title} className="w-full h-full object-cover" />
             </div>
 
             <div>
               <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#2d7a4f]">
-                KOOHII CRAFT RECIPE
+                REKOMENDASI GILINGAN: {guide.grind}
               </span>
-              <h2 className="mt-1 text-[30px] lg:text-[38px] font-bold text-[#0a1f16]">
+              <h2 className="mt-1 text-[28px] lg:text-[36px] font-bold text-[#0a1f16]">
                 {guide.title}
               </h2>
 
-              {/* 4 Key Brew Specs */}
               <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {[
                   { k: "DOSE", v: guide.dose },
@@ -137,12 +160,11 @@ export default function BrewGuidesPage() {
                     <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#5b6961]">
                       {spec.k}
                     </p>
-                    <p className="mt-1 text-[16px] font-bold text-[#ff6002]">{spec.v}</p>
+                    <p className="mt-1 text-[15px] font-bold text-[#ff6002]">{spec.v}</p>
                   </div>
                 ))}
               </div>
 
-              {/* Numbered Steps */}
               <ol className="mt-8 flex flex-col gap-4">
                 {guide.steps.map((step, i) => (
                   <li key={i} className="flex gap-4">
@@ -158,7 +180,7 @@ export default function BrewGuidesPage() {
 
               <div className="mt-8">
                 <SkewedButton href="/shop" size="sm">
-                  SHOP BEANS &amp; MATCHA
+                  BELI BIJI KOPI SEKARANG
                 </SkewedButton>
               </div>
             </div>
