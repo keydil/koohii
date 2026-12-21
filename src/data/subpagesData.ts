@@ -375,84 +375,92 @@ export interface ArchiveVideoItem {
 export const VIDEOS_ARCHIVE: ArchiveVideoItem[] = [
   {
     id: "va-1",
-    title: "PERFECT EXTRACTION: Dialing in a 19g Ethiopian Yirgacheffe espresso shot",
+    title: "SMALL-BATCH ROASTING: Proses sangrai Full Moon & Aurora di Jl. BKR 155 Bandung",
     summary:
-      "Step behind the matte-black espresso bar as our head roaster tunes grind size, pre-infusion pressure, and yield for syrupy citrus sweetness.",
+      "Intip langsung proses sangrai rutin di mesin drum roaster Javanica — mulai dari green beans Jawa Barat pilihan sampai cooling tray beraroma cokelat dan karamel.",
     date: "09 NOVEMBER 2026",
     duration: "04:18",
-    category: "ESPRESSO",
-    image: "/images/video-1.jpg",
-  },
-  {
-    id: "va-2",
-    title: "CEREMONIAL WHISK: Crafting silky iced Uji matcha with botanical oat cream",
-    summary: "Watch the double-whisk technique for luminous jade microfoam over hand-carved ice.",
-    date: "04 NOVEMBER 2026",
-    duration: "02:45",
-    category: "TEA & MATCHA",
-    image: "/images/video-2.jpg",
-  },
-  {
-    id: "va-3",
-    title: "KYOTO HAND DRIP: Mastering the 4:6 pour-over method for crisp floral clarity",
-    summary: "Control sweetness and acidity effortlessly with five measured gooseneck pours.",
-    date: "28 OCTOBER 2026",
-    duration: "05:12",
-    category: "POUR OVER",
-    image: "/images/video-3.jpg",
-  },
-  {
-    id: "va-4",
-    title: "ROASTED HOJICHA RITUAL: Slow-steeped autumn tea leaves in cast iron kyusu",
-    summary: "Warm roasted green tea stems steeped to amber perfection on a quiet Kyoto afternoon.",
-    date: "21 OCTOBER 2026",
-    duration: "03:36",
-    category: "TEA HOUSE",
-    image: "/images/video-4.jpg",
-  },
-  {
-    id: "va-5",
-    title: "FIRST CRACK TO COOLING TRAY: Small-batch roast profiling at Koohii Lab",
-    summary: "Inside our 15kg drum roaster developing caramelised sweetness without smoky bitterness.",
-    date: "14 OCTOBER 2026",
-    duration: "06:04",
     category: "ROASTERY",
     image: "/images/news-3.jpg",
   },
   {
+    id: "va-2",
+    title: "IN-STORE BAR: Meracik Ceremonial Matcha & Lemon Japanese Coffee di BKR 155",
+    summary:
+      "Dua menu bar favorit pengunjung Bandung: matcha seremonial di-whisk manual dan Japanese iced filter Black Citrus dengan perasan lemon segar.",
+    date: "04 NOVEMBER 2026",
+    duration: "02:45",
+    category: "BAR MENU",
+    image: "/images/video-2.jpg",
+  },
+  {
+    id: "va-3",
+    title: "MANUAL BREW V60: Mengulik manis floral Red Blossom (Cikajang & Manglayang)",
+    summary:
+      "Panduan rasio 1:15 dan suhu air 91°C buat ngeluarin karakter red berry & floral juicy dari single origin natural Jawa Barat.",
+    date: "28 OCTOBER 2026",
+    duration: "05:12",
+    category: "BREW GUIDE",
+    image: "/images/video-3.jpg",
+  },
+  {
+    id: "va-4",
+    title: "GRINDING DI DEPAN PINTU: Kenapa 5 level gilingan menentukan rasa seduhanmu",
+    summary:
+      "Dari Whole Bean, Fine untuk Espresso, hingga Coarse untuk French Press & Cold Brew — digiling fresh tepat sebelum masuk kemasan valve.",
+    date: "21 OCTOBER 2026",
+    duration: "03:36",
+    category: "ROASTERY",
+    image: "/images/video-4.jpg",
+  },
+  {
+    id: "va-5",
+    title: "ESPRESSO CALIBRATION: Dialing in 18g Full Moon 100% West Java Arabica",
+    summary:
+      "Resep ekstraksi 1:2 selama 28 detik untuk menghasilkan crema keemasan, body seimbang, dan aftertaste dark chocolate tanpa pahit berlebih.",
+    date: "14 OCTOBER 2026",
+    duration: "04:50",
+    category: "ESPRESSO",
+    image: "/images/news-1.jpg",
+  },
+  {
     id: "va-6",
-    title: "COFFEE & TEA PAIRING: Balancing bright citrus roasts with grassy sencha",
-    summary: "Our sensory panel explores how specialty coffee and Japanese green tea elevate each other.",
+    title: "CUPPING TABLE: Blind tasting panen baru Papandayan & Gunung Manik",
+    summary:
+      "Tim roaster Javanica menguji konsistensi skor cupping setiap lot baru dari petani Jawa Barat sebelum dirilis ke katalog.",
     date: "08 OCTOBER 2026",
-    duration: "07:20",
-    category: "FEATURE",
+    duration: "06:20",
+    category: "ORIGIN",
     image: "/images/calendar-bg.jpg",
   },
   {
     id: "va-7",
-    title: "MASHIKO CERAMICS: Shaping our signature #ff6002 stoneware tasting cups",
-    summary: "A visit to master potters crafting thick-walled cups engineered for aroma retention.",
+    title: "MILKY WAY & AURORA: Rahasia base espresso mantap buat Es Kopi Susu kedai",
+    summary:
+      "Perbandingan karakter 50:50 Arabica-Robusta Aurora dan Dark Roast Milky Way buat kedai kopi & barista rumahan.",
     date: "01 OCTOBER 2026",
-    duration: "08:15",
-    category: "CRAFT",
-    image: "/images/news-1.jpg",
+    duration: "05:05",
+    category: "B2B SUPPLY",
+    image: "/images/video-1.jpg",
   },
   {
     id: "va-8",
-    title: "MORNING SERVICE AT KIYOSUMI: Opening ritual at our Tokyo flagship bar",
-    summary: "Grinders hum, matcha bowls warm, and the first pour-overs bloom at 7:00 AM.",
+    title: "MORNING AT JL. BKR 155: Aroma sangrai pagi sebelum pintu roastery dibuka",
+    summary:
+      "Rutinitas persiapan roaster, kalibrasi grinder depan pintu, dan penyeduhan batch pertama setiap Senin sampai Sabtu pukul 09.00 WIB.",
     date: "24 SEPTEMBER 2026",
-    duration: "04:52",
+    duration: "03:52",
     category: "ROASTERY",
     image: "/images/hero.jpg",
   },
   {
     id: "va-9",
-    title: "SHADE-GROWN SECRETS: Inside Uji's family-run Tencha tea gardens",
-    summary: "How 21 days of bamboo shading unlocks deep umami and vibrant tea-leaf chlorophyll.",
+    title: "WEST JAVA ORIGIN TRIP: Kunjungan kebun kopi dataran tinggi Palintang & Garut",
+    summary:
+      "Melihat langsung petik merah ceri kopi dan proses penjemuran natural bersama mitra petani lokal Jawa Barat.",
     date: "15 SEPTEMBER 2026",
     duration: "05:44",
-    category: "ORIGINS",
+    category: "ORIGIN",
     image: "/images/news-2.jpg",
   },
 ];
@@ -467,23 +475,23 @@ export interface ArchivePhotoAlbum {
 }
 
 export const PHOTO_ALBUMS_ARCHIVE: ArchivePhotoAlbum[] = [
-  { id: "pa-1", title: "Koohii Tokyo Flagship Opening | Morning Service", date: "09 NOVEMBER 2026", photoCount: "40 photos", image: "/images/video-1.jpg", location: "Kiyosumi, Tokyo" },
-  { id: "pa-2", title: "Uji First-Harvest Tea Fields | Spring 2026", date: "04 NOVEMBER 2026", photoCount: "40 photos", image: "/images/video-2.jpg", location: "Uji, Kyoto" },
-  { id: "pa-3", title: "Kyoto Hand-Drip Sessions | Pour Over Bar", date: "28 OCTOBER 2026", photoCount: "48 photos", image: "/images/video-3.jpg", location: "Kyoto, Japan" },
-  { id: "pa-4", title: "Hojicha & Kyusu Evening Tasting | Autumn Menu", date: "22 SEPTEMBER 2026", photoCount: "56 photos", image: "/images/video-4.jpg", location: "Nakameguro, Tokyo" },
-  { id: "pa-5", title: "Small-Batch Drum Roasting | Koohii Lab", date: "26 NOVEMBER 2026", photoCount: "32 photos", image: "/images/news-3.jpg", location: "Bandung, Indonesia" },
-  { id: "pa-6", title: "Bottomless Espresso & Persimmon Stoneware", date: "07 DECEMBER 2026", photoCount: "44 photos", image: "/images/news-1.jpg", location: "Senopati, Jakarta" },
-  { id: "pa-7", title: "Autumn Koohii Reserve | Coffee & Matcha Counter", date: "16 DECEMBER 2026", photoCount: "38 photos", image: "/images/hero.jpg", location: "Shibuya, Tokyo" },
-  { id: "pa-8", title: "Ceremonial Chasen Whisking | Tea House Study", date: "19 AUGUST 2026", photoCount: "29 photos", image: "/images/news-2.jpg", location: "Uji, Kyoto" },
-  { id: "pa-9", title: "Roasted Beans & Fresh Tea Leaves | Flat-Lay Archive", date: "12 AUGUST 2026", photoCount: "35 photos", image: "/images/calendar-bg.jpg", location: "Koohii Studio" },
-  { id: "pa-10", title: "Seongsu Brew House Guest Residency | Seoul", date: "27 JUNE 2026", photoCount: "64 photos", image: "/images/video-1.jpg", location: "Seongsu, Seoul" },
-  { id: "pa-11", title: "Summer Iced Matcha & Mizudashi Flights", date: "03 MAY 2026", photoCount: "52 photos", image: "/images/video-2.jpg", location: "Jakarta, Indonesia" },
-  { id: "pa-12", title: "Kintamani & Gayo Origin Harvest Diary", date: "12 JULY 2026", photoCount: "47 photos", image: "/images/video-3.jpg", location: "Aceh & Bali" },
+  { id: "pa-1", title: "Small-Batch Drum Roasting | Jl. BKR 155 Bandung", date: "22 SEPTEMBER 2026", photoCount: "24 photos", image: "/images/news-3.jpg", location: "Jl. BKR 155, Bandung" },
+  { id: "pa-2", title: "In-Store Slow Bar | Lemon Japanese & Ceremonial Matcha", date: "21 SEPTEMBER 2026", photoCount: "18 photos", image: "/images/video-2.jpg", location: "Bandung, West Java" },
+  { id: "pa-3", title: "Full Moon & Supermoon Espresso Calibration", date: "14 SEPTEMBER 2026", photoCount: "26 photos", image: "/images/news-1.jpg", location: "Javanica Roastery" },
+  { id: "pa-4", title: "Front-Door Grinding & Valve Packaging Routine", date: "14 SEPTEMBER 2026", photoCount: "16 photos", image: "/images/video-4.jpg", location: "Cigereleng, Bandung" },
+  { id: "pa-5", title: "Manual Brew Sessions | Red Blossom & Black Citrus", date: "08 SEPTEMBER 2026", photoCount: "22 photos", image: "/images/video-3.jpg", location: "Javanica Bar BKR 155" },
+  { id: "pa-6", title: "West Java Single Origin Cupping Table", date: "02 SEPTEMBER 2026", photoCount: "20 photos", image: "/images/calendar-bg.jpg", location: "Bandung, West Java" },
+  { id: "pa-7", title: "Gunung Manglayang & Papandayan Harvest Lot", date: "25 AUGUST 2026", photoCount: "31 photos", image: "/images/hero.jpg", location: "West Java Highlands" },
+  { id: "pa-8", title: "Morning Service at Javanica Roastery Bar", date: "19 AUGUST 2026", photoCount: "28 photos", image: "/images/video-1.jpg", location: "Jl. BKR 155, Bandung" },
+  { id: "pa-9", title: "Ceremonial Matcha & Tea Whisking Study", date: "12 AUGUST 2026", photoCount: "19 photos", image: "/images/news-2.jpg", location: "Bandung, West Java" },
+  { id: "pa-10", title: "Cikajang Garut Natural & Robusta Sorting", date: "27 JULY 2026", photoCount: "34 photos", image: "/images/video-1.jpg", location: "Cikajang, Garut" },
+  { id: "pa-11", title: "Sumedang Daendels Lot | Green Bean QC", date: "14 JULY 2026", photoCount: "25 photos", image: "/images/video-3.jpg", location: "Sumedang, West Java" },
+  { id: "pa-12", title: "B2B Wholesale Roasting & Cafe Partner Cupping", date: "03 JULY 2026", photoCount: "29 photos", image: "/images/news-3.jpg", location: "Jl. BKR 155, Bandung" },
 ];
 
 export interface ArchiveNewsItem {
   id: string;
-  category: "JOURNAL" | "CONVERSATIONS" | "KOOHII NEWS";
+  category: "ROASTERY" | "ORIGIN" | "BREW GUIDE" | "CONVERSATIONS";
   title: string;
   excerpt: string;
   body: string[];
@@ -495,124 +503,115 @@ export interface ArchiveNewsItem {
 export const NEWS_ARCHIVE: ArchiveNewsItem[] = [
   {
     id: "na-1",
-    category: "JOURNAL",
-    title: "First-Harvest Uji Matcha meets Single-Origin Gayo in our Autumn Koohii Reserve",
+    category: "ROASTERY",
+    title: "Mengenal 5 Level Gilingan Javanica: Dari Espresso Fine sampai Cold Brew Coarse",
     excerpt:
-      "Our seasonal dual release pairs shade-grown stone-milled Uji ceremonial matcha with honey-processed highlands coffee from Aceh Gayo.",
+      "Kenapa ukuran gilingan yang presisi dari grinder depan pintu Jl. BKR 155 bikin rasa Full Moon dan Red Blossom makin maksimal di rumah.",
     body: [
-      "This autumn, Koohii brings together two craft traditions under one roof: first-harvest ceremonial tencha from Uji, Kyoto and high-elevation honey-processed Arabica from Aceh Gayo.",
-      "Designed to showcase vibrant brightness alongside deep botanical calm, the Reserve tasting flight invites guests to experience espresso, pour-over, and hand-whisked matcha side by side.",
-      "Every tin of matcha is milled in small granite-wheel batches and nitrogen-sealed within 24 hours, while every bag of Koohii Reserve beans is roasted to order each Tuesday.",
-    ],
-    date: "16 DECEMBER 2026",
-    image: "/images/hero.jpg",
-    accent: "boulder",
-  },
-  {
-    id: "na-2",
-    category: "JOURNAL",
-    title: "Kiyosumi-Shirakawa Flagship Roastery opens its new experimental espresso bar",
-    excerpt:
-      "A four-seat slow bar dedicated to pressure-profiled single-origin espresso and bespoke ceramic tasting flights.",
-    body: [
-      "Nestled along the quiet canals of Kiyosumi-Shirakawa, our renovated roastery bar features custom variable-pressure espresso levers and a dedicated tea-leaf steeping alcove.",
-      "Guests can sample three extractions of the same origin—classic 9-bar espresso, modern turbo shot, and cold-drip concentrate—guided by our head baristas.",
-    ],
-    date: "07 DECEMBER 2026",
-    image: "/images/news-1.jpg",
-    accent: "boulder",
-  },
-  {
-    id: "na-3",
-    category: "KOOHII NEWS",
-    title: "Stone-milled in Kyoto: inside our 2026 Tencha & Hojicha tea leaf harvest",
-    excerpt:
-      "Walking the mist-covered slopes of Uji with fourth-generation tea farmers who supply Koohii's signature tea house menu.",
-    body: [
-      "Three weeks before harvest, woven canopies shade the tender spring buds, coaxing rich L-theanine sweetness and an unmistakable emerald tea-leaf hue.",
-      "Alongside ceremonial matcha, our 2026 harvest introduces a charcoal-roasted stem hojicha bursting with notes of cacao nibs and warm cedar.",
-    ],
-    date: "27 NOVEMBER 2026",
-    image: "/images/news-2.jpg",
-    accent: "lead",
-  },
-  {
-    id: "na-4",
-    category: "KOOHII NEWS",
-    title: "Koohii Craft Summit gathers 40 roasters & tea sommeliers across Asia",
-    excerpt:
-      "Three days of blind cuppings, water chemistry workshops, and botanical tea blending in Tokyo and Jakarta.",
-    body: [
-      "Roasters, tea masters, and ceramic artisans from Japan, Indonesia, South Korea, and Australia came together to share harvest data and brewing innovations.",
-      "Highlights included our inaugural Coffee × Tea Signature Beverage showcase featuring Persimmon Espresso Tonic and Smoked Hojicha Cold Foam.",
-    ],
-    date: "26 NOVEMBER 2026",
-    image: "/images/news-3.jpg",
-    accent: "speed",
-  },
-  {
-    id: "na-5",
-    category: "KOOHII NEWS",
-    title: "Koohii launches direct-trade shade-grown tea partnership in Shizuoka",
-    excerpt:
-      "Long-term harvest commitments supporting organic tea gardens and young regenerative farmers in Shizuoka prefecture.",
-    body: [
-      "Through our Farm-to-Cup programme, Koohii guarantees multi-year direct-trade pricing for organic kabusecha, sencha, and genmaicha harvests.",
+      "Salah satu pertanyaan paling sering saat pelanggan mampir ke Jl. BKR No. 155 adalah: enaknya beli Whole Bean atau langsung digiling di tempat? Jawabannya bergantung pada alat seduh yang kamu pakai di rumah.",
+      "Untuk menjaga kesegaran aroma, Javanica menggiling biji kopi tepat saat pesanan masuk menggunakan 5 kalibrasi presisi: Whole Bean, Fine (Espresso & Moka Pot), Medium Fine (V60 & AeroPress), Medium Coarse (Chemex & Vietnam Drip), serta Coarse (French Press & Cold Brew).",
+      "Setiap kemasan dilengkapi one-way degassing valve agar gas CO2 hasil sangrai bisa keluar tanpa membiarkan oksigen merusak rasa manis alami kopi.",
     ],
     date: "23 NOVEMBER 2026",
     image: "/images/calendar-bg.jpg",
     accent: "lead",
   },
   {
-    id: "na-6",
-    category: "KOOHII NEWS",
-    title: "Designing our #ff6002 signature stoneware cups with ceramicists in Mashiko",
+    id: "na-2",
+    category: "ROASTERY",
+    title: "Memilih House Blend yang Pas: Full Moon, Supermoon, Aurora, atau Milky Way?",
     excerpt:
-      "How burnt-persimmon glaze and tulip-shaped rims transform the aroma of espresso and matcha.",
+      "Panduan ringkas membedakan karakter 100% West Java Arabica vs blend Arabica-Robusta untuk kebutuhan rumahan maupun kedai kopi.",
     body: [
-      "Each Koohii cup is wheel-thrown by hand and finished in our unmistakable #ff6002 glaze paired with deep tea-leaf matte interiors.",
+      "Kalau kamu suka latte, cappuccino, atau americano yang bersih dan manis dark chocolate, Full Moon dan Supermoon (100% Arabica Jawa Barat) jadi pilihan paling aman.",
+      "Sementara buat pecinta es kopi susu gula aren yang butuh tendangan rasa kopi tebal menembus susu creamy, Aurora (50:50 Arabica-Robusta Garut) dan Milky Way (Dark Roast Robusta) dirancang khusus untuk performa konsisten setiap hari.",
     ],
     date: "20 NOVEMBER 2026",
     image: "/images/news-1.jpg",
     accent: "boulder",
   },
   {
-    id: "na-7",
-    category: "CONVERSATIONS",
-    title: "CONVERSATION WITH... KENJI SATO ON KYOTO MATCHA TERROIR",
+    id: "na-3",
+    category: "ORIGIN",
+    title: "Di Balik Panen Kopi Jawa Barat: Manglayang, Papandayan, hingga Cikajang Garut",
     excerpt:
-      "Our senior tea curator explains why mineral-rich river mist makes Uji leaves taste naturally creamy without sugar.",
+      "Menelusuri ketinggian 1.400–2.200 mdpl di tanah Priangan yang melahirkan karakter citrus segar dan aroma floral khas Javanica.",
     body: [
-      "'Great matcha shouldn't fight your palate with bitterness,' Kenji explains while warming a stoneware chawan. 'When whisked at 78°C, it opens like sweet green almond and fresh spring rain.'",
+      "Tanah vulkanik subur dan kabut pagi dataran tinggi Jawa Barat memberi karakter unik yang sulit ditiru daerah lain: keasaman jeruk yang cerah, body lembut, dan manis karamel alami.",
+      "Dari Gunung Manglayang hingga lereng Papandayan dan Cikajang Garut, kami bermitra langsung dengan prosesor lokal untuk menghadirkan lot Natural (Red Blossom), Fully Washed (Black Citrus), hingga Wine Process.",
     ],
-    date: "19 AUGUST 2026",
+    date: "14 NOVEMBER 2026",
+    image: "/images/news-3.jpg",
+    accent: "speed",
+  },
+  {
+    id: "na-4",
+    category: "BREW GUIDE",
+    title: "Resep Lemon Japanese Coffee ala Bar BKR 155 yang Bisa Kamu Bikin di Rumah",
+    excerpt:
+      "Kombinasi single origin Black Citrus, es batu jernih, dan perasan lemon segar — menu bar favorit saat siang terik di Bandung.",
+    body: [
+      "Gunakan 18 gram biji Black Citrus gilingan Medium Fine, siapkan 120 gram es batu di dalam server, lalu seduh dengan 150 ml air bersuhu 91°C dalam 3 kali tuangan.",
+      "Tambahkan 10–15 ml perasan lemon segar dan sedikit simple syrup sesuai selera. Karakter teh hitam dan jeruk alami dari Black Citrus akan langsung menyatu super menyegarkan.",
+    ],
+    date: "08 NOVEMBER 2026",
+    image: "/images/video-3.jpg",
+    accent: "lead",
+  },
+  {
+    id: "na-5",
+    category: "ROASTERY",
+    title: "Program B2B & Jasa Roasting Bandung: Konsistensi Suplai untuk Kedai & Cafe",
+    excerpt:
+      "Mulai dari 5kg per bulan dengan profil sangrai terjaga, harga grosir kompetitif, dan sesi sample cupping gratis di Jl. BKR 155.",
+    body: [
+      "Konsistensi rasa adalah nyawa sebuah coffee shop. Tim roaster Javanica mencatat setiap kurva suhu dan waktu pengembangan (development time) agar batch bulan ini sama persis rasanya dengan bulan depan.",
+      "Tersedia pula layanan custom blend eksklusif serta maklon roasting untuk brand kopi yang ingin mengembangkan lini produk sendiri.",
+    ],
+    date: "02 NOVEMBER 2026",
+    image: "/images/hero.jpg",
+    accent: "boulder",
+  },
+  {
+    id: "na-6",
+    category: "BREW GUIDE",
+    title: "Menyeduh Ceremonial Matcha Tanpa Pahit: Suhu Air & Teknik Whisk yang Tepat",
+    excerpt:
+      "Tips sederhana mendapatkan microfoam hijau pekat dan rasa umami lembut seperti yang disajikan di slow bar Javanica.",
+    body: [
+      "Kunci utama ceremonial matcha adalah menghindari air mendidih. Gunakan air bersuhu 75–80°C dan ayak bubuk matcha terlebih dahulu agar tidak menggumpal.",
+      "Kocok cepat membentuk gerakan huruf 'M' dengan chasen bambu selama 20 detik hingga muncul lapisan busa halus merata di permukaan.",
+    ],
+    date: "25 OCTOBER 2026",
     image: "/images/video-2.jpg",
     accent: "lead",
   },
   {
-    id: "na-8",
+    id: "na-7",
     category: "CONVERSATIONS",
-    title: "CONVERSATION WITH... NADIA PRAMESWARI ON GAYO HONEY PROCESS",
+    title: "NGOBROL BARENG ROASTER: Kenapa Biji Baru Sangrai Perlu Resting 5–7 Hari?",
     excerpt:
-      "Bridging Indonesian highland farms with Japanese minimalist brewing bars.",
+      "Memahami proses degassing alami supaya ekstraksi espresso maupun V60 tidak over-bubbling dan rasa manisnya keluar penuh.",
     body: [
-      "Nadia shares how selective ripe-cherry picking and slow raised-bed drying in Takengon unlock tangerine acidity and brown-sugar body.",
+      "Banyak orang mengira kopi paling enak diseduh satu jam setelah keluar dari mesin roaster. Padahal pada 24–72 jam pertama, kandungan gas CO2 masih sangat tinggi sehingga menghalangi ekstraksi air yang merata.",
+      "Setelah resting 5–7 hari di kemasan one-way valve, karakter cokelat, karamel, dan buah pada biji Javanica akan terbuka jauh lebih bulat dan bersih.",
     ],
-    date: "03 MARCH 2026",
+    date: "15 OCTOBER 2026",
     image: "/images/video-1.jpg",
     accent: "boulder",
   },
   {
-    id: "na-9",
+    id: "na-8",
     category: "CONVERSATIONS",
-    title: "CONVERSATION WITH... RAKA WIJAYA ON ROAST CURVE PRECISION",
+    title: "NGOBROL BARENG BARISTA BKR 155: Menu Apa yang Paling Sering Dipesan Sambil Nunggu Gilingan?",
     excerpt:
-      "Balancing airflow and drum speed so delicate jasmine and bergamot notes survive the roast.",
+      "Cerita ringan dari balik meja bar tentang kebiasaan pelanggan Bandung yang mampir belanja biji kopi sekalian ngopi santai.",
     body: [
-      "Head roaster Raka breaks down his philosophy: roast light enough to honour the farmer, developed enough to feel effortless in the cup.",
+      "Sambil menunggu pesanan 500g atau 1kg digiling di mesin depan pintu, mayoritas pelanggan paling sering memesan Lemon Japanese Coffee untuk cuaca siang dan Double Espresso Full Moon di pagi hari.",
+      "Tak jarang obrolan singkat di bar berakhir dengan sesi cicip filter single origin baru yang baru saja selesai cupping.",
     ],
-    date: "21 JUNE 2025",
-    image: "/images/video-3.jpg",
+    date: "04 OCTOBER 2026",
+    image: "/images/news-2.jpg",
     accent: "speed",
   },
 ];
