@@ -27,6 +27,7 @@ export function SkewedButton({
     "before:content-[''] before:absolute before:inset-0 before:-skew-x-12",
     "before:bg-[#ff6002] hover:before:bg-[#ff7f33] focus-visible:before:bg-[#ff7f33]",
     "before:transition-colors before:duration-200",
+    "transition-transform duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0",
     "text-white font-semibold uppercase leading-[110%]",
     "tracking-[0.03em] lg:tracking-[0.04em] cursor-pointer select-none",
     className,
