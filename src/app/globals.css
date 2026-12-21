@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+:root {
+  /* KOOHII COFFEE & TEA — Brand Color System
+     #ff6002 Persimmon Roast Orange + Deep Tea-Leaf Forest Green + Warm Washi Neutrals */
+  --color-white: #ffffff;
+  --color-black: #171513;
+  --color-tea-dark: #0a1f16;
+  --color-tea-forest: #0e291e;
+  --color-tea-deep: #153c2c;
+  --color-tea-leaf: #2d7a4f;
+  --color-tea-matcha: #459666;
+  --color-tea-mint: #7ad09d;
+
+  /* Signature Koohii Accent (#ff6002) */
+  --color-koohii-orange: #ff6002;
+  --color-koohii-orange-light: #ff7f33;
+  --color-koohii-amber: #ffb347;
+  --color-hojicha: #b5621e;
+  --color-washi-cream: #e8dec8;
+  --color-washi-soft: #f7f4ee;
+  --color-washi-border: #e3dcd0;
+  --color-slate-muted: #5b6961;
+  --color-grey: #767d78;
+  --color-card-date: #4c524e;
+
+  /* Typography & Layout */
+  --header-height: 100px;
+  --font-content: "General Sans", "Segoe UI", "Arial", sans-serif;
+}
+
+@theme inline {
+  --color-tea-dark: var(--color-tea-dark);
+  --color-tea-forest: var(--color-tea-forest);
+  --color-tea-deep: var(--color-tea-deep);
+  --color-tea-leaf: var(--color-tea-leaf);
+  --color-tea-matcha: var(--color-tea-matcha);
+  --color-koohii: var(--color-koohii-orange);
+  --color-koohii-light: var(--color-koohii-orange-light);
+  --color-hojicha: var(--color-hojicha);
+  --color-washi: var(--color-washi-soft);
+  --color-cream: var(--color-washi-cream);
+  --font-sans: var(--font-content);
+}
+
+html {
+  background-color: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-content);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-content);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Global container (max-width: 1584px, px-4 md:px-6 lg:px-12) */
+.wc-container {
+  width: 100%;
+  max-width: 1584px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 768px) {
+  .wc-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .wc-container {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+/* Signature Diagonal Clip-Paths */
+.wc-hero-clip {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3vw), 0 100%);
+}
+
+.wc-cutter-bottom {
+  clip-path: polygon(0 0, 100% 0, 100% 93.3%, 0 100%);
+}
+
+.wc-cutter-right {
+  clip-path: polygon(0 0, 100% 0, 94.7% 100%, 0 100%);
+}
+
+/* Right-bleed carousel clip */
+.wc-overflow-right {
+  clip-path: inset(-100vw -100vw -100vw 0);
+}
+
+/* Hide scrollbars cleanly */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Slanted -45deg mini accent bar */
+.wc-slant-bar {
+  display: block;
+  height: 4px;
+  width: 4rem;
+  transform: skewX(-45deg);
+}
