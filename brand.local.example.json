@@ -1,0 +1,16 @@
+{
+  "_comment": "Copy this file to brand.local.json (already gitignored) or set NEXT_PUBLIC_* vars in .env.local to override branding without modifying tracked source files.",
+  "brandTop": "YOUR BRAND",
+  "brandBottom": "COFFEE",
+  "jpTag": "コーヒー",
+  "tagline": "Specialty Coffee & Ceremonial Tea Bar",
+  "whatsappNumber": "6281234567890",
+  "instagramHandle": "yourbrand.coffee",
+  "email": "hello@yourbrand.com",
+  "logoImageUrl": "/client/logo.svg",
+  "deliveryLinks": {
+    "gofood": "https://gofood.co.id/",
+    "grabfood": "https://food.grab.com/",
+    "shopeefood": "https://shopee.co.id/"
+  }
+}
