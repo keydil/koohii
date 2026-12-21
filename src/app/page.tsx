@@ -1,10 +1,11 @@
 import React from "react";
 import { HeroSection } from "@/components/HeroSection";
+import { SignatureMenuSection } from "@/components/SignatureMenuSection";
 import { VideosSection } from "@/components/VideosSection";
-import { SeasonCalendarSection } from "@/components/SeasonCalendarSection";
-import { TopAthletesSection } from "@/components/TopAthletesSection";
+import { ShopCarouselSection } from "@/components/ShopCarouselSection";
+import { OutletsShowcaseSection } from "@/components/OutletsShowcaseSection";
+import { CateringBannerSection } from "@/components/CateringBannerSection";
 import {
-  ConversationsSection,
   SocialMediaSection,
   WorldClimbingNewsSection,
 } from "@/components/SocialAndNewsSections";
@@ -17,11 +18,12 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <SignatureMenuSection />
       <VideosSection />
-      <SeasonCalendarSection />
-      <TopAthletesSection />
+      <ShopCarouselSection />
+      <OutletsShowcaseSection />
+      <CateringBannerSection />
       <SocialMediaSection />
-      <ConversationsSection />
       <WorldClimbingNewsSection />
       <PhotoGalleriesSection />
       <PartnersSection />
