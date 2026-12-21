@@ -1,57 +1,40 @@
 import React from "react";
-import { Sparkles, CheckCircle2 } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { SkewedButton } from "./SkewedButton";
+import { ScrollReveal } from "./ScrollReveal";
 
 export function CateringBannerSection() {
   return (
-    <section className="py-12 lg:py-16 bg-white">
+    <section className="py-16 lg:py-20 bg-[#0e291e] text-white border-t border-white/10">
       <div className="wc-container">
-        <div className="relative rounded-xl overflow-hidden bg-[#0e291e] text-white grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] shadow-xl">
-          {/* Left Content */}
-          <div className="p-8 sm:p-10 lg:p-14 flex flex-col justify-center gap-5 relative z-10">
-            <span className="inline-flex items-center gap-2 text-[#ff7f33] text-[13px] font-bold uppercase tracking-[0.14em]">
-              <Sparkles className="w-4 h-4" />
-              MOBILE ESPRESSO &amp; MATCHA BAR
+        <ScrollReveal>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+          <div className="max-w-2xl">
+            <span className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#ff7f33]">
+              B2B SUPPLY · KEDAI KOPI &amp; HORECA
             </span>
-            <h2 className="text-[30px] sm:text-[38px] lg:text-[44px] font-bold uppercase leading-[110%]">
-              BRING KOOHII COFFEE CART TO YOUR EVENT
+            <h2 className="mt-2 text-[30px] sm:text-[38px] lg:text-[44px] font-bold uppercase leading-[108%]">
+              SUPPLY HOUSE BLEND RUTIN UNTUK KEDAIMU.
             </h2>
-            <p className="text-[16px] lg:text-[17px] leading-[165%] text-[#e8dec8]/90 max-w-xl">
-              From office town halls and brand launches to intimate weddings, our live espresso &amp;
-              ceremonial matcha cart serves handcrafted cups straight to your guests.
+            <p className="mt-4 text-[16px] leading-[165%] text-[#e8dec8]/85">
+              Full Moon, Aurora, hingga Milky Way disangrai segar by order mulai 5kg/bulan —
+              tersedia jasa maklon roasting dan gratis sample cupping di BKR 155 Bandung.
             </p>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[14px] text-white/90 pt-1">
-              {[
-                "Starting from 100 cups / 3 hours",
-                "Live Espresso + Uji Matcha Whisking",
-                "Custom Co-Branded Cup Sleeves",
-                "Wholesale Beans & Bottled Boxes",
-              ].map((perk) => (
-                <li key={perk} className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#7ad09d] shrink-0" />
-                  <span>{perk}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="pt-3 flex flex-wrap gap-4">
-              <SkewedButton href="/partnership">BOOK COFFEE CART</SkewedButton>
-              <SkewedButton href="/events" className="before:bg-[#2d7a4f] hover:before:bg-[#3b9463]">
-                VIEW PROMOS
-              </SkewedButton>
-            </div>
           </div>
 
-          {/* Right Slanted Visual */}
-          <div className="relative min-h-[280px] lg:min-h-full bg-[#ff6002]">
-            <div className="w-full h-full lg:[clip-path:polygon(8%_0,100%_0,100%_100%,0_100%)] overflow-hidden">
-              <img
-                src="/images/news-3.jpg"
-                alt="Koohii Mobile Espresso & Matcha Bar"
-                className="w-full h-full object-cover"
-              />
+          <div className="flex flex-wrap items-center gap-6 shrink-0">
+            <SkewedButton href="/partnership">AJUKAN SAMPLE B2B</SkewedButton>
+              <Link
+                href="/brew-guides"
+                className="group inline-flex items-center gap-2 text-[#e8dec8] hover:text-[#ff7f33] text-[14px] font-semibold uppercase tracking-[0.08em] transition-colors"
+              >
+                <span>PANDUAN GILINGAN</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+              </Link>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

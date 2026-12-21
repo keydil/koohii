@@ -1,10 +1,9 @@
 import React from "react";
 import { HeroSection } from "@/components/HeroSection";
-import { SignatureMenuSection } from "@/components/SignatureMenuSection";
+import { BeansCatalogSection } from "@/components/BeansCatalogSection";
 import { VideosSection } from "@/components/VideosSection";
-import { ShopCarouselSection } from "@/components/ShopCarouselSection";
-import { OutletsShowcaseSection } from "@/components/OutletsShowcaseSection";
-import { CateringBannerSection } from "@/components/CateringBannerSection";
+import { BarMenuShowcaseSection } from "@/components/BarMenuShowcaseSection";
+import { BandungFlagshipSection } from "@/components/BandungFlagshipSection";
 import {
   SocialMediaSection,
   WorldClimbingNewsSection,
@@ -13,20 +12,21 @@ import {
   PartnersSection,
   PhotoGalleriesSection,
 } from "@/components/GalleriesAndPartnersSections";
+import { CateringBannerSection } from "@/components/CateringBannerSection";
 
 export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <SignatureMenuSection />
+      <BeansCatalogSection mode="homepage" />
       <VideosSection />
-      <ShopCarouselSection />
-      <OutletsShowcaseSection />
-      <CateringBannerSection />
+      <BarMenuShowcaseSection />
+      <BandungFlagshipSection />
       <SocialMediaSection />
       <WorldClimbingNewsSection />
       <PhotoGalleriesSection />
       <PartnersSection />
+      <CateringBannerSection />
     </>
   );
 }
