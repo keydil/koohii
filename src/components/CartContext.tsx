@@ -1,9 +1,10 @@
 "use client";
 
-import React, { createContext, useContext, useMemo, useState } from "react";
+import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 export interface BagItem {
   id: string;
+  slug?: string;
   name: string;
   price: number;
   image: string;
@@ -13,36 +14,58 @@ export interface BagItem {
 
 interface CartContextValue {
   items: BagItem[];
-  isOpen: boolean;
   totalCount: number;
   subtotal: number;
-  openBag: () => void;
-  closeBag: () => void;
-  addItem: (item: Omit<BagItem, "qty">) => void;
+  addItem: (item: Omit<BagItem, "qty">, qty?: number) => void;
   updateQty: (id: string, variant: string | undefined, delta: number) => void;
   removeItem: (id: string, variant?: string) => void;
   clearBag: () => void;
 }
 
+const STORAGE_KEY = "javanica_cart_v1";
 const CartContext = createContext<CartContextValue | null>(null);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<BagItem[]>([]);
-  const [isOpen, setIsOpen] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
 
-  const addItem = (incoming: Omit<BagItem, "qty">) => {
+  // Hydrate cart from localStorage after mount (prevents SSR mismatch)
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) setItems(parsed);
+      }
+    } catch {
+      // ignore storage errors
+    } finally {
+      setHydrated(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    } catch {
+      // ignore storage errors
+    }
+  }, [items, hydrated]);
+
+  const addItem = (incoming: Omit<BagItem, "qty">, qty = 1) => {
+    const safeQty = Math.max(1, qty);
     setItems((prev) => {
       const idx = prev.findIndex(
         (i) => i.id === incoming.id && i.variant === incoming.variant
       );
       if (idx >= 0) {
         const next = [...prev];
-        next[idx] = { ...next[idx], qty: next[idx].qty + 1 };
+        next[idx] = { ...next[idx], qty: next[idx].qty + safeQty };
         return next;
       }
-      return [...prev, { ...incoming, qty: 1 }];
+      return [...prev, { ...incoming, qty: safeQty }];
     });
-    setIsOpen(true);
   };
 
   const updateQty = (id: string, variant: string | undefined, delta: number) => {
@@ -66,17 +89,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     const subtotal = items.reduce((sum, i) => sum + i.price * i.qty, 0);
     return {
       items,
-      isOpen,
       totalCount,
       subtotal,
-      openBag: () => setIsOpen(true),
-      closeBag: () => setIsOpen(false),
       addItem,
       updateQty,
       removeItem,
       clearBag,
     };
-  }, [items, isOpen]);
+  }, [items]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

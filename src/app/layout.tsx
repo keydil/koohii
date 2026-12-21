@@ -4,7 +4,8 @@ import { getBrandIdentity } from "@/lib/brandConfig";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CartProvider } from "@/components/CartContext";
-import { OrderBagDrawer } from "@/components/OrderBagDrawer";
+import { FloatingCheckoutBar } from "@/components/FloatingCheckoutBar";
+import { NavigationProgressBar } from "@/components/NavigationProgressBar";
 
 const brand = getBrandIdentity();
 
@@ -19,7 +20,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
         <link
@@ -27,14 +28,15 @@ export default function RootLayout({
           href="https://api.fontshare.com/v2/css?f[]=general-sans@300,301,400,500,501,600,700&display=swap"
         />
       </head>
-      <body className="antialiased bg-white text-[#171513]">
+      <body className="antialiased bg-white text-[#171513]" suppressHydrationWarning>
         <CartProvider>
+          <NavigationProgressBar />
           <div className="min-h-screen flex flex-col bg-white text-[#171513]">
             <Header />
             <main className="flex-1 pt-[76px] lg:pt-[100px]">{children}</main>
             <Footer />
           </div>
-          <OrderBagDrawer />
+          <FloatingCheckoutBar />
         </CartProvider>
       </body>
     </html>
