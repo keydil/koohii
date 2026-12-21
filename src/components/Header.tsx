@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, Search, ShoppingBag, X } from "lucide-react";
+import { ChevronDown, Search, ShoppingBag } from "lucide-react";
 import { BrandMark } from "./BrandMark";
 import { JAVANICA_NAV_ITEMS, NavEntry } from "@/data/javanicaContent";
 import { useCart } from "./CartContext";
@@ -30,6 +30,13 @@ export function Header() {
   }, [pathname]);
 
   useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (navRef.current && !navRef.current.contains(e.target as Node)) {
         setOpenDropdown(null);
@@ -53,19 +60,29 @@ export function Header() {
     <>
       <header className="fixed top-0 left-0 right-0 z-50 h-[76px] lg:h-[100px] bg-[#0e291e] text-white flex items-center shadow-[0_2px_14px_rgba(10,31,22,0.34)] border-b border-white/5">
         <div ref={navRef} className="wc-container relative flex items-center justify-between gap-4">
-          {/* Mobile Left: Hamburger Menu Button (matches worldclimbing.com mobile navbar) */}
+          {/* Mobile Left: Animated Morphing Hamburger Button (≡ <-> ×) */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden -ml-1.5 p-2 text-white hover:text-[#ff7f33] transition-colors cursor-pointer"
+            className="lg:hidden -ml-1.5 w-10 h-10 flex flex-col items-center justify-center gap-[5px] text-white hover:text-[#ff7f33] transition-colors cursor-pointer"
             aria-label="Toggle mobile menu"
             aria-expanded={mobileOpen}
           >
-            {mobileOpen ? (
-              <X className="w-6 h-6" strokeWidth={1.9} />
-            ) : (
-              <Menu className="w-6 h-6" strokeWidth={1.9} />
-            )}
+            <span
+              className={`block w-[22px] h-[2px] rounded-full bg-current transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center ${
+                mobileOpen ? "translate-y-[7px] rotate-45" : ""
+              }`}
+            />
+            <span
+              className={`block w-[22px] h-[2px] rounded-full bg-current transition-all duration-200 ${
+                mobileOpen ? "opacity-0 scale-x-0" : "opacity-100 scale-x-100"
+              }`}
+            />
+            <span
+              className={`block w-[22px] h-[2px] rounded-full bg-current transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center ${
+                mobileOpen ? "-translate-y-[7px] -rotate-45" : ""
+              }`}
+            />
           </button>
 
           {/* Center Logo on Mobile | Left Logo + Desktop Nav on lg+ */}
@@ -210,35 +227,62 @@ export function Header() {
         </div>
       </header>
 
-      {mobileOpen && (
-        <div className="fixed inset-0 top-[76px] z-40 bg-[#0e291e] text-white overflow-y-auto lg:hidden p-6">
-          <nav className="flex flex-col gap-2">
-            {JAVANICA_NAV_ITEMS.map((item) => {
-              const isActive = isNavItemActive(item, pathname);
-              if (item.dropdown) {
-                const expanded = mobileAccordion === item.label;
-                return (
-                  <div key={item.label} className="border-b border-white/10 pb-2">
-                    <button
-                      type="button"
-                      onClick={() => setMobileAccordion(expanded ? null : item.label)}
-                      className="w-full flex items-center justify-between py-3 text-[18px] font-semibold uppercase tracking-[0.6px] text-left cursor-pointer"
-                    >
-                      <span className={expanded || isActive ? "text-[#ff6002]" : "text-white"}>
-                        {item.label}
-                      </span>
-                      <ChevronDown
-                        className={`w-5 h-5 transition-transform ${
-                          expanded ? "rotate-180 text-[#ff6002]" : ""
-                        }`}
-                      />
-                    </button>
-                    {expanded && (
-                      <div className="flex flex-col gap-2.5 pl-4 pb-3">
+      {/* Smooth Animated Mobile Menu Drawer */}
+      <div
+        aria-hidden={!mobileOpen}
+        className={[
+          "fixed inset-0 top-[76px] z-40 bg-[#0e291e]/98 backdrop-blur-md text-white overflow-y-auto lg:hidden p-6",
+          "transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          mobileOpen
+            ? "opacity-100 translate-y-0 pointer-events-auto"
+            : "opacity-0 -translate-y-3 pointer-events-none",
+        ].join(" ")}
+      >
+        <nav className="flex flex-col gap-1">
+          {JAVANICA_NAV_ITEMS.map((item, idx) => {
+            const isActive = isNavItemActive(item, pathname);
+            const itemDelay = mobileOpen ? `${50 + idx * 40}ms` : "0ms";
+            const itemMotion = mobileOpen
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 -translate-y-2";
+
+            if (item.dropdown) {
+              const expanded = mobileAccordion === item.label;
+              return (
+                <div
+                  key={item.label}
+                  style={{ transitionDelay: itemDelay }}
+                  className={`border-b border-white/10 pb-1 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${itemMotion}`}
+                >
+                  <button
+                    type="button"
+                    tabIndex={mobileOpen ? 0 : -1}
+                    onClick={() => setMobileAccordion(expanded ? null : item.label)}
+                    className="w-full flex items-center justify-between py-3.5 text-[18px] font-semibold uppercase tracking-[0.6px] text-left cursor-pointer"
+                  >
+                    <span className={expanded || isActive ? "text-[#ff6002]" : "text-white"}>
+                      {item.label}
+                    </span>
+                    <ChevronDown
+                      className={`w-5 h-5 transition-transform duration-300 ease-out ${
+                        expanded ? "rotate-180 text-[#ff6002]" : ""
+                      }`}
+                    />
+                  </button>
+
+                  {/* Smooth Grid-Row Accordion */}
+                  <div
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="flex flex-col gap-2.5 pl-4 pb-3.5 pt-0.5">
                         {item.dropdown.map((sub) => (
                           <Link
                             key={sub.label}
                             href={sub.href}
+                            tabIndex={mobileOpen && expanded ? 0 : -1}
                             onClick={() => setMobileOpen(false)}
                             className={[
                               "text-[16px] italic uppercase font-medium transition-colors",
@@ -251,27 +295,31 @@ export function Header() {
                           </Link>
                         ))}
                       </div>
-                    )}
+                    </div>
                   </div>
-                );
-              }
-              return (
-                <Link
-                  key={item.label}
-                  href={item.href || "/"}
-                  onClick={() => setMobileOpen(false)}
-                  className={[
-                    "py-3 border-b border-white/10 text-[18px] font-semibold uppercase tracking-[0.6px] transition-colors",
-                    isActive ? "text-[#ff6002]" : "text-white hover:text-[#ff7f33]",
-                  ].join(" ")}
-                >
-                  {item.label}
-                </Link>
+                </div>
               );
-            })}
-          </nav>
-        </div>
-      )}
+            }
+
+            return (
+              <Link
+                key={item.label}
+                href={item.href || "/"}
+                tabIndex={mobileOpen ? 0 : -1}
+                onClick={() => setMobileOpen(false)}
+                style={{ transitionDelay: itemDelay }}
+                className={[
+                  "py-3.5 border-b border-white/10 text-[18px] font-semibold uppercase tracking-[0.6px] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                  itemMotion,
+                  isActive ? "text-[#ff6002]" : "text-white hover:text-[#ff7f33]",
+                ].join(" ")}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
     </>
   );
 }
