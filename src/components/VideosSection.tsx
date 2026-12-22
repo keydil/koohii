@@ -2,9 +2,10 @@
 
 import React, { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
+import { motion } from "framer-motion";
 import { VIDEOS_DATA, VideoItem } from "@/data/siteContent";
 import { SkewedButton } from "./SkewedButton";
-import { ScrollReveal } from "./ScrollReveal";
+import { EDITORIAL_EASE, ScrollReveal } from "./ScrollReveal";
 
 export function VideosSection() {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -85,11 +86,20 @@ export function VideosSection() {
             onScroll={updateScrollButtons}
             className="flex gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory pr-12 lg:pr-24 -mr-4 md:-mr-6 lg:-mr-12"
           >
-            {VIDEOS_DATA.map((video) => (
-              <button
+            {VIDEOS_DATA.map((video, idx) => (
+              <motion.button
                 key={video.id}
                 type="button"
                 onClick={() => setActiveVideo(video)}
+                initial={{ opacity: 0, y: 32, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.55,
+                  delay: Math.min(idx * 0.08, 0.35),
+                  ease: EDITORIAL_EASE,
+                }}
+                whileHover={{ y: -6, transition: { duration: 0.22, ease: "easeOut" } }}
                 className="group relative shrink-0 snap-start w-[260px] sm:w-[290px] lg:w-[314px] xl:w-[344px] aspect-[10/16] rounded-lg overflow-hidden bg-[#0a1f16] text-left cursor-pointer"
               >
                 <img
@@ -120,7 +130,7 @@ export function VideosSection() {
                 <span className="absolute bottom-6 right-5 w-12 h-12 rounded-full border-2 border-white flex items-center justify-center text-white bg-black/25 group-hover:bg-[#ff6002] group-hover:border-[#ff6002] group-hover:text-white group-hover:scale-110 transition-all duration-300">
                   <Play className="w-5 h-5 fill-current ml-0.5" />
                 </span>
-              </button>
+              </motion.button>
             ))}
           </div>
         </div>

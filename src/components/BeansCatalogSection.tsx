@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
+import { motion } from "framer-motion";
 import {
   AccentKey,
   BeanCategory,
@@ -10,7 +11,7 @@ import {
   ROASTERY_BEANS,
 } from "@/data/javanicaContent";
 import { SkewedButton } from "./SkewedButton";
-import { ScrollReveal } from "./ScrollReveal";
+import { EDITORIAL_EASE, ScrollReveal } from "./ScrollReveal";
 
 const ACCENT_BG: Record<AccentKey, string> = {
   orange: "bg-[#ff6002]",
@@ -76,7 +77,7 @@ export function BeansCatalogSection({
           </ScrollReveal>
         )}
 
-        {/* Minimal Editorial Underline Filter Bar */}
+        {/* Editorial Underline Filter Bar with Framer Motion Sliding Indicator */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e5ded0] mb-7 sm:mb-10">
           <div className="flex items-center gap-5 sm:gap-7 overflow-x-auto no-scrollbar">
             {TABS.map((tab) => {
@@ -93,7 +94,11 @@ export function BeansCatalogSection({
                 >
                   {tab === "ALL" ? "SEMUA" : tab}
                   {active && (
-                    <span className="absolute left-0 right-0 bottom-0 h-[3px] bg-[#ff6002]" />
+                    <motion.span
+                      layoutId={`beans-active-tab-${mode}`}
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      className="absolute left-0 right-0 bottom-0 h-[3px] bg-[#ff6002]"
+                    />
                   )}
                 </button>
               );
@@ -114,18 +119,39 @@ export function BeansCatalogSection({
           )}
         </div>
 
-        {/* Clean, Breathable 2-Col Mobile / 4-Col Desktop Gallery Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3.5 gap-y-7 sm:gap-x-6 sm:gap-y-10 lg:gap-x-7 lg:gap-y-12">
+        {/* Staggered Framer Motion Card-by-Card Gallery Grid */}
+        <motion.div
+          key={`${category}-${query}`}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.08 }}
+          variants={{
+            hidden: {},
+            visible: {
+              transition: { staggerChildren: 0.065 },
+            },
+          }}
+          className="grid grid-cols-2 lg:grid-cols-4 gap-x-3.5 gap-y-7 sm:gap-x-6 sm:gap-y-10 lg:gap-x-7 lg:gap-y-12"
+        >
           {visibleBeans.map((bean) => (
-            <article
+            <motion.article
               key={bean.id}
-              className="group flex flex-col min-w-0 transition-transform duration-300 ease-out hover:-translate-y-1"
+              variants={{
+                hidden: { opacity: 0, y: 28, scale: 0.96 },
+                visible: {
+                  opacity: 1,
+                  y: 0,
+                  scale: 1,
+                  transition: { duration: 0.52, ease: EDITORIAL_EASE },
+                },
+              }}
+              whileHover={{ y: -5, transition: { duration: 0.22, ease: "easeOut" } }}
+              className="group flex flex-col min-w-0"
             >
               <Link
                 href={`/produk/${bean.slug}`}
                 className="text-left flex flex-col flex-1 min-w-0"
               >
-                {/* Clean Photo — no badges pasted on top, just our crisp bottom wedge */}
                 <div
                   className={`relative w-full aspect-[4/3] overflow-hidden shrink-0 ${ACCENT_BG[bean.accent]}`}
                 >
@@ -138,7 +164,6 @@ export function BeansCatalogSection({
                   </figure>
                 </div>
 
-                {/* Minimal Typography Block */}
                 <div className="pt-3 sm:pt-4 flex flex-col flex-1 justify-between gap-3 sm:gap-4 min-w-0">
                   <div className="min-w-0">
                     <div className="flex items-center justify-between gap-2 text-[9.5px] sm:text-[11px] font-bold uppercase tracking-[0.08em] sm:tracking-[0.12em] text-[#6d7670]">
@@ -172,9 +197,9 @@ export function BeansCatalogSection({
                   </div>
                 </div>
               </Link>
-            </article>
+            </motion.article>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

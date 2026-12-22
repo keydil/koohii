@@ -1,8 +1,11 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
 import { BAR_MENU_ITEMS, formatRupiah } from "@/data/javanicaContent";
-import { ScrollReveal } from "./ScrollReveal";
+import { EDITORIAL_EASE, ScrollReveal } from "./ScrollReveal";
 
 export function BarMenuShowcaseSection() {
   const signatureDrinks = BAR_MENU_ITEMS.slice(0, 5);
@@ -51,31 +54,36 @@ export function BarMenuShowcaseSection() {
               </div>
 
               <ul className="divide-y divide-[#ece6dc]">
-                {signatureDrinks.map((drink) => (
-                  <li
+                {signatureDrinks.map((drink, idx) => (
+                  <motion.li
                     key={drink.id}
-                    className="py-3.5 sm:py-4 flex items-baseline justify-between gap-4 group transition-transform duration-200 hover:translate-x-1"
+                    initial={{ opacity: 0, x: -16 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.45, delay: idx * 0.06, ease: EDITORIAL_EASE }}
+                    whileHover={{ x: 5, transition: { duration: 0.18 } }}
+                    className="py-3.5 sm:py-4 flex items-baseline justify-between gap-4 group"
                   >
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-                      <h3 className="text-[16px] lg:text-[19px] font-bold text-[#0a1f16] group-hover:text-[#ff6002] transition-colors">
-                        {drink.name}
-                      </h3>
-                      <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.1em] text-[#7a827d]">
-                        {drink.serve.join(" / ")}
-                      </span>
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                        <h3 className="text-[16px] lg:text-[19px] font-bold text-[#0a1f16] group-hover:text-[#ff6002] transition-colors">
+                          {drink.name}
+                        </h3>
+                        <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.1em] text-[#7a827d]">
+                          {drink.serve.join(" / ")}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 text-[12px] sm:text-[13px] text-[#555e58] truncate">
+                        {drink.beanUsed}
+                      </p>
                     </div>
-                    <p className="mt-0.5 text-[12px] sm:text-[13px] text-[#555e58] truncate">
-                      {drink.beanUsed}
-                    </p>
-                  </div>
 
-                  <span className="text-[15px] lg:text-[17px] font-bold text-[#0a1f16] tabular-nums shrink-0">
-                    {formatRupiah(drink.price)}
-                  </span>
-                </li>
-              ))}
-            </ul>
+                    <span className="text-[15px] lg:text-[17px] font-bold text-[#0a1f16] tabular-nums shrink-0">
+                      {formatRupiah(drink.price)}
+                    </span>
+                  </motion.li>
+                ))}
+              </ul>
 
             <div className="pt-4 mt-1 border-t border-[#e5ded0] flex items-center justify-between gap-4">
               <span className="text-[11px] sm:text-[12px] text-[#7a827d]">

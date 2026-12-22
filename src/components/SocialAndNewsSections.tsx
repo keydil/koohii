@@ -3,6 +3,7 @@
 import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { motion } from "framer-motion";
 import {
   AccentTone,
   CONVERSATIONS_DATA,
@@ -10,7 +11,7 @@ import {
   WORLD_NEWS_DATA,
 } from "@/data/siteContent";
 import { SkewedButton } from "./SkewedButton";
-import { ScrollReveal } from "./ScrollReveal";
+import { EDITORIAL_EASE, ScrollReveal } from "./ScrollReveal";
 
 const ACCENT_BG: Record<AccentTone, string> = {
   boulder: "bg-[#ff6002]",
@@ -215,13 +216,17 @@ function SplitNewsSection({ id, heading, ctaLabel, ctaHref, items }: SplitNewsSe
           </div>
         </ScrollReveal>
 
-        <ScrollReveal delay={90}>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {items.map((item) => (
-              <article
-                key={item.id}
-                className="group transition-transform duration-300 ease-out hover:-translate-y-1"
-              >
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {items.map((item, idx) => (
+            <motion.article
+              key={item.id}
+              initial={{ opacity: 0, y: 28, scale: 0.97 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.55, delay: idx * 0.09, ease: EDITORIAL_EASE }}
+              whileHover={{ y: -5, transition: { duration: 0.22 } }}
+              className="group"
+            >
               <Link href={ctaHref} className="flex items-stretch h-full">
                 <div
                   className={`relative w-1/2 shrink-0 aspect-[4/3] overflow-hidden ${ACCENT_BG[item.accent]}`}
@@ -252,10 +257,9 @@ function SplitNewsSection({ id, heading, ctaLabel, ctaHref, items }: SplitNewsSe
                   </time>
                 </div>
               </Link>
-              </article>
-            ))}
-          </div>
-        </ScrollReveal>
+            </motion.article>
+          ))}
+        </div>
       </div>
     </section>
   );

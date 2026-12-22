@@ -2,6 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { motion } from "framer-motion";
 import { PHOTO_GALLERIES, PhotoGallery } from "@/data/siteContent";
 import { getBrandIdentity } from "@/lib/brandConfig";
 import { SkewedButton } from "./SkewedButton";
@@ -13,7 +14,7 @@ import {
   SumedangLogo,
 } from "./OriginLogos";
 import { GoFoodBadge, ShopeeBadge, TokopediaBadge } from "./MarketplaceLogos";
-import { ScrollReveal } from "./ScrollReveal";
+import { EDITORIAL_EASE, ScrollReveal } from "./ScrollReveal";
 
 export function PhotoGalleriesSection() {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -61,11 +62,20 @@ export function PhotoGalleriesSection() {
           ref={trackRef}
           className="flex gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory px-4 md:px-6"
         >
-          {PHOTO_GALLERIES.map((gal) => (
-            <button
+          {PHOTO_GALLERIES.map((gal, idx) => (
+            <motion.button
               key={gal.id}
               type="button"
               onClick={() => setSelectedGallery(gal)}
+              initial={{ opacity: 0, y: 30, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{
+                duration: 0.55,
+                delay: Math.min(idx * 0.08, 0.32),
+                ease: EDITORIAL_EASE,
+              }}
+              whileHover={{ y: -6, transition: { duration: 0.22 } }}
               className="group relative shrink-0 snap-start w-[300px] sm:w-[380px] lg:w-[460px] 2xl:w-[560px] aspect-[3/4] 2xl:aspect-[5/6] rounded-lg overflow-hidden bg-[#0e291e] cursor-pointer"
             >
               <img
@@ -85,7 +95,7 @@ export function PhotoGalleriesSection() {
                   {gal.photoCount}
                 </span>
               </div>
-            </button>
+            </motion.button>
           ))}
         </div>
       </div>
