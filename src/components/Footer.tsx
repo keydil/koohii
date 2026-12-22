@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BrandMark } from "./BrandMark";
 import { getBrandIdentity } from "@/lib/brandConfig";
 import { GoFoodBadge, ShopeeBadge, TokopediaBadge } from "./MarketplaceLogos";
+import { CoffeeBeanBackdrop } from "./CoffeeBeanBackdrop";
 
 const FOOTER_JAVANICA_COLUMNS = [
   {
@@ -110,24 +111,10 @@ export function Footer() {
   return (
     <footer
       id="footer"
-      className="relative bg-[#0e291e] text-white py-[35px] overflow-hidden"
+      className="relative bg-[#2c4330] text-white py-[42px] overflow-hidden"
     >
-      {/* Subtle dotted & curved pattern matching reference footer */}
-      <svg
-        className="absolute inset-0 w-full h-full opacity-[0.07] pointer-events-none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <defs>
-          <pattern id="javanica-footer-dots" width="48" height="48" patternUnits="userSpaceOnUse">
-            <circle cx="8" cy="8" r="1.5" fill="#e8dec8" />
-            <circle cx="32" cy="24" r="1.2" fill="#ff6002" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#javanica-footer-dots)" />
-        <circle cx="92%" cy="15%" r="260" fill="none" stroke="#7ad09d" strokeWidth="1.5" />
-        <circle cx="8%" cy="85%" r="220" fill="none" stroke="#ff6002" strokeWidth="1.2" />
-      </svg>
+      {/* Signature Rimba Botanical Coffee Bean, Leaf & Dot-Grid SVG Backdrop */}
+      <CoffeeBeanBackdrop variant="footer" />
 
       <div className="wc-container relative z-10">
         {/* Row 1: Brand Logo + Circular Outlined Social Icons (centered stack on mobile, left+right on lg+) */}
@@ -138,12 +125,12 @@ export function Footer() {
 
           <nav
             aria-label="Social navigation"
-            className="flex flex-wrap lg:flex-nowrap items-center justify-center lg:justify-end gap-2"
+            className="flex flex-wrap lg:flex-nowrap items-center justify-center lg:justify-end gap-2.5"
           >
             {SOCIAL_LINKS.map((soc) => {
               const isExternal = soc.href.startsWith("http");
               const iconClass =
-                "w-[34px] h-[34px] rounded-full border border-[#e8dec8]/65 flex items-center justify-center text-white opacity-75 hover:opacity-100 hover:text-[#ff6002] hover:border-[#ff6002] transition-all";
+                "w-[36px] h-[36px] rounded-full border border-[#ebe0be]/55 flex items-center justify-center text-white opacity-85 hover:opacity-100 hover:bg-[#ff6002] hover:text-white hover:border-[#ff6002] transition-all";
 
               if (isExternal) {
                 return (
@@ -174,7 +161,7 @@ export function Footer() {
         </div>
 
         {/* Top Horizontal Divider */}
-        <hr className="h-px my-6 bg-[#e8dec8]/25 border-0" />
+        <hr className="h-px my-6 bg-[#ebe0be]/25 border-0" />
 
         {/* Row 2: Sitemap Navigation — LEFT-ALIGNED stack on mobile, 7-column CENTERED row on desktop (lg+) */}
         <div className="mb-4 flex flex-col gap-6 lg:flex-row lg:flex-nowrap lg:items-start lg:justify-center lg:gap-5 xl:gap-8">
@@ -186,12 +173,12 @@ export function Footer() {
               {col.href ? (
                 <Link
                   href={col.href}
-                  className="text-[18px] lg:text-[15px] xl:text-[17px] font-bold uppercase tracking-[0.02em] text-[#e8dec8] hover:text-[#ff7f33] transition-colors whitespace-nowrap"
+                  className="text-[18px] lg:text-[15px] xl:text-[17px] font-bold uppercase tracking-[0.03em] text-[#ebe0be] hover:text-[#ff7f33] transition-colors whitespace-nowrap"
                 >
                   {col.title}
                 </Link>
               ) : (
-                <h3 className="text-[18px] lg:text-[15px] xl:text-[17px] font-bold uppercase tracking-[0.02em] text-[#e8dec8] pb-[10px] whitespace-nowrap">
+                <h3 className="text-[18px] lg:text-[15px] xl:text-[17px] font-bold uppercase tracking-[0.03em] text-[#ebe0be] pb-[10px] whitespace-nowrap">
                   {col.title}
                 </h3>
               )}
@@ -202,7 +189,7 @@ export function Footer() {
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="text-[15px] lg:text-[13px] xl:text-[15px] font-medium uppercase tracking-[0.02em] leading-[1.35] text-white/90 hover:text-[#ff7f33] transition-colors whitespace-nowrap"
+                        className="text-[15px] lg:text-[13px] xl:text-[15px] font-medium uppercase tracking-[0.02em] leading-[1.35] text-white/95 hover:text-[#ebe0be] transition-colors whitespace-nowrap"
                       >
                         {link.label}
                       </Link>
@@ -233,7 +220,7 @@ export function Footer() {
           />
         </div>
 
-        {/* Row 4: Centered Legal Navigation in Warm Cream */}
+        {/* Row 4: Centered Legal Navigation in Warm Oat Cream */}
         <nav
           aria-label="Legal navigation"
           className="flex flex-row flex-wrap items-center justify-center gap-x-5 gap-y-2 lg:gap-16 mb-6"
@@ -242,7 +229,7 @@ export function Footer() {
             <Link
               key={item.label}
               href={item.href}
-              className="text-[14px] lg:text-[18px] font-semibold lg:font-bold uppercase tracking-[0.04em] text-[#e8dec8] hover:text-[#ff7f33] transition-colors"
+              className="text-[14px] lg:text-[18px] font-semibold lg:font-bold uppercase tracking-[0.04em] text-[#ebe0be] hover:text-[#ff7f33] transition-colors"
             >
               {item.label}
             </Link>
@@ -250,8 +237,8 @@ export function Footer() {
         </nav>
 
         {/* Bottom Horizontal Divider + Centered Copyright */}
-        <hr className="h-px my-6 bg-[#e8dec8]/25 border-0" />
-        <p className="text-center text-[13px] lg:text-[15px] text-[#e8dec8]/50">
+        <hr className="h-px my-6 bg-[#ebe0be]/25 border-0" />
+        <p className="text-center text-[13px] lg:text-[15px] text-[#ebe0be]/65">
           {brand.copyright} · Jl. BKR No. 155, Bandung
         </p>
       </div>

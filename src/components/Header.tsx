@@ -9,6 +9,7 @@ import { BrandMark } from "./BrandMark";
 import { JAVANICA_NAV_ITEMS, NavEntry } from "@/data/javanicaContent";
 import { useCart } from "./CartContext";
 import { EDITORIAL_EASE } from "./ScrollReveal";
+import { CoffeeBeanBackdrop } from "./CoffeeBeanBackdrop";
 
 function isNavItemActive(item: NavEntry, pathname: string): boolean {
   if (item.href && pathname === item.href) return true;
@@ -60,7 +61,7 @@ export function Header() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 h-[76px] lg:h-[100px] bg-[#0e291e] text-white flex items-center shadow-[0_2px_14px_rgba(10,31,22,0.34)] border-b border-white/5">
+      <header className="fixed top-0 left-0 right-0 z-50 h-[76px] lg:h-[100px] bg-[#2c4330] text-white flex items-center shadow-[0_2px_14px_rgba(30,49,34,0.28)] border-b border-[#ebe0be]/15">
         <div ref={navRef} className="wc-container relative flex items-center justify-between gap-4">
           {/* Mobile Left: Framer Motion Morphing Hamburger Button (≡ <-> ×) */}
           <button
@@ -138,7 +139,7 @@ export function Header() {
                             transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
                             className="absolute top-full -left-4 pt-0 z-50"
                           >
-                            <div className="min-w-[230px] p-6 bg-[#0e291e] -skew-x-[11deg] origin-top flex flex-col gap-3 shadow-2xl border-t-2 border-[#ff6002]">
+                            <div className="min-w-[230px] p-6 bg-[#2c4330] -skew-x-[11deg] origin-top flex flex-col gap-3 shadow-2xl border-t-2 border-[#ff6002]">
                               {item.dropdown.map((sub) => {
                                 const subActive = pathname === sub.href;
                                 return (
@@ -228,7 +229,7 @@ export function Header() {
               <ShoppingBag className="w-4 h-4 relative z-10" strokeWidth={2.3} />
               <span className="relative z-10">KERANJANG</span>
               {totalCount > 0 && (
-                <span className="relative z-10 ml-0.5 px-1.5 py-0.5 text-[11px] leading-none rounded-full bg-[#0e291e] text-[#ff7f33] font-bold">
+                <span className="relative z-10 ml-0.5 px-1.5 py-0.5 text-[11px] leading-none rounded-full bg-[#2c4330] text-[#ebe0be] font-bold">
                   {totalCount}
                 </span>
               )}
@@ -246,8 +247,9 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -14 }}
             transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
-            className="fixed inset-0 top-[76px] z-40 bg-[#0e291e]/98 backdrop-blur-md text-white overflow-y-auto lg:hidden p-6"
+            className="fixed inset-0 top-[76px] z-40 bg-[#2c4330] text-white overflow-y-auto lg:hidden p-6"
           >
+            <CoffeeBeanBackdrop variant="banner" />
             <motion.nav
               initial="hidden"
               animate="visible"
@@ -255,7 +257,7 @@ export function Header() {
                 hidden: {},
                 visible: { transition: { staggerChildren: 0.055, delayChildren: 0.04 } },
               }}
-              className="flex flex-col gap-1"
+              className="relative z-10 flex flex-col gap-1"
             >
               {JAVANICA_NAV_ITEMS.map((item) => {
                 const isActive = isNavItemActive(item, pathname);

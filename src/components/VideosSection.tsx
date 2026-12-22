@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { VIDEOS_DATA, VideoItem } from "@/data/siteContent";
 import { SkewedButton } from "./SkewedButton";
 import { EDITORIAL_EASE, ScrollReveal } from "./ScrollReveal";
+import { CoffeeBeanBackdrop } from "./CoffeeBeanBackdrop";
 
 export function VideosSection() {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -28,24 +29,12 @@ export function VideosSection() {
 
   return (
     <section id="videos" className="relative py-10 lg:py-12 overflow-x-clip">
-      {/* Clipped Deep Tea-Leaf Forest Green Top Backdrop with Botanical Watermark */}
+      {/* Clipped Rimba Botanical Forest Green Top Backdrop with Coffee Bean SVG */}
       <div
-        className="absolute top-0 left-0 right-0 h-[310px] lg:h-[340px] bg-[#0e291e] wc-hero-clip pointer-events-none overflow-hidden"
+        className="absolute top-0 left-0 right-0 h-[310px] lg:h-[340px] bg-[#2c4330] wc-hero-clip pointer-events-none overflow-hidden"
         aria-hidden="true"
       >
-        <svg
-          className="absolute inset-0 w-full h-full opacity-[0.08]"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <defs>
-            <pattern id="koohii-video-watermark" width="180" height="180" patternUnits="userSpaceOnUse">
-              <circle cx="90" cy="90" r="64" fill="none" stroke="#e8dec8" strokeWidth="1.5" />
-              <path d="M30 40 C55 15, 95 20, 85 55 C75 80, 35 70, 30 40 Z" fill="none" stroke="#7ad09d" strokeWidth="1.2" />
-              <ellipse cx="140" cy="135" rx="18" ry="26" transform="rotate(-20 140 135)" fill="none" stroke="#ff6002" strokeWidth="1.2" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#koohii-video-watermark)" />
-        </svg>
+        <CoffeeBeanBackdrop variant="section" />
       </div>
 
       {/* Section Header */}

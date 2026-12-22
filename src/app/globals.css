@@ -1,26 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  /* KOOHII COFFEE & TEA — Brand Color System
-     #ff6002 Persimmon Roast Orange + Deep Tea-Leaf Forest Green + Warm Washi Neutrals */
+  /* JAVANICA COFFEE & ROASTERY — Rimba Botanical Forest Green + #ff6002 Persimmon Roast + Oat Cream */
   --color-white: #ffffff;
   --color-black: #171513;
-  --color-tea-dark: #0a1f16;
-  --color-tea-forest: #0e291e;
-  --color-tea-deep: #153c2c;
-  --color-tea-leaf: #2d7a4f;
-  --color-tea-matcha: #459666;
-  --color-tea-mint: #7ad09d;
+  --color-tea-dark: #1e3122;
+  --color-tea-forest: #2c4330;
+  --color-tea-deep: #37513c;
+  --color-tea-leaf: #3f6b47;
+  --color-tea-matcha: #55845d;
+  --color-tea-mint: #86a38a;
 
-  /* Signature Koohii Accent (#ff6002) */
+  /* Signature Roast Orange (#ff6002) & Oat Cream (#ebe0be) */
   --color-koohii-orange: #ff6002;
   --color-koohii-orange-light: #ff7f33;
   --color-koohii-amber: #ffb347;
   --color-hojicha: #b5621e;
-  --color-washi-cream: #e8dec8;
+  --color-washi-cream: #ebe0be;
   --color-washi-soft: #f7f4ee;
   --color-washi-border: #e3dcd0;
-  --color-slate-muted: #5b6961;
+  --color-slate-muted: #556458;
   --color-grey: #767d78;
   --color-card-date: #4c524e;
 
