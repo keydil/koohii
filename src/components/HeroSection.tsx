@@ -1,8 +1,12 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
 import { AccentKey, HERO_HIGHLIGHTS } from "@/data/javanicaContent";
 import { SkewedButton } from "./SkewedButton";
+import { EDITORIAL_EASE } from "./ScrollReveal";
 
 const ACCENT_BG: Record<AccentKey, string> = {
   orange: "bg-[#ff6002]",
@@ -16,10 +20,13 @@ export function HeroSection() {
     <section id="hero" className="relative mb-14 lg:mb-20">
       {/* Full-bleed Hero with signature diagonal bottom cut */}
       <div className="relative w-full aspect-[4/5] sm:aspect-[16/10] lg:aspect-[16/8] min-h-[520px] max-h-[760px] overflow-hidden wc-hero-clip bg-[#0e291e]">
-        <img
+        <motion.img
           src="/images/hero.jpg"
           alt="Javanica Coffee & Roastery Bandung"
-          className="absolute inset-0 w-full h-full object-cover object-center animate-hero-zoom"
+          initial={{ scale: 1.1, opacity: 0.85 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 1.25, ease: EDITORIAL_EASE }}
+          className="absolute inset-0 w-full h-full object-cover object-center"
         />
 
         <div
@@ -28,29 +35,70 @@ export function HeroSection() {
         />
 
         <div className="relative z-10 h-full wc-container flex flex-col justify-end pb-14 sm:pb-20 lg:pb-28 xl:pb-44 2xl:pb-48">
-          <div className="max-w-[660px] flex flex-col gap-4 lg:gap-5">
-            <span
-              style={{ animationDelay: "40ms" }}
-              className="animate-hero-up text-[#ff7f33] text-[12px] lg:text-[14px] font-bold uppercase tracking-[0.16em]"
+          <motion.div
+            initial="hidden"
+            animate="visible"
+            variants={{
+              hidden: {},
+              visible: {
+                transition: { staggerChildren: 0.09, delayChildren: 0.05 },
+              },
+            }}
+            className="max-w-[660px] flex flex-col gap-4 lg:gap-5"
+          >
+            <motion.span
+              variants={{
+                hidden: { opacity: 0, y: 20 },
+                visible: {
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.55, ease: EDITORIAL_EASE },
+                },
+              }}
+              className="text-[#ff7f33] text-[12px] lg:text-[14px] font-bold uppercase tracking-[0.16em]"
             >
               BANDUNG ROASTERY · JL. BKR NO. 155
-            </span>
-            <h1
-              style={{ animationDelay: "120ms" }}
-              className="animate-hero-up text-white text-[34px] sm:text-[44px] lg:text-[54px] font-bold leading-[106%] tracking-[-0.01em]"
+            </motion.span>
+
+            <motion.h1
+              variants={{
+                hidden: { opacity: 0, y: 30 },
+                visible: {
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.65, ease: EDITORIAL_EASE },
+                },
+              }}
+              className="text-white text-[34px] sm:text-[44px] lg:text-[54px] font-bold leading-[106%] tracking-[-0.01em]"
             >
               Freshly Roasted West Java Beans.
-            </h1>
-            <p
-              style={{ animationDelay: "200ms" }}
-              className="animate-hero-up text-[#e8dec8]/90 text-[15px] lg:text-[18px] leading-[155%] max-w-lg font-normal"
+            </motion.h1>
+
+            <motion.p
+              variants={{
+                hidden: { opacity: 0, y: 22 },
+                visible: {
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.6, ease: EDITORIAL_EASE },
+                },
+              }}
+              className="text-[#e8dec8]/90 text-[15px] lg:text-[18px] leading-[155%] max-w-lg font-normal"
             >
               House blend &amp; single origin pegunungan Jawa Barat. Disangrai rutin di tempat,
               bisa giling langsung sesuai alat seduhmu.
-            </p>
-            <div
-              style={{ animationDelay: "280ms" }}
-              className="animate-hero-up flex flex-wrap items-center gap-6 pt-2"
+            </motion.p>
+
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 20 },
+                visible: {
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.55, ease: EDITORIAL_EASE },
+                },
+              }}
+              className="flex flex-wrap items-center gap-6 pt-2"
             >
               <SkewedButton href="/shop">BELI BIJI KOPI</SkewedButton>
               <Link
@@ -60,23 +108,30 @@ export function HeroSection() {
                 <span>KUNJUNGI BKR 155</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover/visit:translate-x-1" />
               </Link>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </div>
 
-      {/* 3 Clean Overlapping Pillar Cards */}
+      {/* 3 Overlapping Pillar Cards with Punchy Staggered Spring Entrance */}
       <div className="wc-container relative z-20 -mt-10 sm:-mt-14 lg:-mt-20 xl:-mt-32 2xl:-mt-40">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
           {HERO_HIGHLIGHTS.map((card, idx) => (
-            <article
+            <motion.article
               key={card.id}
-              style={{ animationDelay: `${320 + idx * 90}ms` }}
-              className="animate-hero-up group flex flex-col transition-transform duration-300 ease-out hover:-translate-y-1.5"
+              initial={{ opacity: 0, y: 38, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{
+                duration: 0.65,
+                delay: 0.3 + idx * 0.11,
+                ease: EDITORIAL_EASE,
+              }}
+              whileHover={{ y: -6, transition: { duration: 0.25, ease: "easeOut" } }}
+              className="group flex flex-col"
             >
               <Link href={card.href} className="flex flex-col h-full">
                 <div
-                  className={`relative w-full aspect-video overflow-hidden shrink-0 ${ACCENT_BG[card.accent]}`}
+                  className={`relative w-full aspect-video overflow-hidden shrink-0 shadow-md ${ACCENT_BG[card.accent]}`}
                 >
                   <figure className="absolute inset-0 w-full h-full overflow-hidden wc-cutter-bottom">
                     <img
@@ -96,7 +151,7 @@ export function HeroSection() {
                   </h3>
                 </div>
               </Link>
-            </article>
+            </motion.article>
           ))}
         </div>
       </div>

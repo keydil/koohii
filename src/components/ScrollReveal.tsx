@@ -1,55 +1,95 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
+import { motion, MotionConfig } from "framer-motion";
+
+export const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
+
+export function MotionProvider({ children }: { children: React.ReactNode }) {
+  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+}
 
 interface ScrollRevealProps {
   children: React.ReactNode;
   className?: string;
   delay?: number;
+  y?: number;
 }
 
 /**
- * Editorial Scroll Reveal — halus & tipis (16px fade-up, trigger sekali saat masuk viewport).
- * Otomatis nonaktif kalau user mengaktifkan prefers-reduced-motion.
+ * Framer Motion Scroll Reveal — halus tapi kerasa "nendang" saat masuk layar.
  */
-export function ScrollReveal({ children, className = "", delay = 0 }: ScrollRevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setVisible(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -36px 0px" }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
+export function ScrollReveal({
+  children,
+  className = "",
+  delay = 0,
+  y = 28,
+}: ScrollRevealProps) {
   return (
-    <div
-      ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={[
-        "transition-[opacity,transform] duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform",
-        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4",
-        className,
-      ].join(" ")}
+    <motion.div
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{
+        duration: 0.65,
+        delay: delay / 1000,
+        ease: EDITORIAL_EASE,
+      }}
+      className={className}
     >
       {children}
-    </div>
+    </motion.div>
+  );
+}
+
+interface StaggerGridProps {
+  children: React.ReactNode;
+  className?: string;
+  stagger?: number;
+}
+
+export function StaggerGrid({ children, className = "", stagger = 0.08 }: StaggerGridProps) {
+  return (
+    <motion.div
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.1 }}
+      variants={{
+        hidden: {},
+        visible: {
+          transition: {
+            staggerChildren: stagger,
+          },
+        },
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function StaggerCard({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <motion.div
+      variants={{
+        hidden: { opacity: 0, y: 26, scale: 0.97 },
+        visible: {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          transition: { duration: 0.55, ease: EDITORIAL_EASE },
+        },
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
   );
 }

@@ -4,9 +4,11 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Search, ShoppingBag } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 import { BrandMark } from "./BrandMark";
 import { JAVANICA_NAV_ITEMS, NavEntry } from "@/data/javanicaContent";
 import { useCart } from "./CartContext";
+import { EDITORIAL_EASE } from "./ScrollReveal";
 
 function isNavItemActive(item: NavEntry, pathname: string): boolean {
   if (item.href && pathname === item.href) return true;
@@ -60,7 +62,7 @@ export function Header() {
     <>
       <header className="fixed top-0 left-0 right-0 z-50 h-[76px] lg:h-[100px] bg-[#0e291e] text-white flex items-center shadow-[0_2px_14px_rgba(10,31,22,0.34)] border-b border-white/5">
         <div ref={navRef} className="wc-container relative flex items-center justify-between gap-4">
-          {/* Mobile Left: Animated Morphing Hamburger Button (≡ <-> ×) */}
+          {/* Mobile Left: Framer Motion Morphing Hamburger Button (≡ <-> ×) */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -68,20 +70,20 @@ export function Header() {
             aria-label="Toggle mobile menu"
             aria-expanded={mobileOpen}
           >
-            <span
-              className={`block w-[22px] h-[2px] rounded-full bg-current transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center ${
-                mobileOpen ? "translate-y-[7px] rotate-45" : ""
-              }`}
+            <motion.span
+              animate={mobileOpen ? { y: 7, rotate: 45 } : { y: 0, rotate: 0 }}
+              transition={{ type: "spring", stiffness: 360, damping: 28 }}
+              className="block w-[22px] h-[2px] rounded-full bg-current origin-center"
             />
-            <span
-              className={`block w-[22px] h-[2px] rounded-full bg-current transition-all duration-200 ${
-                mobileOpen ? "opacity-0 scale-x-0" : "opacity-100 scale-x-100"
-              }`}
+            <motion.span
+              animate={mobileOpen ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }}
+              transition={{ duration: 0.18 }}
+              className="block w-[22px] h-[2px] rounded-full bg-current"
             />
-            <span
-              className={`block w-[22px] h-[2px] rounded-full bg-current transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center ${
-                mobileOpen ? "-translate-y-[7px] -rotate-45" : ""
-              }`}
+            <motion.span
+              animate={mobileOpen ? { y: -7, rotate: -45 } : { y: 0, rotate: 0 }}
+              transition={{ type: "spring", stiffness: 360, damping: 28 }}
+              className="block w-[22px] h-[2px] rounded-full bg-current origin-center"
             />
           </button>
 
@@ -127,30 +129,38 @@ export function Header() {
                         )}
                       </button>
 
-                      {isOpen && (
-                        <div className="absolute top-full -left-4 pt-0 z-50">
-                          <div className="min-w-[230px] p-6 bg-[#0e291e] -skew-x-[11deg] origin-top flex flex-col gap-3 shadow-2xl border-t-2 border-[#ff6002]">
-                            {item.dropdown.map((sub) => {
-                              const subActive = pathname === sub.href;
-                              return (
-                                <Link
-                                  key={sub.label}
-                                  href={sub.href}
-                                  onClick={() => setOpenDropdown(null)}
-                                  className={[
-                                    "skew-x-[11deg] text-[16px] xl:text-[17px] font-medium italic uppercase leading-[24px] tracking-[0.03em] transition-colors whitespace-nowrap",
-                                    subActive
-                                      ? "text-[#ff6002]"
-                                      : "text-[#f5efe4] hover:text-[#ff7f33]",
-                                  ].join(" ")}
-                                >
-                                  {sub.label}
-                                </Link>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      )}
+                      <AnimatePresence>
+                        {isOpen && (
+                          <motion.div
+                            initial={{ opacity: 0, y: -8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -6 }}
+                            transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
+                            className="absolute top-full -left-4 pt-0 z-50"
+                          >
+                            <div className="min-w-[230px] p-6 bg-[#0e291e] -skew-x-[11deg] origin-top flex flex-col gap-3 shadow-2xl border-t-2 border-[#ff6002]">
+                              {item.dropdown.map((sub) => {
+                                const subActive = pathname === sub.href;
+                                return (
+                                  <Link
+                                    key={sub.label}
+                                    href={sub.href}
+                                    onClick={() => setOpenDropdown(null)}
+                                    className={[
+                                      "skew-x-[11deg] text-[16px] xl:text-[17px] font-medium italic uppercase leading-[24px] tracking-[0.03em] transition-colors whitespace-nowrap",
+                                      subActive
+                                        ? "text-[#ff6002]"
+                                        : "text-[#f5efe4] hover:text-[#ff7f33]",
+                                    ].join(" ")}
+                                  >
+                                    {sub.label}
+                                  </Link>
+                                );
+                              })}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </div>
                   );
                 }
@@ -213,7 +223,7 @@ export function Header() {
             <Link
               href="/keranjang"
               aria-label="Buka halaman keranjang belanja"
-              className="hidden lg:inline-flex relative items-center gap-2 py-2 px-4 before:content-[''] before:absolute before:inset-0 before:-skew-x-12 before:bg-[#ff6002] hover:before:bg-[#ff7f33] before:transition-colors text-white font-semibold uppercase text-[13px] xl:text-[15px] tracking-[0.05em] whitespace-nowrap"
+              className="hidden lg:inline-flex relative items-center gap-2 py-2 px-4 before:content-[''] before:absolute before:inset-0 before:-skew-x-12 before:bg-[#ff6002] hover:before:bg-[#ff7f33] before:transition-colors text-white font-semibold uppercase text-[13px] xl:text-[15px] tracking-[0.05em] whitespace-nowrap transition-transform duration-200 hover:-translate-y-0.5"
             >
               <ShoppingBag className="w-4 h-4 relative z-10" strokeWidth={2.3} />
               <span className="relative z-10">KERANJANG</span>
@@ -227,99 +237,125 @@ export function Header() {
         </div>
       </header>
 
-      {/* Smooth Animated Mobile Menu Drawer */}
-      <div
-        aria-hidden={!mobileOpen}
-        className={[
-          "fixed inset-0 top-[76px] z-40 bg-[#0e291e]/98 backdrop-blur-md text-white overflow-y-auto lg:hidden p-6",
-          "transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-          mobileOpen
-            ? "opacity-100 translate-y-0 pointer-events-auto"
-            : "opacity-0 -translate-y-3 pointer-events-none",
-        ].join(" ")}
-      >
-        <nav className="flex flex-col gap-1">
-          {JAVANICA_NAV_ITEMS.map((item, idx) => {
-            const isActive = isNavItemActive(item, pathname);
-            const itemDelay = mobileOpen ? `${50 + idx * 40}ms` : "0ms";
-            const itemMotion = mobileOpen
-              ? "opacity-100 translate-y-0"
-              : "opacity-0 -translate-y-2";
+      {/* Framer Motion Animated Mobile Menu Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            key="mobile-nav-drawer"
+            initial={{ opacity: 0, y: -16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -14 }}
+            transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
+            className="fixed inset-0 top-[76px] z-40 bg-[#0e291e]/98 backdrop-blur-md text-white overflow-y-auto lg:hidden p-6"
+          >
+            <motion.nav
+              initial="hidden"
+              animate="visible"
+              variants={{
+                hidden: {},
+                visible: { transition: { staggerChildren: 0.055, delayChildren: 0.04 } },
+              }}
+              className="flex flex-col gap-1"
+            >
+              {JAVANICA_NAV_ITEMS.map((item) => {
+                const isActive = isNavItemActive(item, pathname);
 
-            if (item.dropdown) {
-              const expanded = mobileAccordion === item.label;
-              return (
-                <div
-                  key={item.label}
-                  style={{ transitionDelay: itemDelay }}
-                  className={`border-b border-white/10 pb-1 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${itemMotion}`}
-                >
-                  <button
-                    type="button"
-                    tabIndex={mobileOpen ? 0 : -1}
-                    onClick={() => setMobileAccordion(expanded ? null : item.label)}
-                    className="w-full flex items-center justify-between py-3.5 text-[18px] font-semibold uppercase tracking-[0.6px] text-left cursor-pointer"
-                  >
-                    <span className={expanded || isActive ? "text-[#ff6002]" : "text-white"}>
-                      {item.label}
-                    </span>
-                    <ChevronDown
-                      className={`w-5 h-5 transition-transform duration-300 ease-out ${
-                        expanded ? "rotate-180 text-[#ff6002]" : ""
-                      }`}
-                    />
-                  </button>
+                if (item.dropdown) {
+                  const expanded = mobileAccordion === item.label;
+                  return (
+                    <motion.div
+                      key={item.label}
+                      variants={{
+                        hidden: { opacity: 0, x: -16 },
+                        visible: {
+                          opacity: 1,
+                          x: 0,
+                          transition: { duration: 0.35, ease: EDITORIAL_EASE },
+                        },
+                      }}
+                      className="border-b border-white/10 pb-1"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setMobileAccordion(expanded ? null : item.label)}
+                        className="w-full flex items-center justify-between py-3.5 text-[18px] font-semibold uppercase tracking-[0.6px] text-left cursor-pointer"
+                      >
+                        <span className={expanded || isActive ? "text-[#ff6002]" : "text-white"}>
+                          {item.label}
+                        </span>
+                        <motion.span
+                          animate={{ rotate: expanded ? 180 : 0 }}
+                          transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
+                        >
+                          <ChevronDown
+                            className={`w-5 h-5 ${expanded ? "text-[#ff6002]" : ""}`}
+                          />
+                        </motion.span>
+                      </button>
 
-                  {/* Smooth Grid-Row Accordion */}
-                  <div
-                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                      expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                    }`}
-                  >
-                    <div className="overflow-hidden">
-                      <div className="flex flex-col gap-2.5 pl-4 pb-3.5 pt-0.5">
-                        {item.dropdown.map((sub) => (
-                          <Link
-                            key={sub.label}
-                            href={sub.href}
-                            tabIndex={mobileOpen && expanded ? 0 : -1}
-                            onClick={() => setMobileOpen(false)}
-                            className={[
-                              "text-[16px] italic uppercase font-medium transition-colors",
-                              pathname === sub.href
-                                ? "text-[#ff6002]"
-                                : "text-[#e8dec8] hover:text-[#ff7f33]",
-                            ].join(" ")}
+                      <AnimatePresence initial={false}>
+                        {expanded && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
+                            className="overflow-hidden"
                           >
-                            {sub.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              );
-            }
+                            <div className="flex flex-col gap-2.5 pl-4 pb-3.5 pt-0.5">
+                              {item.dropdown.map((sub) => (
+                                <Link
+                                  key={sub.label}
+                                  href={sub.href}
+                                  onClick={() => setMobileOpen(false)}
+                                  className={[
+                                    "text-[16px] italic uppercase font-medium transition-colors",
+                                    pathname === sub.href
+                                      ? "text-[#ff6002]"
+                                      : "text-[#e8dec8] hover:text-[#ff7f33]",
+                                  ].join(" ")}
+                                >
+                                  {sub.label}
+                                </Link>
+                              ))}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </motion.div>
+                  );
+                }
 
-            return (
-              <Link
-                key={item.label}
-                href={item.href || "/"}
-                tabIndex={mobileOpen ? 0 : -1}
-                onClick={() => setMobileOpen(false)}
-                style={{ transitionDelay: itemDelay }}
-                className={[
-                  "py-3.5 border-b border-white/10 text-[18px] font-semibold uppercase tracking-[0.6px] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                  itemMotion,
-                  isActive ? "text-[#ff6002]" : "text-white hover:text-[#ff7f33]",
-                ].join(" ")}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-      </div>
+                return (
+                  <motion.div
+                    key={item.label}
+                    variants={{
+                      hidden: { opacity: 0, x: -16 },
+                      visible: {
+                        opacity: 1,
+                        x: 0,
+                        transition: { duration: 0.35, ease: EDITORIAL_EASE },
+                      },
+                    }}
+                    className="border-b border-white/10"
+                  >
+                    <Link
+                      href={item.href || "/"}
+                      onClick={() => setMobileOpen(false)}
+                      className={[
+                        "block py-3.5 text-[18px] font-semibold uppercase tracking-[0.6px] transition-colors",
+                        isActive ? "text-[#ff6002]" : "text-white hover:text-[#ff7f33]",
+                      ].join(" ")}
+                    >
+                      {item.label}
+                    </Link>
+                  </motion.div>
+                );
+              })}
+            </motion.nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }
