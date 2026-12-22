@@ -42,10 +42,10 @@ export const metadata: Metadata = {
     description: brand.description,
     images: [
       {
-        url: "/images/hero.jpg",
+        url: "/images/hero-matcha-latte.jpg",
         width: 1200,
         height: 630,
-        alt: "Javanica Coffee & Roastery Bandung — Freshly Roasted West Java Beans",
+        alt: "Javanica Coffee & Roastery Bandung — Freshly Roasted West Java Beans & Matcha Bar",
       },
     ],
   },
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: brand.title,
     description: brand.description,
-    images: ["/images/hero.jpg"],
+    images: ["/images/hero-matcha-latte.jpg"],
   },
   robots: {
     index: true,

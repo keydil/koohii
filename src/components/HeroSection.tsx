@@ -10,7 +10,7 @@ import { EDITORIAL_EASE } from "./ScrollReveal";
 
 const ACCENT_BG: Record<AccentKey, string> = {
   orange: "bg-[#ff6002]",
-  tea: "bg-[#2d7a4f]",
+  tea: "bg-[#3f6b47]",
   hojicha: "bg-[#b5621e]",
   forest: "bg-[#1a5c45]",
 };
@@ -19,18 +19,18 @@ export function HeroSection() {
   return (
     <section id="hero" className="relative mb-14 lg:mb-20">
       {/* Full-bleed Hero with signature diagonal bottom cut */}
-      <div className="relative w-full aspect-[4/5] sm:aspect-[16/10] lg:aspect-[16/8] min-h-[520px] max-h-[760px] overflow-hidden wc-hero-clip bg-[#0e291e]">
+      <div className="relative w-full aspect-[4/5] sm:aspect-[16/10] lg:aspect-[16/8] min-h-[520px] max-h-[760px] overflow-hidden wc-hero-clip bg-[#2c4330]">
         <motion.img
-          src="/images/hero.jpg"
-          alt="Javanica Coffee & Roastery Bandung"
+          src="/images/hero-matcha-latte.jpg"
+          alt="Javanica Coffee & Roastery — Ceremonial Matcha Latte Art & West Java Beans"
           initial={{ scale: 1.1, opacity: 0.85 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 1.25, ease: EDITORIAL_EASE }}
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          className="absolute inset-0 w-full h-full object-cover object-[72%_center] lg:object-center"
         />
 
         <div
-          className="absolute inset-0 bg-gradient-to-t from-[#0a1f16]/92 via-[#0a1f16]/50 to-transparent lg:bg-gradient-to-r lg:from-[#0a1f16]/90 lg:via-[#0a1f16]/50 lg:to-transparent lg:w-[66%]"
+          className="absolute inset-0 bg-gradient-to-t from-[#1e3122]/92 via-[#1e3122]/50 to-transparent lg:bg-gradient-to-r lg:from-[#1e3122]/90 lg:via-[#1e3122]/50 lg:to-transparent lg:w-[66%]"
           aria-hidden="true"
         />
 
@@ -83,7 +83,7 @@ export function HeroSection() {
                   transition: { duration: 0.6, ease: EDITORIAL_EASE },
                 },
               }}
-              className="text-[#e8dec8]/90 text-[15px] lg:text-[18px] leading-[155%] max-w-lg font-normal"
+              className="text-[#ebe0be]/90 text-[15px] lg:text-[18px] leading-[155%] max-w-lg font-normal"
             >
               House blend &amp; single origin pegunungan Jawa Barat. Disangrai rutin di tempat,
               bisa giling langsung sesuai alat seduhmu.
@@ -146,7 +146,7 @@ export function HeroSection() {
                   <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#5b6961]">
                     {card.tag}
                   </span>
-                  <h3 className="text-[19px] lg:text-[21px] font-semibold leading-[126%] text-[#0a1f16] group-hover:text-[#ff6002] transition-colors">
+                  <h3 className="text-[19px] lg:text-[21px] font-semibold leading-[126%] text-[#1e3122] group-hover:text-[#ff6002] transition-colors">
                     {card.title}
                   </h3>
                 </div>
