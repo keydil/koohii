@@ -15,14 +15,14 @@ import { EDITORIAL_EASE, ScrollReveal } from "./ScrollReveal";
 
 const ACCENT_BG: Record<AccentTone, string> = {
   boulder: "bg-[#ff6002]",
-  lead: "bg-[#2d7a4f]",
+  lead: "bg-[#3f6b47]",
   speed: "bg-[#b5621e]",
   purple: "bg-[#1a5c45]",
 };
 
 const ACCENT_TEXT: Record<AccentTone, string> = {
   boulder: "text-[#ff6002]",
-  lead: "text-[#2d7a4f]",
+  lead: "text-[#3f6b47]",
   speed: "text-[#b5621e]",
   purple: "text-[#1a5c45]",
 };
@@ -87,7 +87,7 @@ export function SocialMediaSection() {
     <section id="social-media" className="py-12 lg:py-16 bg-white">
       <div className="wc-container">
         <ScrollReveal>
-          <h2 className="text-[32px] lg:text-[48px] font-bold uppercase leading-[115%] text-[#0a1f16] mb-8">
+          <h2 className="text-[32px] lg:text-[48px] font-bold uppercase leading-[115%] text-[#1e3122] mb-8">
             SOCIAL MEDIA
           </h2>
         </ScrollReveal>
@@ -155,7 +155,7 @@ export function SocialMediaSection() {
             aria-label="Previous Instagram post"
             className={`w-11 h-11 rounded-full flex items-center justify-center transition-colors ${
               canPrev
-                ? "bg-[#0e291e] text-white hover:bg-[#ff6002] cursor-pointer"
+                ? "bg-[#2c4330] text-white hover:bg-[#ff6002] cursor-pointer"
                 : "bg-[#cfd6d2] text-white cursor-not-allowed"
             }`}
           >
@@ -183,7 +183,7 @@ export function SocialMediaSection() {
             aria-label="Next Instagram post"
             className={`w-11 h-11 rounded-full flex items-center justify-center transition-colors ${
               canNext
-                ? "bg-[#0e291e] text-white hover:bg-[#ff6002] cursor-pointer"
+                ? "bg-[#2c4330] text-white hover:bg-[#ff6002] cursor-pointer"
                 : "bg-[#cfd6d2] text-white cursor-not-allowed"
             }`}
           >
@@ -209,7 +209,7 @@ function SplitNewsSection({ id, heading, ctaLabel, ctaHref, items }: SplitNewsSe
       <div className="wc-container">
         <ScrollReveal>
           <div className="flex flex-wrap items-center gap-5 lg:gap-8 mb-8 lg:mb-10">
-            <h2 className="text-[32px] lg:text-[48px] font-bold uppercase leading-[115%] text-[#0a1f16]">
+            <h2 className="text-[32px] lg:text-[48px] font-bold uppercase leading-[115%] text-[#1e3122]">
               {heading}
             </h2>
             <SkewedButton href={ctaHref}>{ctaLabel}</SkewedButton>

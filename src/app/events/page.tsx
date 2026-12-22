@@ -27,7 +27,7 @@ export default function PromosAndJournalPage() {
       <section className="py-12 lg:py-16">
         <div className="wc-container">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
-            <h2 className="text-[28px] lg:text-[40px] font-bold uppercase text-[#0a1f16]">
+            <h2 className="text-[28px] lg:text-[40px] font-bold uppercase text-[#1e3122]">
               PROMO AKTIF JAVANICA
             </h2>
             <SkewedButton href="/shop" size="sm">
@@ -46,7 +46,7 @@ export default function PromosAndJournalPage() {
                     promo.accent === "orange"
                       ? "bg-[#ff6002]"
                       : promo.accent === "tea"
-                        ? "bg-[#2d7a4f]"
+                        ? "bg-[#3f6b47]"
                         : "bg-[#b5621e]"
                   }`}
                 >
@@ -57,14 +57,14 @@ export default function PromosAndJournalPage() {
                       className="w-full h-full object-cover"
                     />
                   </figure>
-                  <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#0e291e]/90 text-[#e8dec8] text-[10px] font-bold uppercase tracking-wider rounded-xs">
+                  <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#2c4330]/90 text-[#ebe0be] text-[10px] font-bold uppercase tracking-wider rounded-xs">
                     {promo.tag}
                   </span>
                 </div>
 
                 <div className="p-6 flex flex-col flex-1 justify-between gap-4">
                   <div>
-                    <h3 className="text-[20px] font-bold text-[#0a1f16] leading-snug">
+                    <h3 className="text-[20px] font-bold text-[#1e3122] leading-snug">
                       {promo.title}
                     </h3>
                     <p className="mt-2 text-[14px] leading-relaxed text-[#4c524e]">
@@ -73,22 +73,22 @@ export default function PromosAndJournalPage() {
                   </div>
 
                   <div className="pt-4 border-t border-[#f0eae0] flex flex-col gap-3">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#2d7a4f]">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#3f6b47]">
                       {promo.validUntil}
                     </span>
                     <div className="flex items-center justify-between gap-2 bg-[#f7f4ee] border border-dashed border-[#c7bfb2] rounded px-3.5 py-2.5">
-                      <span className="font-mono font-bold text-[14px] tracking-widest text-[#0a1f16]">
+                      <span className="font-mono font-bold text-[14px] tracking-widest text-[#1e3122]">
                         {promo.code}
                       </span>
                       <button
                         type="button"
                         onClick={() => handleCopy(promo.code)}
-                        className="inline-flex items-center gap-1.5 text-[12px] font-bold uppercase text-[#ff6002] hover:text-[#0e291e] cursor-pointer"
+                        className="inline-flex items-center gap-1.5 text-[12px] font-bold uppercase text-[#ff6002] hover:text-[#2c4330] cursor-pointer"
                       >
                         {copiedCode === promo.code ? (
                           <>
-                            <Check className="w-4 h-4 text-[#2d7a4f]" />
-                            <span className="text-[#2d7a4f]">COPIED</span>
+                            <Check className="w-4 h-4 text-[#3f6b47]" />
+                            <span className="text-[#3f6b47]">COPIED</span>
                           </>
                         ) : (
                           <>

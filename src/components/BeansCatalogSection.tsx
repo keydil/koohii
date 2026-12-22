@@ -15,7 +15,7 @@ import { EDITORIAL_EASE, ScrollReveal } from "./ScrollReveal";
 
 const ACCENT_BG: Record<AccentKey, string> = {
   orange: "bg-[#ff6002]",
-  tea: "bg-[#2d7a4f]",
+  tea: "bg-[#3f6b47]",
   hojicha: "bg-[#b5621e]",
   forest: "bg-[#1a5c45]",
 };
@@ -64,10 +64,10 @@ export function BeansCatalogSection({
           <ScrollReveal>
             <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
               <div>
-                <span className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#2d7a4f]">
+                <span className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#3f6b47]">
                   FRESHLY ROASTED · WHOLE BEAN ATAU CUSTOM GRIND
                 </span>
-                <h2 className="mt-1.5 text-[32px] lg:text-[48px] font-bold uppercase leading-[112%] text-[#0a1f16]">
+                <h2 className="mt-1.5 text-[32px] lg:text-[48px] font-bold uppercase leading-[112%] text-[#1e3122]">
                   ROASTED BEANS
                 </h2>
               </div>
@@ -89,7 +89,7 @@ export function BeansCatalogSection({
                   onClick={() => setCategory(tab)}
                   className={[
                     "relative pb-3.5 text-[12px] sm:text-[13px] lg:text-[14px] font-bold uppercase tracking-[0.08em] whitespace-nowrap transition-colors cursor-pointer",
-                    active ? "text-[#0a1f16]" : "text-[#7a827d] hover:text-[#0a1f16]",
+                    active ? "text-[#1e3122]" : "text-[#7a827d] hover:text-[#1e3122]",
                   ].join(" ")}
                 >
                   {tab === "ALL" ? "SEMUA" : tab}
@@ -113,7 +113,7 @@ export function BeansCatalogSection({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Cari Full Moon, Garut..."
-                className="w-full h-9 pl-9 pr-3 border-b border-[#d4ccc0] text-sm text-[#0a1f16] bg-transparent focus:outline-none focus:border-[#ff6002]"
+                className="w-full h-9 pl-9 pr-3 border-b border-[#d4ccc0] text-sm text-[#1e3122] bg-transparent focus:outline-none focus:border-[#ff6002]"
               />
             </div>
           )}
@@ -171,7 +171,7 @@ export function BeansCatalogSection({
                       <span className="hidden sm:inline shrink-0">{bean.roastLevel}</span>
                     </div>
 
-                    <h3 className="mt-1 sm:mt-1.5 text-[15px] sm:text-[20px] lg:text-[22px] font-bold text-[#0a1f16] leading-tight group-hover:text-[#ff6002] transition-colors line-clamp-2">
+                    <h3 className="mt-1 sm:mt-1.5 text-[15px] sm:text-[20px] lg:text-[22px] font-bold text-[#1e3122] leading-tight group-hover:text-[#ff6002] transition-colors line-clamp-2">
                       {bean.name}
                     </h3>
 
@@ -185,12 +185,12 @@ export function BeansCatalogSection({
                       <span className="text-[10px] sm:text-[11px] text-[#7a827d] block leading-none mb-0.5">
                         Mulai {bean.isGreenBean ? "500g" : "200g"}
                       </span>
-                      <span className="text-[14px] sm:text-[18px] font-bold text-[#0a1f16] whitespace-nowrap">
+                      <span className="text-[14px] sm:text-[18px] font-bold text-[#1e3122] whitespace-nowrap">
                         {formatRupiah(bean.basePrice200g)}
                       </span>
                     </div>
 
-                    <span className="inline-flex items-center gap-0.5 sm:gap-1 text-[10.5px] sm:text-[12px] font-bold uppercase tracking-[0.06em] sm:tracking-[0.08em] text-[#0e291e] group-hover:text-[#ff6002] transition-colors shrink-0">
+                    <span className="inline-flex items-center gap-0.5 sm:gap-1 text-[10.5px] sm:text-[12px] font-bold uppercase tracking-[0.06em] sm:tracking-[0.08em] text-[#2c4330] group-hover:text-[#ff6002] transition-colors shrink-0">
                       <span>PILIH</span>
                       <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform group-hover:translate-x-0.5" />
                     </span>

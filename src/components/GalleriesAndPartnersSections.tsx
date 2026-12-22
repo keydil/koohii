@@ -30,7 +30,7 @@ export function PhotoGalleriesSection() {
       <div className="wc-container mb-8 lg:mb-10">
         <ScrollReveal>
           <div className="flex flex-wrap items-center gap-5 lg:gap-8">
-            <h2 className="text-[28px] lg:text-[36px] font-semibold uppercase leading-[115%] text-[#0a1f16]">
+            <h2 className="text-[28px] lg:text-[36px] font-semibold uppercase leading-[115%] text-[#1e3122]">
               PHOTO GALLERIES
             </h2>
             <SkewedButton href="/photos/index">ALL GALLERIES</SkewedButton>
@@ -44,7 +44,7 @@ export function PhotoGalleriesSection() {
           type="button"
           onClick={() => scrollByCards(-1)}
           aria-label="Previous galleries"
-          className="hidden lg:flex items-center justify-center absolute left-5 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white text-[#0e291e] opacity-85 hover:opacity-100 shadow-lg transition-opacity cursor-pointer"
+          className="hidden lg:flex items-center justify-center absolute left-5 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white text-[#2c4330] opacity-85 hover:opacity-100 shadow-lg transition-opacity cursor-pointer"
         >
           <ChevronLeft className="w-6 h-6" />
         </button>
@@ -53,7 +53,7 @@ export function PhotoGalleriesSection() {
           type="button"
           onClick={() => scrollByCards(1)}
           aria-label="Next galleries"
-          className="hidden lg:flex items-center justify-center absolute right-5 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white text-[#0e291e] opacity-85 hover:opacity-100 shadow-lg transition-opacity cursor-pointer"
+          className="hidden lg:flex items-center justify-center absolute right-5 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white text-[#2c4330] opacity-85 hover:opacity-100 shadow-lg transition-opacity cursor-pointer"
         >
           <ChevronRight className="w-6 h-6" />
         </button>
@@ -76,7 +76,7 @@ export function PhotoGalleriesSection() {
                 ease: EDITORIAL_EASE,
               }}
               whileHover={{ y: -6, transition: { duration: 0.22 } }}
-              className="group relative shrink-0 snap-start w-[300px] sm:w-[380px] lg:w-[460px] 2xl:w-[560px] aspect-[3/4] 2xl:aspect-[5/6] rounded-lg overflow-hidden bg-[#0e291e] cursor-pointer"
+              className="group relative shrink-0 snap-start w-[300px] sm:w-[380px] lg:w-[460px] 2xl:w-[560px] aspect-[3/4] 2xl:aspect-[5/6] rounded-lg overflow-hidden bg-[#2c4330] cursor-pointer"
             >
               <img
                 src={gal.image}
@@ -91,7 +91,7 @@ export function PhotoGalleriesSection() {
                 <h3 className="text-white text-[17px] lg:text-[20px] font-bold leading-[130%] max-w-[90%]">
                   {gal.title}
                 </h3>
-                <span className="text-[#e8dec8] text-[14px] lg:text-[15px] font-medium">
+                <span className="text-[#ebe0be] text-[14px] lg:text-[15px] font-medium">
                   {gal.photoCount}
                 </span>
               </div>
@@ -107,7 +107,7 @@ export function PhotoGalleriesSection() {
           onClick={() => setSelectedGallery(null)}
         >
           <div
-            className="relative max-w-4xl w-full bg-[#0e291e] rounded-lg overflow-hidden border border-white/15 shadow-2xl"
+            className="relative max-w-4xl w-full bg-[#2c4330] rounded-lg overflow-hidden border border-white/15 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <img
@@ -118,7 +118,7 @@ export function PhotoGalleriesSection() {
             <div className="p-5 flex items-center justify-between text-white">
               <div>
                 <h3 className="font-bold text-lg">{selectedGallery.title}</h3>
-                <p className="text-sm text-[#e8dec8]">{selectedGallery.photoCount}</p>
+                <p className="text-sm text-[#ebe0be]">{selectedGallery.photoCount}</p>
               </div>
               <button
                 type="button"
@@ -143,7 +143,7 @@ export function PartnersSection() {
     <section id="partners" className="py-12 lg:py-16 bg-white">
       <div className="wc-container">
         <ScrollReveal>
-          <h2 className="text-center text-[20px] lg:text-[24px] font-semibold uppercase tracking-[0.04em] text-[#0a1f16] mb-8 lg:mb-10">
+          <h2 className="text-center text-[20px] lg:text-[24px] font-semibold uppercase tracking-[0.04em] text-[#1e3122] mb-8 lg:mb-10">
             WEST JAVA ORIGINS &amp; OFFICIAL CHANNELS
           </h2>
 

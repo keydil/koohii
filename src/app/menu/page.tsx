@@ -46,7 +46,7 @@ export default function BarMenuPage() {
                     onClick={() => setCategory(cat)}
                     className={[
                       "relative pb-3.5 text-[13px] lg:text-[14px] font-bold uppercase tracking-[0.08em] whitespace-nowrap transition-colors cursor-pointer",
-                      active ? "text-[#0a1f16]" : "text-[#7a827d] hover:text-[#0a1f16]",
+                      active ? "text-[#1e3122]" : "text-[#7a827d] hover:text-[#1e3122]",
                     ].join(" ")}
                   >
                     {cat === "ALL" ? "SEMUA" : cat}
@@ -72,14 +72,14 @@ export default function BarMenuPage() {
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                    <h2 className="text-[20px] font-bold text-[#0a1f16] group-hover:text-[#ff6002] transition-colors">
+                    <h2 className="text-[20px] font-bold text-[#1e3122] group-hover:text-[#ff6002] transition-colors">
                       {item.name}
                     </h2>
                     <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#7a827d]">
                       {item.serve.join(" / ")}
                     </span>
                   </div>
-                  <p className="mt-1 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#2d7a4f]">
+                  <p className="mt-1 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#3f6b47]">
                     {item.beanUsed}
                   </p>
                   <p className="mt-1.5 text-[14px] leading-relaxed text-[#4c544f]">
@@ -87,7 +87,7 @@ export default function BarMenuPage() {
                   </p>
                 </div>
 
-                <span className="text-[19px] font-bold text-[#0a1f16] tabular-nums shrink-0 pt-0.5">
+                <span className="text-[19px] font-bold text-[#1e3122] tabular-nums shrink-0 pt-0.5">
                   {formatRupiah(item.price)}
                 </span>
               </div>
@@ -102,7 +102,7 @@ export default function BarMenuPage() {
             </p>
             <Link
               href="/shop"
-              className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.1em] text-[#ff6002] hover:text-[#0e291e]"
+              className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.1em] text-[#ff6002] hover:text-[#2c4330]"
             >
               <span>KE KATALOG BIJI KOPI</span>
               <ArrowRight className="w-4 h-4" />

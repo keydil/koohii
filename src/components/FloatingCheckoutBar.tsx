@@ -27,7 +27,7 @@ export function FloatingCheckoutBar() {
       <div className="max-w-[540px] mx-auto pointer-events-auto animate-float-in">
         <Link
           href="/keranjang"
-          className="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#0e291e]/95 backdrop-blur-md text-white shadow-[0_12px_34px_rgba(10,31,22,0.38)] border border-white/15 hover:border-[#ff6002]/60 transition-all group"
+          className="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#2c4330]/95 backdrop-blur-md text-white shadow-[0_12px_34px_rgba(10,31,22,0.38)] border border-white/15 hover:border-[#ff6002]/60 transition-all group"
         >
           <div className="flex items-center gap-3 min-w-0">
             <span className="relative w-10 h-10 rounded-xl bg-[#ff6002]/15 text-[#ff6002] flex items-center justify-center shrink-0">
@@ -42,12 +42,12 @@ export function FloatingCheckoutBar() {
                 <span className="text-[15px] sm:text-[16px] font-bold text-white tabular-nums">
                   {formatRupiah(subtotal)}
                 </span>
-                <span className="text-[11px] font-medium text-[#e8dec8]/80">
+                <span className="text-[11px] font-medium text-[#ebe0be]/80">
                   ({totalCount} item)
                 </span>
               </div>
               {latestItem && (
-                <p className="text-[11.5px] text-[#e8dec8]/75 truncate">
+                <p className="text-[11.5px] text-[#ebe0be]/75 truncate">
                   {latestItem.name}
                   {latestItem.variant ? ` · ${latestItem.variant}` : ""}
                   {extraCount > 0 ? ` +${extraCount} lainnya` : ""}

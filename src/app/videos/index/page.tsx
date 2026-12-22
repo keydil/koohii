@@ -39,10 +39,10 @@ export default function VideosArchivePage() {
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </figure>
-                  <span className="absolute bottom-5 left-5 w-12 h-12 rounded-full bg-[#0e291e]/85 border-2 border-white text-white flex items-center justify-center group-hover:bg-[#ff6002] group-hover:border-[#ff6002] transition-colors">
+                  <span className="absolute bottom-5 left-5 w-12 h-12 rounded-full bg-[#2c4330]/85 border-2 border-white text-white flex items-center justify-center group-hover:bg-[#ff6002] group-hover:border-[#ff6002] transition-colors">
                     <Play className="w-5 h-5 fill-current ml-0.5" />
                   </span>
-                  <span className="absolute top-4 right-4 px-2.5 py-1 rounded bg-[#0e291e]/85 text-[#e8dec8] text-xs font-bold">
+                  <span className="absolute top-4 right-4 px-2.5 py-1 rounded bg-[#2c4330]/85 text-[#ebe0be] text-xs font-bold">
                     {featured.duration}
                   </span>
                 </div>
@@ -51,7 +51,7 @@ export default function VideosArchivePage() {
                   <span className="text-[13px] font-bold uppercase tracking-[0.1em] text-[#ff6002]">
                     {featured.category}
                   </span>
-                  <h2 className="text-[24px] lg:text-[32px] font-bold leading-[118%] text-[#0a1f16] group-hover:text-[#ff6002] transition-colors">
+                  <h2 className="text-[24px] lg:text-[32px] font-bold leading-[118%] text-[#1e3122] group-hover:text-[#ff6002] transition-colors">
                     {featured.title}
                   </h2>
                   <p className="text-[16px] leading-[155%] text-[#4c524e]">
@@ -68,7 +68,7 @@ export default function VideosArchivePage() {
             </article>
 
             {topRightFour.map((vid, idx) => {
-              const wedgeColor = idx % 2 === 0 ? "bg-[#2d7a4f]" : "bg-[#ff6002]";
+              const wedgeColor = idx % 2 === 0 ? "bg-[#3f6b47]" : "bg-[#ff6002]";
               return (
                 <article key={vid.id} className="group">
                   <button
@@ -84,13 +84,13 @@ export default function VideosArchivePage() {
                           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
                         />
                       </figure>
-                      <span className="absolute bottom-3.5 left-3.5 w-9 h-9 rounded-full bg-[#0e291e]/85 border border-white text-white flex items-center justify-center group-hover:bg-[#ff6002] group-hover:border-[#ff6002] transition-colors">
+                      <span className="absolute bottom-3.5 left-3.5 w-9 h-9 rounded-full bg-[#2c4330]/85 border border-white text-white flex items-center justify-center group-hover:bg-[#ff6002] group-hover:border-[#ff6002] transition-colors">
                         <Play className="w-4 h-4 fill-current ml-0.5" />
                       </span>
                     </div>
 
                     <div className="mt-3 flex flex-col gap-2 flex-1">
-                      <h3 className="text-[17px] font-bold leading-[128%] text-[#0a1f16] group-hover:text-[#ff6002] transition-colors line-clamp-3">
+                      <h3 className="text-[17px] font-bold leading-[128%] text-[#1e3122] group-hover:text-[#ff6002] transition-colors line-clamp-3">
                         {vid.title}
                       </h3>
                       <div className="mt-auto pt-1 flex flex-col gap-2">
@@ -109,7 +109,7 @@ export default function VideosArchivePage() {
           {/* Standard 4-Column Archive Rows */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
             {remaining.map((vid, idx) => {
-              const wedgeColor = idx % 2 === 0 ? "bg-[#ff6002]" : "bg-[#2d7a4f]";
+              const wedgeColor = idx % 2 === 0 ? "bg-[#ff6002]" : "bg-[#3f6b47]";
               return (
                 <article key={vid.id} className="group">
                   <button
@@ -125,13 +125,13 @@ export default function VideosArchivePage() {
                           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
                         />
                       </figure>
-                      <span className="absolute bottom-3.5 left-3.5 w-9 h-9 rounded-full bg-[#0e291e]/85 border border-white text-white flex items-center justify-center group-hover:bg-[#ff6002] group-hover:border-[#ff6002] transition-colors">
+                      <span className="absolute bottom-3.5 left-3.5 w-9 h-9 rounded-full bg-[#2c4330]/85 border border-white text-white flex items-center justify-center group-hover:bg-[#ff6002] group-hover:border-[#ff6002] transition-colors">
                         <Play className="w-4 h-4 fill-current ml-0.5" />
                       </span>
                     </div>
 
                     <div className="mt-3 flex flex-col gap-2 flex-1">
-                      <h3 className="text-[17px] font-bold leading-[128%] text-[#0a1f16] group-hover:text-[#ff6002] transition-colors line-clamp-3">
+                      <h3 className="text-[17px] font-bold leading-[128%] text-[#1e3122] group-hover:text-[#ff6002] transition-colors line-clamp-3">
                         {vid.title}
                       </h3>
                       <div className="mt-auto pt-1 flex flex-col gap-2">
@@ -157,7 +157,7 @@ export default function VideosArchivePage() {
           onClick={() => setActiveVideo(null)}
         >
           <div
-            className="relative w-full max-w-3xl bg-[#0e291e] rounded-lg overflow-hidden border border-white/15 shadow-2xl"
+            className="relative w-full max-w-3xl bg-[#2c4330] rounded-lg overflow-hidden border border-white/15 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative aspect-video bg-black">
@@ -176,7 +176,7 @@ export default function VideosArchivePage() {
                 <h3 className="text-xl lg:text-2xl font-bold mt-2 max-w-xl">
                   {activeVideo.title}
                 </h3>
-                <p className="text-sm text-[#e8dec8]/85 mt-2 max-w-lg">{activeVideo.summary}</p>
+                <p className="text-sm text-[#ebe0be]/85 mt-2 max-w-lg">{activeVideo.summary}</p>
               </div>
               <button
                 type="button"

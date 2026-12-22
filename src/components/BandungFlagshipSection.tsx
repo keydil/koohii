@@ -30,10 +30,10 @@ export function BandungFlagshipSection() {
           {/* Right: Clean Structured Store Information */}
           <ScrollReveal delay={110} className="flex flex-col gap-6">
             <div>
-              <span className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#2d7a4f]">
+              <span className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#3f6b47]">
                 SATU-SATUNYA OUTLET &amp; ROASTERY
               </span>
-              <h2 className="mt-1.5 text-[32px] lg:text-[44px] font-bold uppercase leading-[108%] text-[#0a1f16]">
+              <h2 className="mt-1.5 text-[32px] lg:text-[44px] font-bold uppercase leading-[108%] text-[#1e3122]">
                 JL. BKR NO. 155, BANDUNG
               </h2>
             </div>
@@ -50,7 +50,7 @@ export function BandungFlagshipSection() {
                 <dt className="font-bold uppercase tracking-[0.08em] text-[#6d7670] text-[12px]">
                   ALAMAT
                 </dt>
-                <dd className="text-[#0a1f16] font-medium">
+                <dd className="text-[#1e3122] font-medium">
                   Jl. BKR No. 155, Cigereleng, Kec. Regol, Bandung{" "}
                   <span className="text-[#6d7670]">(sebelah sebelum Patung Ikan)</span>
                 </dd>
@@ -59,7 +59,7 @@ export function BandungFlagshipSection() {
                 <dt className="font-bold uppercase tracking-[0.08em] text-[#6d7670] text-[12px]">
                   JAM BUKA
                 </dt>
-                <dd className="text-[#0a1f16] font-medium">
+                <dd className="text-[#1e3122] font-medium">
                   Senin – Sabtu, 09.00 – 18.00 WIB{" "}
                   <span className="text-[#ff6002] font-semibold">· Minggu Tutup</span>
                 </dd>

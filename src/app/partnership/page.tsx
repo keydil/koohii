@@ -49,10 +49,10 @@ export default function PartnershipPage() {
       <section className="py-12 lg:py-16">
         <div className="wc-container">
           <div className="mb-10 max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#2d7a4f]">
+            <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#3f6b47]">
               WHOLESALE &amp; MAKLON BANDUNG
             </span>
-            <h2 className="mt-1 text-[30px] lg:text-[42px] font-bold uppercase text-[#0a1f16]">
+            <h2 className="mt-1 text-[30px] lg:text-[42px] font-bold uppercase text-[#1e3122]">
               PAKET SUPPLY ROASTERY
             </h2>
             <p className="mt-2 text-[16px] text-[#4c524e]">
@@ -68,17 +68,17 @@ export default function PartnershipPage() {
                 className="bg-white rounded-xl border border-[#e8e1d5] shadow-md p-7 flex flex-col justify-between"
               >
                 <div>
-                  <span className="inline-block px-3 py-1 rounded bg-[#f7f4ee] text-[#2d7a4f] text-[11px] font-bold uppercase tracking-wider">
+                  <span className="inline-block px-3 py-1 rounded bg-[#f7f4ee] text-[#3f6b47] text-[11px] font-bold uppercase tracking-wider">
                     {tier.volume}
                   </span>
-                  <h3 className="mt-4 text-[22px] font-bold text-[#0a1f16]">{tier.name}</h3>
+                  <h3 className="mt-4 text-[22px] font-bold text-[#1e3122]">{tier.name}</h3>
                   <p className="mt-1 text-sm text-[#5b6961]">{tier.idealFor}</p>
                   <div className="mt-4 text-[24px] font-bold text-[#ff6002]">{tier.priceNote}</div>
                   <hr className="my-5 border-[#ebe4d9]" />
                   <ul className="flex flex-col gap-3 text-[14px] text-[#2a332d]">
                     {tier.includes.map((inc) => (
                       <li key={inc} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-[#2d7a4f] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[#3f6b47] shrink-0 mt-0.5" />
                         <span>{inc}</span>
                       </li>
                     ))}
@@ -87,7 +87,7 @@ export default function PartnershipPage() {
 
                 <a
                   href="#inquiry"
-                  className="mt-7 w-full py-3 px-4 rounded bg-[#0e291e] hover:bg-[#ff6002] text-white text-center text-[13px] font-bold uppercase tracking-[0.06em] transition-colors"
+                  className="mt-7 w-full py-3 px-4 rounded bg-[#2c4330] hover:bg-[#ff6002] text-white text-center text-[13px] font-bold uppercase tracking-[0.06em] transition-colors"
                 >
                   MINTA PRICE LIST B2B
                 </a>
@@ -104,7 +104,7 @@ export default function PartnershipPage() {
               <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#ff6002]">
                 FREE SAMPLE CUPPING · JL. BKR 155
               </span>
-              <h2 className="mt-2 text-[30px] lg:text-[40px] font-bold uppercase text-[#0a1f16] leading-tight">
+              <h2 className="mt-2 text-[30px] lg:text-[40px] font-bold uppercase text-[#1e3122] leading-tight">
                 DISKUSI PROFIL ROAST &amp; BLEND BARENG TIM KAMI
               </h2>
               <p className="mt-4 text-[16px] leading-[170%] text-[#2a332d]">
@@ -119,7 +119,7 @@ export default function PartnershipPage() {
               onSubmit={handleSubmit}
               className="bg-white rounded-xl border border-[#e8e1d5] shadow-md p-7 lg:p-8 flex flex-col gap-4"
             >
-              <h3 className="text-[20px] font-bold uppercase text-[#0a1f16]">
+              <h3 className="text-[20px] font-bold uppercase text-[#1e3122]">
                 FORM INQUIRY B2B &amp; SAMPLE
               </h3>
 
@@ -160,7 +160,7 @@ export default function PartnershipPage() {
                   <select
                     value={needType}
                     onChange={(e) => setNeedType(e.target.value)}
-                    className="w-full h-11 px-3 rounded border border-[#d6cfc3] text-sm bg-white focus:outline-none focus:border-[#2d7a4f]"
+                    className="w-full h-11 px-3 rounded border border-[#d6cfc3] text-sm bg-white focus:outline-none focus:border-[#3f6b47]"
                   >
                     <option>Supply House Blend (Full Moon / Aurora / Milky Way)</option>
                     <option>Single Origin Filter / Specialty</option>
@@ -175,7 +175,7 @@ export default function PartnershipPage() {
                   <select
                     value={volume}
                     onChange={(e) => setVolume(e.target.value)}
-                    className="w-full h-11 px-3 rounded border border-[#d6cfc3] text-sm bg-white focus:outline-none focus:border-[#2d7a4f]"
+                    className="w-full h-11 px-3 rounded border border-[#d6cfc3] text-sm bg-white focus:outline-none focus:border-[#3f6b47]"
                   >
                     <option>5 – 15 kg / bulan</option>
                     <option>20 – 50 kg / bulan</option>
@@ -207,7 +207,7 @@ export default function PartnershipPage() {
               </button>
 
               {submitted && (
-                <p className="text-xs font-semibold text-[#2d7a4f]">
+                <p className="text-xs font-semibold text-[#3f6b47]">
                   Draft WhatsApp B2B udah dibuka! Kamu juga bisa langsung datang ke Jl. BKR 155
                   Senin–Sabtu.
                 </p>

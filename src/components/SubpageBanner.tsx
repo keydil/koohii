@@ -19,7 +19,7 @@ export function SubpageBanner({
   return (
     <section
       className={[
-        "relative w-full overflow-hidden bg-[#f6f2ea] text-[#0e291e] border-b border-[#e5ded0]",
+        "relative w-full overflow-hidden bg-[#f6f2ea] text-[#2c4330] border-b border-[#e5ded0]",
         isTall
           ? "min-h-[185px] lg:min-h-[215px] flex items-center wc-hero-clip"
           : "min-h-[130px] lg:min-h-[155px] flex items-center justify-center",
@@ -31,7 +31,7 @@ export function SubpageBanner({
           isTall ? "items-start text-left pb-11" : "items-center text-center",
         ].join(" ")}
       >
-        <h1 className="text-[30px] sm:text-[40px] lg:text-[48px] font-bold uppercase tracking-[0.02em] leading-[108%] text-[#0e291e]">
+        <h1 className="text-[30px] sm:text-[40px] lg:text-[48px] font-bold uppercase tracking-[0.02em] leading-[108%] text-[#2c4330]">
           {title}
         </h1>
         <span

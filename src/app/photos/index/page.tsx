@@ -19,7 +19,7 @@ function GalleryCard({
     <button
       type="button"
       onClick={() => onSelect(album)}
-      className="group relative w-full aspect-[3/4] rounded-xl overflow-hidden bg-[#0e291e] text-left shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer block"
+      className="group relative w-full aspect-[3/4] rounded-xl overflow-hidden bg-[#2c4330] text-left shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer block"
     >
       <img
         src={album.image}
@@ -112,7 +112,7 @@ export default function PhotoGalleriesPage() {
               <button
                 type="button"
                 onClick={() => setVisibleCount(PHOTO_ALBUMS_ARCHIVE.length)}
-                className="px-8 py-3 rounded border-2 border-[#0e291e] text-[#0e291e] font-bold uppercase text-[14px] sm:text-[15px] tracking-[0.06em] hover:bg-[#ff6002] hover:border-[#ff6002] hover:text-white transition-colors cursor-pointer"
+                className="px-8 py-3 rounded border-2 border-[#2c4330] text-[#2c4330] font-bold uppercase text-[14px] sm:text-[15px] tracking-[0.06em] hover:bg-[#ff6002] hover:border-[#ff6002] hover:text-white transition-colors cursor-pointer"
               >
                 Load more
               </button>
@@ -125,7 +125,7 @@ export default function PhotoGalleriesPage() {
             kebutuhan liputan atau kolaborasi, hubungi{" "}
             <a
               href={`mailto:${brand.email}`}
-              className="text-[#2d7a4f] underline hover:text-[#ff6002]"
+              className="text-[#3f6b47] underline hover:text-[#ff6002]"
             >
               {brand.email}
             </a>
@@ -143,7 +143,7 @@ export default function PhotoGalleriesPage() {
           onClick={() => setSelected(null)}
         >
           <div
-            className="relative max-w-4xl w-full bg-[#0e291e] rounded-xl overflow-hidden border border-white/15 shadow-2xl"
+            className="relative max-w-4xl w-full bg-[#2c4330] rounded-xl overflow-hidden border border-white/15 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <img
@@ -157,7 +157,7 @@ export default function PhotoGalleriesPage() {
                   {selected.date} · {selected.location}
                 </p>
                 <h3 className="font-bold text-lg mt-0.5">{selected.title}</h3>
-                <p className="text-sm text-[#e8dec8]">{selected.photoCount}</p>
+                <p className="text-sm text-[#ebe0be]">{selected.photoCount}</p>
               </div>
               <button
                 type="button"

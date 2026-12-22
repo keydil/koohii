@@ -50,7 +50,7 @@ const DELIVERY_OPTIONS: {
 
 const ACCENT_BG: Record<AccentKey, string> = {
   orange: "bg-[#ff6002]",
-  tea: "bg-[#2d7a4f]",
+  tea: "bg-[#3f6b47]",
   hojicha: "bg-[#b5621e]",
   forest: "bg-[#1a5c45]",
 };
@@ -104,10 +104,10 @@ export default function CartPage() {
             /* Empty Cart State + Quick Recommended Beans */
             <div>
               <div className="max-w-xl mx-auto text-center py-8 sm:py-12 px-6 rounded-lg bg-[#f7f4ee] border border-[#e7dfd1]">
-                <div className="w-14 h-14 rounded-full bg-[#0e291e] text-[#ff6002] flex items-center justify-center mx-auto">
+                <div className="w-14 h-14 rounded-full bg-[#2c4330] text-[#ff6002] flex items-center justify-center mx-auto">
                   <ShoppingBag className="w-6 h-6" />
                 </div>
-                <h2 className="mt-4 text-[24px] sm:text-[28px] font-bold uppercase text-[#0a1f16]">
+                <h2 className="mt-4 text-[24px] sm:text-[28px] font-bold uppercase text-[#1e3122]">
                   KERANJANG MASIH KOSONG
                 </h2>
                 <p className="mt-2 text-[14.5px] text-[#555e58] leading-relaxed">
@@ -128,12 +128,12 @@ export default function CartPage() {
               {/* Quick Recommendations */}
               <div className="mt-14">
                 <div className="flex items-end justify-between gap-4 mb-6">
-                  <h3 className="text-[20px] lg:text-[26px] font-bold uppercase text-[#0a1f16]">
+                  <h3 className="text-[20px] lg:text-[26px] font-bold uppercase text-[#1e3122]">
                     PALING BANYAK DICARI
                   </h3>
                   <Link
                     href="/shop"
-                    className="text-[12px] font-bold uppercase tracking-[0.1em] text-[#0e291e] hover:text-[#ff6002]"
+                    className="text-[12px] font-bold uppercase tracking-[0.1em] text-[#2c4330] hover:text-[#ff6002]"
                   >
                     SEMUA BIJI KOPI →
                   </Link>
@@ -157,10 +157,10 @@ export default function CartPage() {
                           <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#6d7670]">
                             {bean.category}
                           </span>
-                          <h4 className="mt-0.5 text-[15px] sm:text-[18px] font-bold text-[#0a1f16] group-hover:text-[#ff6002] transition-colors">
+                          <h4 className="mt-0.5 text-[15px] sm:text-[18px] font-bold text-[#1e3122] group-hover:text-[#ff6002] transition-colors">
                             {bean.name}
                           </h4>
-                          <span className="mt-1 block text-[14px] sm:text-[16px] font-bold text-[#0a1f16]">
+                          <span className="mt-1 block text-[14px] sm:text-[16px] font-bold text-[#1e3122]">
                             {formatRupiah(bean.basePrice200g)}
                           </span>
                         </div>
@@ -175,8 +175,8 @@ export default function CartPage() {
             <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_0.9fr] gap-8 lg:gap-12 items-start">
               {/* LEFT: Daftar Biji Kopi di Keranjang */}
               <div>
-                <div className="flex items-center justify-between pb-4 border-b-2 border-[#0e291e]">
-                  <h2 className="text-[18px] sm:text-[20px] font-bold uppercase tracking-[0.04em] text-[#0a1f16]">
+                <div className="flex items-center justify-between pb-4 border-b-2 border-[#2c4330]">
+                  <h2 className="text-[18px] sm:text-[20px] font-bold uppercase tracking-[0.04em] text-[#1e3122]">
                     DAFTAR PESANAN ({totalCount} ITEM)
                   </h2>
                   <button
@@ -214,7 +214,7 @@ export default function CartPage() {
                             <div className="min-w-0">
                               <Link
                                 href={productHref}
-                                className="text-[17px] sm:text-[19px] font-bold text-[#0a1f16] hover:text-[#ff6002] transition-colors block truncate"
+                                className="text-[17px] sm:text-[19px] font-bold text-[#1e3122] hover:text-[#ff6002] transition-colors block truncate"
                               >
                                 {item.name}
                               </Link>
@@ -241,18 +241,18 @@ export default function CartPage() {
                                 type="button"
                                 onClick={() => updateQty(item.id, item.variant, -1)}
                                 aria-label="Kurangi jumlah"
-                                className="w-8 h-8 flex items-center justify-center text-[#0a1f16] hover:bg-[#f7f4ee] hover:text-[#ff6002] cursor-pointer"
+                                className="w-8 h-8 flex items-center justify-center text-[#1e3122] hover:bg-[#f7f4ee] hover:text-[#ff6002] cursor-pointer"
                               >
                                 <Minus className="w-3.5 h-3.5" />
                               </button>
-                              <span className="w-9 text-center text-[14px] font-bold text-[#0a1f16] tabular-nums">
+                              <span className="w-9 text-center text-[14px] font-bold text-[#1e3122] tabular-nums">
                                 {item.qty}
                               </span>
                               <button
                                 type="button"
                                 onClick={() => updateQty(item.id, item.variant, 1)}
                                 aria-label="Tambah jumlah"
-                                className="w-8 h-8 flex items-center justify-center text-[#0a1f16] hover:bg-[#f7f4ee] hover:text-[#ff6002] cursor-pointer"
+                                className="w-8 h-8 flex items-center justify-center text-[#1e3122] hover:bg-[#f7f4ee] hover:text-[#ff6002] cursor-pointer"
                               >
                                 <Plus className="w-3.5 h-3.5" />
                               </button>
@@ -264,7 +264,7 @@ export default function CartPage() {
                                   {formatRupiah(item.price)} / pack
                                 </span>
                               )}
-                              <span className="text-[17px] sm:text-[18px] font-bold text-[#0a1f16] tabular-nums">
+                              <span className="text-[17px] sm:text-[18px] font-bold text-[#1e3122] tabular-nums">
                                 {formatRupiah(item.price * item.qty)}
                               </span>
                             </div>
@@ -278,7 +278,7 @@ export default function CartPage() {
                 <div className="pt-5 border-t border-[#ece5d9]">
                   <Link
                     href="/shop"
-                    className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.09em] text-[#0e291e] hover:text-[#ff6002] transition-colors"
+                    className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.09em] text-[#2c4330] hover:text-[#ff6002] transition-colors"
                   >
                     <ArrowLeft className="w-4 h-4" />
                     <span>TAMBAH BIJI KOPI LAINNYA</span>
@@ -288,11 +288,11 @@ export default function CartPage() {
 
               {/* RIGHT: Sticky Ringkasan & Checkout Panel */}
               <div className="lg:sticky lg:top-[120px] rounded-lg overflow-hidden border border-[#e5ded0] bg-[#f7f4ee]">
-                <div className="bg-[#0e291e] text-white px-6 py-4 flex items-center justify-between">
+                <div className="bg-[#2c4330] text-white px-6 py-4 flex items-center justify-between">
                   <span className="text-[14px] font-bold uppercase tracking-[0.12em]">
                     RINGKASAN CHECKOUT
                   </span>
-                  <span className="text-[12px] text-[#e8dec8] font-medium">
+                  <span className="text-[12px] text-[#ebe0be] font-medium">
                     JL. BKR 155 · BANDUNG
                   </span>
                 </div>
@@ -301,7 +301,7 @@ export default function CartPage() {
                   {/* Metode Pengambilan / Kirim */}
                   <div>
                     <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#555e58] mb-2.5">
-                      <Truck className="w-3.5 h-3.5 text-[#2d7a4f]" />
+                      <Truck className="w-3.5 h-3.5 text-[#3f6b47]" />
                       <span>1. METODE PENGAMBILAN / KIRIM</span>
                     </span>
                     <div className="space-y-2">
@@ -315,18 +315,18 @@ export default function CartPage() {
                             className={[
                               "w-full text-left rounded-md p-3.5 border transition-all cursor-pointer",
                               active
-                                ? "border-[#0e291e] bg-white shadow-xs"
+                                ? "border-[#2c4330] bg-white shadow-xs"
                                 : "border-[#e2dbd0] bg-white/60 hover:bg-white",
                             ].join(" ")}
                           >
                             <div className="flex items-center justify-between gap-2">
-                              <span className="text-[13.5px] font-bold text-[#0a1f16]">
+                              <span className="text-[13.5px] font-bold text-[#1e3122]">
                                 {opt.title}
                               </span>
                               <span
                                 className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded ${
                                   active
-                                    ? "bg-[#0e291e] text-[#ff7f33]"
+                                    ? "bg-[#2c4330] text-[#ff7f33]"
                                     : "bg-[#ece5d9] text-[#555e58]"
                                 }`}
                               >
@@ -343,7 +343,7 @@ export default function CartPage() {
                   {/* Detail Pemesan */}
                   <div className="space-y-3">
                     <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#555e58]">
-                      <MapPin className="w-3.5 h-3.5 text-[#2d7a4f]" />
+                      <MapPin className="w-3.5 h-3.5 text-[#3f6b47]" />
                       <span>2. DETAIL PEMESAN (OPSIONAL)</span>
                     </span>
                     <input
@@ -351,7 +351,7 @@ export default function CartPage() {
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
                       placeholder="Nama lengkap kamu"
-                      className="w-full h-11 px-3.5 rounded-md border border-[#dcd5c9] bg-white text-[14px] text-[#0a1f16] placeholder:text-[#8c948f] focus:outline-none focus:border-[#0e291e]"
+                      className="w-full h-11 px-3.5 rounded-md border border-[#dcd5c9] bg-white text-[14px] text-[#1e3122] placeholder:text-[#8c948f] focus:outline-none focus:border-[#2c4330]"
                     />
                     <textarea
                       rows={2}
@@ -362,7 +362,7 @@ export default function CartPage() {
                           ? "Jam rencana ambil di BKR 155 / catatan gilingan..."
                           : "Alamat kirim lengkap + catatan gilingan..."
                       }
-                      className="w-full px-3.5 py-2.5 rounded-md border border-[#dcd5c9] bg-white text-[14px] text-[#0a1f16] placeholder:text-[#8c948f] focus:outline-none focus:border-[#0e291e] resize-none"
+                      className="w-full px-3.5 py-2.5 rounded-md border border-[#dcd5c9] bg-white text-[14px] text-[#1e3122] placeholder:text-[#8c948f] focus:outline-none focus:border-[#2c4330] resize-none"
                     />
                   </div>
 
@@ -370,21 +370,21 @@ export default function CartPage() {
                   <div className="pt-4 border-t border-[#e2dbd0] space-y-2">
                     <div className="flex items-center justify-between text-[13.5px] text-[#555e58]">
                       <span>Subtotal ({totalCount} item)</span>
-                      <span className="font-semibold text-[#0a1f16] tabular-nums">
+                      <span className="font-semibold text-[#1e3122] tabular-nums">
                         {formatRupiah(subtotal)}
                       </span>
                     </div>
                     <div className="flex items-center justify-between text-[13.5px] text-[#555e58]">
                       <span>Ongkir / Pickup</span>
-                      <span className="font-semibold text-[#2d7a4f]">
+                      <span className="font-semibold text-[#3f6b47]">
                         {delivery === "pickup" ? "Gratis (Pickup)" : "Konfirmasi di WA"}
                       </span>
                     </div>
                     <div className="pt-3 border-t border-[#e2dbd0] flex items-baseline justify-between">
-                      <span className="text-[14px] font-bold uppercase tracking-[0.06em] text-[#0a1f16]">
+                      <span className="text-[14px] font-bold uppercase tracking-[0.06em] text-[#1e3122]">
                         ESTIMASI TOTAL
                       </span>
-                      <span className="text-[24px] font-bold text-[#0a1f16] tabular-nums">
+                      <span className="text-[24px] font-bold text-[#1e3122] tabular-nums">
                         {formatRupiah(subtotal)}
                       </span>
                     </div>

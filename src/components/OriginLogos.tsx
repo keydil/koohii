@@ -18,7 +18,7 @@ function OriginLogoLockup({ name, subtitle, href = "/shop?category=SINGLE+ORIGIN
         {emblem}
       </span>
       <span className="flex flex-col leading-none text-left min-w-0">
-        <span className="text-[11.5px] sm:text-[14px] lg:text-[15px] font-extrabold uppercase tracking-[0.06em] sm:tracking-[0.11em] text-[#0e291e] group-hover:text-[#ff6002] transition-colors truncate">
+        <span className="text-[11.5px] sm:text-[14px] lg:text-[15px] font-extrabold uppercase tracking-[0.06em] sm:tracking-[0.11em] text-[#2c4330] group-hover:text-[#ff6002] transition-colors truncate">
           {name}
         </span>
         <span className="text-[7.5px] sm:text-[9px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.18em] text-[#6a756e] mt-1 truncate">
@@ -37,17 +37,17 @@ export function ManglayangLogo() {
       subtitle="1,600 MASL · BANDUNG"
       emblem={
         <svg viewBox="0 0 44 44" className="w-8 h-8 sm:w-10 sm:h-10" fill="none" aria-hidden="true">
-          <circle cx="22" cy="22" r="20" stroke="#0e291e" strokeWidth="1.6" />
+          <circle cx="22" cy="22" r="20" stroke="#2c4330" strokeWidth="1.6" />
           <circle cx="28" cy="14" r="4" fill="#ff6002" />
           <path
             d="M7 29L16.5 14.5L22.5 23.5L27 18L37 29H7Z"
-            fill="#0e291e"
+            fill="#2c4330"
           />
           <path
             d="M16.5 14.5L19.5 22L16.5 20.5L13.5 22.5L16.5 14.5Z"
-            fill="#e8dec8"
+            fill="#ebe0be"
           />
-          <path d="M11 33.5H33" stroke="#2d7a4f" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M11 33.5H33" stroke="#3f6b47" strokeWidth="1.6" strokeLinecap="round" />
         </svg>
       }
     />
@@ -62,7 +62,7 @@ export function PapandayanLogo() {
       subtitle="2,200 MASL · GARUT"
       emblem={
         <svg viewBox="0 0 44 44" className="w-8 h-8 sm:w-10 sm:h-10" fill="none" aria-hidden="true">
-          <rect x="3" y="3" width="38" height="38" rx="10" stroke="#0e291e" strokeWidth="1.6" />
+          <rect x="3" y="3" width="38" height="38" rx="10" stroke="#2c4330" strokeWidth="1.6" />
           {/* Steam plume rising from crater */}
           <path
             d="M19 16C19 13.5 21 12.5 21 10.5M24.5 16C24.5 13.8 26.5 12.5 26.5 10"
@@ -73,11 +73,11 @@ export function PapandayanLogo() {
           {/* Volcanic caldera silhouette */}
           <path
             d="M8 33L16 19H28L36 33H8Z"
-            fill="#0e291e"
+            fill="#2c4330"
           />
           <path
             d="M18.5 19L22 23.5L25.5 19"
-            stroke="#e8dec8"
+            stroke="#ebe0be"
             strokeWidth="1.8"
             strokeLinejoin="round"
           />
@@ -100,7 +100,7 @@ export function CikajangLogo() {
           {/* Curved branch */}
           <path
             d="M11 31C16 25 22 19 32 13"
-            stroke="#0e291e"
+            stroke="#2c4330"
             strokeWidth="2"
             strokeLinecap="round"
           />
@@ -111,12 +111,12 @@ export function CikajangLogo() {
           />
           <path
             d="M23 19C26 14 31 14 34 19C30 22 26 22 23 19Z"
-            fill="#2d7a4f"
+            fill="#3f6b47"
           />
           {/* Ripe coffee cherries */}
           <circle cx="22" cy="26.5" r="3.4" fill="#ff6002" />
           <circle cx="29" cy="25.5" r="3.1" fill="#ff6002" />
-          <circle cx="25.5" cy="31.5" r="2.8" fill="#0e291e" />
+          <circle cx="25.5" cy="31.5" r="2.8" fill="#2c4330" />
         </svg>
       }
     />
@@ -134,14 +134,14 @@ export function GunungManikLogo() {
           {/* Diamond crest */}
           <path
             d="M22 3L41 22L22 41L3 22L22 3Z"
-            stroke="#0e291e"
+            stroke="#2c4330"
             strokeWidth="1.7"
             fill="#faf7f1"
           />
           {/* Stylized peak outline inside diamond */}
           <path
             d="M11 25L18.5 15L22 19.5L25.5 15L33 25"
-            stroke="#0e291e"
+            stroke="#2c4330"
             strokeWidth="1.8"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -171,13 +171,13 @@ export function SumedangLogo() {
           {/* Heritage arch frame */}
           <path
             d="M6 22C6 12.6 13.2 5 22 5C30.8 5 38 12.6 38 22V36H6V22Z"
-            stroke="#0e291e"
+            stroke="#2c4330"
             strokeWidth="1.6"
           />
           {/* Highland rolling hills */}
           <path
             d="M6 25C12 20 18 20 24 24C29 27 34 25 38 22V36H6V25Z"
-            fill="#0e291e"
+            fill="#2c4330"
           />
           {/* Winding heritage Daendels path */}
           <path

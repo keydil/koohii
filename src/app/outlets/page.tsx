@@ -29,7 +29,7 @@ export default function VisitBandungRoasteryPage() {
                   className="w-full h-full object-cover"
                 />
               </figure>
-              <span className="absolute top-3.5 left-3.5 px-3 py-1 bg-[#0e291e]/90 text-[#e8dec8] text-[10.5px] font-bold uppercase tracking-widest rounded-xs">
+              <span className="absolute top-3.5 left-3.5 px-3 py-1 bg-[#2c4330]/90 text-[#ebe0be] text-[10.5px] font-bold uppercase tracking-widest rounded-xs">
                 BANDUNG ONLY · ONE FLAGSHIP
               </span>
             </div>
@@ -37,10 +37,10 @@ export default function VisitBandungRoasteryPage() {
             {/* 2. Address, Hours & Maps CTA (Immediately below photo on Mobile; Right Column on Desktop) */}
             <div className="lg:col-start-2 lg:row-start-1 lg:row-span-2 bg-[#f7f4ee] rounded-xl border border-[#e8e1d5] p-6 sm:p-7 lg:p-9 flex flex-col gap-5 sm:gap-6">
               <div>
-                <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#2d7a4f]">
+                <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#3f6b47]">
                   ALAMAT RESMI · BANDUNG ONLY
                 </span>
-                <h2 className="mt-1 text-[24px] sm:text-[28px] lg:text-[34px] font-bold uppercase text-[#0a1f16] leading-tight">
+                <h2 className="mt-1 text-[24px] sm:text-[28px] lg:text-[34px] font-bold uppercase text-[#1e3122] leading-tight">
                   JAVANICA COFFEE &amp; ROASTERY
                 </h2>
               </div>
@@ -49,7 +49,7 @@ export default function VisitBandungRoasteryPage() {
                 <div className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 text-[#ff6002] shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-bold text-[#0a1f16]">{brand.storeAddress}</p>
+                    <p className="font-bold text-[#1e3122]">{brand.storeAddress}</p>
                     <p className="text-[13px] sm:text-sm text-[#5b6961] mt-0.5">
                       {brand.storeLandmark}
                     </p>
@@ -57,9 +57,9 @@ export default function VisitBandungRoasteryPage() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Clock className="w-5 h-5 text-[#2d7a4f] shrink-0 mt-0.5" />
+                  <Clock className="w-5 h-5 text-[#3f6b47] shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-bold text-[#0a1f16]">{brand.storeHours}</p>
+                    <p className="font-bold text-[#1e3122]">{brand.storeHours}</p>
                     <p className="text-[13px] sm:text-sm font-semibold text-[#ff6002]">
                       {brand.storeClosedDay}
                     </p>
@@ -87,7 +87,7 @@ export default function VisitBandungRoasteryPage() {
               <div className="p-4 sm:p-5 rounded-lg bg-[#f7f4ee] border border-[#e8e1d5] flex sm:flex-col items-start gap-3 sm:gap-0">
                 <Flame className="w-5 h-5 sm:w-6 sm:h-6 text-[#ff6002] shrink-0 mt-0.5 sm:mt-0" />
                 <div>
-                  <h3 className="sm:mt-3 text-[14px] sm:text-[15px] font-bold uppercase text-[#0a1f16]">
+                  <h3 className="sm:mt-3 text-[14px] sm:text-[15px] font-bold uppercase text-[#1e3122]">
                     ON-SITE ROASTING
                   </h3>
                   <p className="mt-0.5 sm:mt-1 text-[12.5px] sm:text-[13px] text-[#4c524e] leading-snug">
@@ -96,9 +96,9 @@ export default function VisitBandungRoasteryPage() {
                 </div>
               </div>
               <div className="p-4 sm:p-5 rounded-lg bg-[#f7f4ee] border border-[#e8e1d5] flex sm:flex-col items-start gap-3 sm:gap-0">
-                <ShoppingBag className="w-5 h-5 sm:w-6 sm:h-6 text-[#2d7a4f] shrink-0 mt-0.5 sm:mt-0" />
+                <ShoppingBag className="w-5 h-5 sm:w-6 sm:h-6 text-[#3f6b47] shrink-0 mt-0.5 sm:mt-0" />
                 <div>
-                  <h3 className="sm:mt-3 text-[14px] sm:text-[15px] font-bold uppercase text-[#0a1f16]">
+                  <h3 className="sm:mt-3 text-[14px] sm:text-[15px] font-bold uppercase text-[#1e3122]">
                     FRONT-DOOR GRINDER
                   </h3>
                   <p className="mt-0.5 sm:mt-1 text-[12.5px] sm:text-[13px] text-[#4c524e] leading-snug">
@@ -109,7 +109,7 @@ export default function VisitBandungRoasteryPage() {
               <div className="p-4 sm:p-5 rounded-lg bg-[#f7f4ee] border border-[#e8e1d5] flex sm:flex-col items-start gap-3 sm:gap-0">
                 <Coffee className="w-5 h-5 sm:w-6 sm:h-6 text-[#b5621e] shrink-0 mt-0.5 sm:mt-0" />
                 <div>
-                  <h3 className="sm:mt-3 text-[14px] sm:text-[15px] font-bold uppercase text-[#0a1f16]">
+                  <h3 className="sm:mt-3 text-[14px] sm:text-[15px] font-bold uppercase text-[#1e3122]">
                     TASTING BAR
                   </h3>
                   <p className="mt-0.5 sm:mt-1 text-[12.5px] sm:text-[13px] text-[#4c524e] leading-snug">

@@ -92,7 +92,7 @@ export default function BrewGuidesPage() {
       {/* Javanica 5 Grind Size Reference Strip */}
       <section className="py-10 bg-[#f7f4ee] border-b border-[#e8e1d5]">
         <div className="wc-container">
-          <h2 className="text-[20px] font-bold uppercase tracking-[0.04em] text-[#0a1f16] mb-5">
+          <h2 className="text-[20px] font-bold uppercase tracking-[0.04em] text-[#1e3122] mb-5">
             PANDUAN PILIH GILINGAN SAAT ORDER BEANS
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
@@ -102,7 +102,7 @@ export default function BrewGuidesPage() {
                 className="bg-white rounded-lg p-4 border border-[#e8e1d5] shadow-xs"
               >
                 <p className="text-[14px] font-bold uppercase text-[#ff6002]">{g.shortLabel}</p>
-                <p className="text-[12px] font-semibold text-[#0a1f16] mt-0.5">{g.label}</p>
+                <p className="text-[12px] font-semibold text-[#1e3122] mt-0.5">{g.label}</p>
                 <p className="text-[12px] text-[#5b6961] mt-1.5 leading-snug">
                   {g.recommendedFor}
                 </p>
@@ -125,7 +125,7 @@ export default function BrewGuidesPage() {
                   "px-5 py-2.5 rounded text-[13px] font-bold uppercase tracking-[0.06em] transition-colors cursor-pointer",
                   activeId === g.id
                     ? "bg-[#ff6002] text-white"
-                    : "bg-[#f7f4ee] text-[#0e291e] hover:bg-[#e8dec8]",
+                    : "bg-[#f7f4ee] text-[#2c4330] hover:bg-[#ebe0be]",
                 ].join(" ")}
               >
                 {g.label}
@@ -134,15 +134,15 @@ export default function BrewGuidesPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
-            <div className="relative rounded-xl overflow-hidden aspect-[4/3] bg-[#0e291e] shadow-lg">
+            <div className="relative rounded-xl overflow-hidden aspect-[4/3] bg-[#2c4330] shadow-lg">
               <img src={guide.image} alt={guide.title} className="w-full h-full object-cover" />
             </div>
 
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#2d7a4f]">
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#3f6b47]">
                 REKOMENDASI GILINGAN: {guide.grind}
               </span>
-              <h2 className="mt-1 text-[28px] lg:text-[36px] font-bold text-[#0a1f16]">
+              <h2 className="mt-1 text-[28px] lg:text-[36px] font-bold text-[#1e3122]">
                 {guide.title}
               </h2>
 
@@ -168,7 +168,7 @@ export default function BrewGuidesPage() {
               <ol className="mt-8 flex flex-col gap-4">
                 {guide.steps.map((step, i) => (
                   <li key={i} className="flex gap-4">
-                    <span className="w-8 h-8 rounded-full bg-[#0e291e] text-[#ff7f33] font-bold text-sm flex items-center justify-center shrink-0">
+                    <span className="w-8 h-8 rounded-full bg-[#2c4330] text-[#ff7f33] font-bold text-sm flex items-center justify-center shrink-0">
                       {i + 1}
                     </span>
                     <p className="text-[15px] lg:text-[16px] leading-relaxed text-[#2a332d] pt-0.5">
