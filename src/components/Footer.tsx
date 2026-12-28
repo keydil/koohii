@@ -1,46 +1,83 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import { BrandMark } from "./BrandMark";
 import { getBrandIdentity } from "@/lib/brandConfig";
 import { GoFoodBadge, ShopeeBadge, TokopediaBadge } from "./MarketplaceLogos";
 import { CoffeeBeanBackdrop } from "./CoffeeBeanBackdrop";
+import { useLanguage } from "./LanguageContext";
 
-const FOOTER_JAVANICA_COLUMNS = [
+const FOOTER_LABELS_ID: Record<string, string> = {
+  SHOP: "BELANJA",
+  "HOUSE BLENDS": "HOUSE BLEND",
+  "SINGLE ORIGIN": "SINGLE ORIGIN",
+  "GREEN BEANS": "GREEN BEANS",
+  "ALL BEANS": "SEMUA KOPI",
+  ORIGINS: "ORIGIN",
+  EVENTS: "EVENT",
+  "ORIGIN EXPERIENCE": "ORIGIN EXPERIENCE",
+  "POST HARVEST": "POST HARVEST",
+  MEDIA: "MEDIA",
+  NEWS: "BERITA",
+  PHOTOS: "FOTO",
+  VIDEOS: "VIDEOS",
+  ROASTERY: "ROASTERY",
+  "ABOUT US": "TENTANG KAMI",
+  "JL. BKR 155": "JL. BKR 155",
+  CART: "KERANJANG",
+  "CONTACT US": "KONTAK",
+  "PRIVACY POLICY": "KEBIJAKAN PRIVASI",
+  "TERMS & CONDITIONS": "SYARAT & KETENTUAN",
+};
+
+const FOOTER_JAVANICA_COLUMNS: {
+  title: string;
+  href?: string;
+  links?: { label: string; href: string }[];
+}[] = [
   {
-    title: "ROASTED BEANS",
+    title: "SHOP",
     links: [
       { label: "HOUSE BLENDS", href: "/shop?category=HOUSE+BLEND" },
       { label: "SINGLE ORIGIN", href: "/shop?category=SINGLE+ORIGIN" },
-      { label: "GREEN BEANS G1", href: "/shop?category=GREEN+BEANS" },
-      { label: "FULL CATALOG", href: "/shop" },
+      { label: "GREEN BEANS", href: "/shop?category=GREEN+BEANS" },
+      { label: "ALL BEANS", href: "/shop" },
     ],
   },
   {
-    title: "WEST JAVA ORIGINS",
+    title: "ORIGINS",
     links: [
       { label: "MANGLAYANG", href: "/shop?category=SINGLE+ORIGIN" },
       { label: "PAPANDAYAN", href: "/shop?category=SINGLE+ORIGIN" },
-      { label: "CIKAJANG GARUT", href: "/shop?category=SINGLE+ORIGIN" },
+      { label: "CIKAJANG", href: "/shop?category=SINGLE+ORIGIN" },
       { label: "GUNUNG MANIK", href: "/shop?category=SINGLE+ORIGIN" },
       { label: "SUMEDANG", href: "/shop?category=SINGLE+ORIGIN" },
     ],
   },
   {
-    title: "IN-STORE & B2B",
+    title: "EVENTS",
     links: [
-      { label: "BAR MENU BKR 155", href: "/menu" },
-      { label: "CAFE BEAN SUPPLY", href: "/partnership" },
-      { label: "CUSTOM BLEND", href: "/partnership#inquiry" },
-      { label: "JASA ROASTING", href: "/partnership#inquiry" },
-      { label: "GRIND & BREW GUIDES", href: "/brew-guides" },
-      { label: "ROASTERY JOURNAL", href: "/journal" },
-      { label: "PROMO & CUPPING", href: "/events" },
+      { label: "ORIGIN EXPERIENCE", href: "/events/coffee-origin-experience" },
+      { label: "POST HARVEST", href: "/events/post-harvest-processing" },
     ],
   },
-  { title: "OUR STORY", href: "/about" },
-  { title: "VISIT US", href: "/outlets" },
-  { title: "GALLERY", href: "/photos/index" },
-  { title: "VIDEOS", href: "/videos/index" },
+  {
+    title: "MEDIA",
+    links: [
+      { label: "NEWS", href: "/journal" },
+      { label: "PHOTOS", href: "/photos/index" },
+      { label: "VIDEOS", href: "/videos/index" },
+    ],
+  },
+  {
+    title: "ROASTERY",
+    links: [
+      { label: "ABOUT US", href: "/about" },
+      { label: "JL. BKR 155", href: "/outlets" },
+      { label: "CART", href: "/keranjang" },
+    ],
+  },
 ];
 
 function SocialIconSvg({ name }: { name: string }) {
@@ -67,9 +104,9 @@ function SocialIconSvg({ name }: { name: string }) {
       );
     case "WhatsApp":
       return (
-        <svg viewBox="0 0 24 24" className="w-[15px] h-[15px]" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M3 21l1.65-3.8A8.5 8.5 0 1 1 7.8 19.8L3 21Z" />
-          <path d="M9.5 9.2c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.5-.1.7l-.5.6c-.1.1-.1.3 0 .5.4.8 1.2 1.6 2 2 .2.1.4.1.5 0l.6-.5c.2-.2.5-.2.7-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.5.8-.6.3-1.7.4-3.3-.3-1.8-.8-3.4-2.4-4.2-4.2-.7-1.6-.6-2.7-.3-3.3Z" />
+        <svg viewBox="0 0 24 24" className="w-[16px] h-[16px]" fill="currentColor">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23Z" />
+          <path d="M16.56 14.08c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.79.97-.14.16-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48c-.16 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.56c.12.16 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.17.21-.58.21-1.07.14-1.17-.06-.11-.23-.17-.47-.29Z" />
         </svg>
       );
     case "Maps":
@@ -93,20 +130,21 @@ const SOCIAL_LINKS = [
   { name: "Instagram", href: "https://www.instagram.com/javanica_coffeeroastery/" },
   { name: "TikTok", href: "https://www.instagram.com/javanica_coffeeroastery/" },
   { name: "YouTube", href: "/videos/index" },
-  { name: "WhatsApp", href: "/partnership#inquiry" },
+  { name: "WhatsApp", href: "/outlets" },
   { name: "Store", href: "/shop" },
   { name: "Maps", href: "/outlets" },
 ];
 
 const LEGAL_LINKS = [
-  { label: "CONTACTS", href: "/outlets" },
-  { label: "B2B INQUIRY", href: "/partnership#inquiry" },
+  { label: "CONTACT US", href: "/outlets" },
   { label: "PRIVACY POLICY", href: "/about" },
   { label: "TERMS & CONDITIONS", href: "/about" },
 ];
 
 export function Footer() {
   const brand = getBrandIdentity();
+  const { lang } = useLanguage();
+  const tr = (en: string) => (lang === "id" ? FOOTER_LABELS_ID[en] || en : en);
 
   return (
     <footer
@@ -163,8 +201,8 @@ export function Footer() {
         {/* Top Horizontal Divider */}
         <hr className="h-px my-6 bg-[#ebe0be]/25 border-0" />
 
-        {/* Row 2: Sitemap Navigation — LEFT-ALIGNED stack on mobile, 7-column CENTERED row on desktop (lg+) */}
-        <div className="mb-4 flex flex-col gap-6 lg:flex-row lg:flex-nowrap lg:items-start lg:justify-center lg:gap-5 xl:gap-8">
+        {/* Row 2: Sitemap Navigation — LEFT-ALIGNED stack on mobile, 5-column balanced row on desktop (lg+) */}
+        <div className="mb-4 flex flex-col gap-6 lg:flex-row lg:flex-nowrap lg:items-start lg:justify-center lg:gap-10 xl:gap-16">
           {FOOTER_JAVANICA_COLUMNS.map((col) => (
             <div
               key={col.title}
@@ -175,11 +213,11 @@ export function Footer() {
                   href={col.href}
                   className="text-[18px] lg:text-[15px] xl:text-[17px] font-bold uppercase tracking-[0.03em] text-[#ebe0be] hover:text-[#ff7f33] transition-colors whitespace-nowrap"
                 >
-                  {col.title}
+                  {tr(col.title)}
                 </Link>
               ) : (
                 <h3 className="text-[18px] lg:text-[15px] xl:text-[17px] font-bold uppercase tracking-[0.03em] text-[#ebe0be] pb-[10px] whitespace-nowrap">
-                  {col.title}
+                  {tr(col.title)}
                 </h3>
               )}
 
@@ -191,7 +229,7 @@ export function Footer() {
                         href={link.href}
                         className="text-[15px] lg:text-[13px] xl:text-[15px] font-medium uppercase tracking-[0.02em] leading-[1.35] text-white/95 hover:text-[#ebe0be] transition-colors whitespace-nowrap"
                       >
-                        {link.label}
+                        {tr(link.label)}
                       </Link>
                     </li>
                   ))}
@@ -231,7 +269,7 @@ export function Footer() {
               href={item.href}
               className="text-[14px] lg:text-[18px] font-semibold lg:font-bold uppercase tracking-[0.04em] text-[#ebe0be] hover:text-[#ff7f33] transition-colors"
             >
-              {item.label}
+              {tr(item.label)}
             </Link>
           ))}
         </nav>

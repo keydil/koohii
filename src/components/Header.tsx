@@ -10,11 +10,36 @@ import { JAVANICA_NAV_ITEMS, NavEntry } from "@/data/javanicaContent";
 import { useCart } from "./CartContext";
 import { EDITORIAL_EASE } from "./ScrollReveal";
 import { CoffeeBeanBackdrop } from "./CoffeeBeanBackdrop";
+import { LanguageSwitcher, useLanguage } from "./LanguageContext";
+
+const NAV_LABELS_ID: Record<string, string> = {
+  HOME: "BERANDA",
+  SHOP: "BELANJA",
+  EVENTS: "EVENT",
+  NEWS: "BERITA",
+  GALLERY: "GALERI",
+  PHOTOS: "FOTO",
+  VIDEOS: "VIDEOS",
+  "ABOUT US": "TENTANG KAMI",
+  CONTACT: "KONTAK",
+};
+
+function isSubHrefActive(subHref: string, pathname: string): boolean {
+  const base = subHref.split("#")[0];
+  if (pathname === base) return true;
+  if (base === "/photos/index" && pathname.startsWith("/photos/")) return true;
+  if (base === "/videos/index" && pathname.startsWith("/videos/")) return true;
+  return false;
+}
 
 function isNavItemActive(item: NavEntry, pathname: string): boolean {
-  if (item.href && pathname === item.href) return true;
+  if (item.href) {
+    if (pathname === item.href) return true;
+    if (item.href === "/shop" && pathname.startsWith("/produk/")) return true;
+    if (item.href === "/events" && pathname.startsWith("/events/")) return true;
+  }
   if (item.dropdown) {
-    return item.dropdown.some((sub) => pathname === sub.href.split("#")[0]);
+    return item.dropdown.some((sub) => isSubHrefActive(sub.href, pathname));
   }
   return false;
 }
@@ -22,6 +47,9 @@ function isNavItemActive(item: NavEntry, pathname: string): boolean {
 export function Header() {
   const pathname = usePathname();
   const { totalCount } = useCart();
+  const { lang, pick } = useLanguage();
+  const navLabel = (enLabel: string) =>
+    lang === "id" ? NAV_LABELS_ID[enLabel] || enLabel : enLabel;
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileAccordion, setMobileAccordion] = useState<string | null>(null);
@@ -30,9 +58,13 @@ export function Header() {
   useEffect(() => {
     setOpenDropdown(null);
     setMobileOpen(false);
+    setMobileAccordion(null);
   }, [pathname]);
 
   useEffect(() => {
+    if (!mobileOpen) {
+      setMobileAccordion(null);
+    }
     document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
@@ -98,7 +130,7 @@ export function Header() {
               <BrandMark size="header" />
             </Link>
 
-            <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-4 xl:gap-6">
+            <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-3.5 xl:gap-5 2xl:gap-6">
               {JAVANICA_NAV_ITEMS.map((item) => {
                 const isOpen = openDropdown === item.label;
                 const isActive = isNavItemActive(item, pathname);
@@ -116,12 +148,12 @@ export function Header() {
                         onClick={() => setOpenDropdown(isOpen ? null : item.label)}
                         aria-expanded={isOpen}
                         className={[
-                          "relative inline-flex items-center gap-1 py-2 text-[15px] xl:text-[17px] 2xl:text-[18px]",
-                          "font-semibold uppercase leading-[40px] tracking-[0.6px] transition-colors cursor-pointer whitespace-nowrap",
+                          "relative inline-flex items-center gap-1 py-2 text-[13.5px] xl:text-[15.5px] 2xl:text-[17px]",
+                          "font-semibold uppercase leading-[40px] tracking-[0.5px] transition-colors cursor-pointer whitespace-nowrap",
                           isOpen ? "text-[#ff6002]" : "text-white hover:text-[#ff7f33]",
                         ].join(" ")}
                       >
-                        {item.label}
+                        {navLabel(item.label)}
                         {isActive && (
                           <span
                             className="absolute left-0 right-0 bottom-1 h-[3px] bg-[#ff6002]"
@@ -141,7 +173,7 @@ export function Header() {
                           >
                             <div className="min-w-[230px] p-6 bg-[#2c4330] -skew-x-[11deg] origin-top flex flex-col gap-3 shadow-2xl border-t-2 border-[#ff6002]">
                               {item.dropdown.map((sub) => {
-                                const subActive = pathname === sub.href;
+                                const subActive = isSubHrefActive(sub.href, pathname);
                                 return (
                                   <Link
                                     key={sub.label}
@@ -154,7 +186,7 @@ export function Header() {
                                         : "text-[#f5efe4] hover:text-[#ff7f33]",
                                     ].join(" ")}
                                   >
-                                    {sub.label}
+                                    {navLabel(sub.label)}
                                   </Link>
                                 );
                               })}
@@ -171,11 +203,11 @@ export function Header() {
                     key={item.label}
                     href={item.href || "/"}
                     className={[
-                      "relative py-2 text-[15px] xl:text-[17px] 2xl:text-[18px] font-semibold uppercase leading-[40px] tracking-[0.6px] transition-colors whitespace-nowrap",
+                      "relative py-2 text-[13.5px] xl:text-[15.5px] 2xl:text-[17px] font-semibold uppercase leading-[40px] tracking-[0.5px] transition-colors whitespace-nowrap",
                       isActive ? "text-[#ff7f33]" : "text-white hover:text-[#ff7f33]",
                     ].join(" ")}
                   >
-                    {item.label}
+                    {navLabel(item.label)}
                     {isActive && (
                       <span
                         className="absolute left-0 right-0 bottom-1 h-[3px] bg-[#ff6002]"
@@ -188,13 +220,13 @@ export function Header() {
             </nav>
           </div>
 
-          {/* Right Actions: Mobile = minimal Cart + Search icons | Desktop = Search + Skewed KERANJANG */}
+          {/* Right Actions: Clean Minimalist Cart Icon + Search + (Desktop) ID|EN Switcher */}
           <div className="flex items-center gap-3.5 sm:gap-5">
             <Link
               href="/keranjang"
-              aria-label="Buka halaman keranjang belanja"
+              aria-label={pick("Buka halaman keranjang belanja", "Open shopping cart")}
               className={[
-                "lg:hidden relative p-1 transition-colors",
+                "relative p-1 transition-colors",
                 pathname === "/keranjang"
                   ? "text-[#ff6002]"
                   : "text-white/90 hover:text-[#ff7f33]",
@@ -216,24 +248,14 @@ export function Header() {
                   ? "text-[#ff6002]"
                   : "text-white/90 hover:text-[#ff7f33]",
               ].join(" ")}
-              aria-label="Search beans and bar menu"
+              aria-label={pick("Cari biji kopi dan menu bar", "Search beans and bar menu")}
             >
               <Search className="w-[21px] h-[21px] lg:w-5 lg:h-5" strokeWidth={2} />
             </Link>
 
-            <Link
-              href="/keranjang"
-              aria-label="Buka halaman keranjang belanja"
-              className="hidden lg:inline-flex relative items-center gap-2 py-2 px-4 before:content-[''] before:absolute before:inset-0 before:-skew-x-12 before:bg-[#ff6002] hover:before:bg-[#ff7f33] before:transition-colors text-white font-semibold uppercase text-[13px] xl:text-[15px] tracking-[0.05em] whitespace-nowrap transition-transform duration-200 hover:-translate-y-0.5"
-            >
-              <ShoppingBag className="w-4 h-4 relative z-10" strokeWidth={2.3} />
-              <span className="relative z-10">KERANJANG</span>
-              {totalCount > 0 && (
-                <span className="relative z-10 ml-0.5 px-1.5 py-0.5 text-[11px] leading-none rounded-full bg-[#2c4330] text-[#ebe0be] font-bold">
-                  {totalCount}
-                </span>
-              )}
-            </Link>
+            <div className="hidden lg:block">
+              <LanguageSwitcher compact />
+            </div>
           </div>
         </div>
       </header>
@@ -250,6 +272,12 @@ export function Header() {
             className="fixed inset-0 top-[76px] z-40 bg-[#2c4330] text-white overflow-y-auto lg:hidden p-6"
           >
             <CoffeeBeanBackdrop variant="banner" />
+            <div className="relative z-10 flex items-center justify-between pb-4 mb-2 border-b border-white/15">
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#ebe0be]/85">
+                {pick("PILIH BAHASA", "LANGUAGE")}
+              </span>
+              <LanguageSwitcher />
+            </div>
             <motion.nav
               initial="hidden"
               animate="visible"
@@ -283,7 +311,7 @@ export function Header() {
                         className="w-full flex items-center justify-between py-3.5 text-[18px] font-semibold uppercase tracking-[0.6px] text-left cursor-pointer"
                       >
                         <span className={expanded || isActive ? "text-[#ff6002]" : "text-white"}>
-                          {item.label}
+                          {navLabel(item.label)}
                         </span>
                         <motion.span
                           animate={{ rotate: expanded ? 180 : 0 }}
@@ -312,12 +340,12 @@ export function Header() {
                                   onClick={() => setMobileOpen(false)}
                                   className={[
                                     "text-[16px] italic uppercase font-medium transition-colors",
-                                    pathname === sub.href
+                                    isSubHrefActive(sub.href, pathname)
                                       ? "text-[#ff6002]"
                                       : "text-[#e8dec8] hover:text-[#ff7f33]",
                                   ].join(" ")}
                                 >
-                                  {sub.label}
+                                  {navLabel(sub.label)}
                                 </Link>
                               ))}
                             </div>
@@ -349,7 +377,7 @@ export function Header() {
                         isActive ? "text-[#ff6002]" : "text-white hover:text-[#ff7f33]",
                       ].join(" ")}
                     >
-                      {item.label}
+                      {navLabel(item.label)}
                     </Link>
                   </motion.div>
                 );

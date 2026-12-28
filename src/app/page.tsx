@@ -2,7 +2,7 @@ import React from "react";
 import { HeroSection } from "@/components/HeroSection";
 import { BeansCatalogSection } from "@/components/BeansCatalogSection";
 import { VideosSection } from "@/components/VideosSection";
-import { BarMenuShowcaseSection } from "@/components/BarMenuShowcaseSection";
+import { EventsShowcaseSection } from "@/components/EventsShowcaseSection";
 import { BandungFlagshipSection } from "@/components/BandungFlagshipSection";
 import {
   SocialMediaSection,
@@ -12,7 +12,6 @@ import {
   PartnersSection,
   PhotoGalleriesSection,
 } from "@/components/GalleriesAndPartnersSections";
-import { CateringBannerSection } from "@/components/CateringBannerSection";
 
 export default function HomePage() {
   return (
@@ -20,13 +19,12 @@ export default function HomePage() {
       <HeroSection />
       <BeansCatalogSection mode="homepage" />
       <VideosSection />
-      <BarMenuShowcaseSection />
+      <EventsShowcaseSection />
       <BandungFlagshipSection />
       <SocialMediaSection />
       <WorldClimbingNewsSection />
       <PhotoGalleriesSection />
       <PartnersSection />
-      <CateringBannerSection />
     </>
   );
 }

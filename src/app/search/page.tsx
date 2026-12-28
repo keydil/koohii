@@ -5,14 +5,11 @@ import Link from "next/link";
 import { Search } from "lucide-react";
 import { SubpageBanner } from "@/components/SubpageBanner";
 import { PartnersSection } from "@/components/GalleriesAndPartnersSections";
-import {
-  ACTIVE_PROMOS,
-  BAR_MENU_ITEMS,
-  formatRupiah,
-  ROASTERY_BEANS,
-} from "@/data/javanicaContent";
+import { formatRupiah, ROASTERY_BEANS } from "@/data/javanicaContent";
+import { COFFEE_ORIGIN_EVENTS, POST_HARVEST_LEVELS } from "@/data/eventsData";
+import { useLanguage } from "@/components/LanguageContext";
 
-type SearchFilter = "ALL" | "BEANS" | "BAR MENU" | "PROMO";
+type SearchFilter = "ALL" | "BEANS" | "EVENTS";
 
 interface SearchResultItem {
   type: Exclude<SearchFilter, "ALL">;
@@ -22,6 +19,7 @@ interface SearchResultItem {
 }
 
 export default function SearchPage() {
+  const { pick } = useLanguage();
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<SearchFilter>("ALL");
 
@@ -35,20 +33,20 @@ export default function SearchPage() {
         href: `/produk/${b.slug}`,
       })
     );
-    BAR_MENU_ITEMS.forEach((m) =>
+    COFFEE_ORIGIN_EVENTS.forEach((ev) =>
       list.push({
-        type: "BAR MENU",
-        title: `${m.name} — ${formatRupiah(m.price)}`,
-        meta: `${m.category} · Base: ${m.beanUsed}`,
-        href: "/menu",
+        type: "EVENTS",
+        title: `${ev.name} — mulai ${formatRupiah(ev.openPricePerPerson)}`,
+        meta: `OPEN (10 Person) & PRIVATE (Max 3 Person) · ${ev.location}`,
+        href: "/events/coffee-origin-experience",
       })
     );
-    ACTIVE_PROMOS.forEach((pr) =>
+    POST_HARVEST_LEVELS.forEach((lvl) =>
       list.push({
-        type: "PROMO",
-        title: pr.title,
-        meta: `KODE: ${pr.code} · ${pr.validUntil}`,
-        href: "/events",
+        type: "EVENTS",
+        title: `${lvl.title} — ${formatRupiah(lvl.pricePerPerson)}`,
+        meta: `OPEN Class · ${lvl.durationId}`,
+        href: "/events/post-harvest-processing",
       })
     );
     return list;
@@ -65,23 +63,26 @@ export default function SearchPage() {
 
   return (
     <div className="bg-white">
-      <SubpageBanner title="CARI BIJI KOPI & MENU BAR" theme="silver" />
+      <SubpageBanner title={pick("CARI KOPI & EVENT", "SEARCH BEANS & EVENTS")} theme="silver" />
 
       <section className="py-12 lg:py-16">
         <div className="wc-container max-w-[1040px]">
-          <div className="relative flex items-center border-2 border-[#0e291e] rounded-lg px-4 py-3 bg-white shadow-sm focus-within:border-[#ff6002]">
-            <Search className="w-6 h-6 text-[#0e291e] shrink-0 mr-3" />
+          <div className="relative flex items-center border-2 border-[#2c4330] rounded-xl px-4 py-3 bg-white shadow-sm focus-within:border-[#ff6002]">
+            <Search className="w-5 h-5 text-[#2c4330] shrink-0 mr-3" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Cari Full Moon, Red Blossom, Milky Way, Lemon Japanese, Garut..."
-              className="w-full text-[17px] text-[#0a1f16] placeholder:text-[#767d78] focus:outline-none"
+              placeholder={pick(
+                "Cari Full Moon, Red Blossom, Origin Experience, Post Harvest...",
+                "Search Full Moon, Red Blossom, Origin Experience, Post Harvest..."
+              )}
+              className="w-full text-[16px] text-[#1e3122] placeholder:text-[#7a857e] focus:outline-none"
             />
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center gap-2 border-b border-[#e3dcd0] pb-4">
-            {(["ALL", "BEANS", "BAR MENU", "PROMO"] as SearchFilter[]).map((tab) => {
+          <div className="mt-6 flex flex-wrap items-center gap-2 border-b border-[#e5ded0] pb-4">
+            {(["ALL", "BEANS", "EVENTS"] as SearchFilter[]).map((tab) => {
               const active = filter === tab;
               return (
                 <button
@@ -89,18 +90,18 @@ export default function SearchPage() {
                   type="button"
                   onClick={() => setFilter(tab)}
                   className={[
-                    "px-4 py-1.5 rounded text-[13px] font-bold uppercase tracking-[0.06em] transition-colors cursor-pointer",
+                    "px-4 py-1.5 rounded-full text-[13px] font-bold uppercase tracking-[0.06em] transition-colors cursor-pointer",
                     active
-                      ? "bg-[#ff6002] text-white"
-                      : "bg-[#f7f4ee] text-[#0e291e] hover:bg-[#e8dec8]",
+                      ? "bg-[#2c4330] text-white"
+                      : "bg-[#f7f4ee] text-[#2c4330] hover:bg-[#ebe0be]",
                   ].join(" ")}
                 >
                   {tab}
                 </button>
               );
             })}
-            <span className="ml-auto text-sm font-semibold text-[#767d78]">
-              {results.length} hasil
+            <span className="ml-auto text-sm font-semibold text-[#75817a]">
+              {results.length} {pick("hasil", "results")}
             </span>
           </div>
 
@@ -109,12 +110,12 @@ export default function SearchPage() {
               <Link
                 key={`${item.type}-${idx}`}
                 href={item.href}
-                className="block py-4 px-3 -mx-3 rounded hover:bg-[#faf8f4] transition-colors group"
+                className="block py-4 px-3 -mx-3 rounded-xl hover:bg-[#faf8f4] transition-colors group"
               >
-                <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#2d7a4f]">
+                <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#3f6b47]">
                   {item.type}
                 </span>
-                <h2 className="text-[18px] lg:text-[20px] font-bold text-[#0a1f16] group-hover:text-[#ff6002] transition-colors mt-0.5">
+                <h2 className="text-[18px] lg:text-[20px] font-bold text-[#1e3122] group-hover:text-[#ff6002] transition-colors mt-0.5">
                   {item.title}
                 </h2>
                 <p className="text-[13px] text-[#5b6961] mt-1">{item.meta}</p>

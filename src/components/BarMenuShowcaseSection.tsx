@@ -6,8 +6,10 @@ import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { BAR_MENU_ITEMS, formatRupiah } from "@/data/javanicaContent";
 import { EDITORIAL_EASE, ScrollReveal } from "./ScrollReveal";
+import { useLanguage } from "./LanguageContext";
 
 export function BarMenuShowcaseSection() {
+  const { pick } = useLanguage();
   const signatureDrinks = BAR_MENU_ITEMS.slice(0, 5);
 
   return (
@@ -23,11 +25,13 @@ export function BarMenuShowcaseSection() {
               IN-STORE SLOW BAR · JL. BKR 155
             </span>
             <h2 className="mt-1.5 text-[32px] lg:text-[44px] font-bold uppercase leading-[108%] text-[#1e3122]">
-              BAR MENU
+              {pick("MENU BAR", "BAR MENU")}
             </h2>
             <p className="mt-3 text-[14px] lg:text-[16px] leading-[160%] text-[#46504a] max-w-md">
-              Mampir belanja biji kopi sambil ngopi langsung di bar. Semua minuman diseduh memakai
-              roastingan Javanica yang baru digiling di tempat.
+              {pick(
+                "Mampir belanja biji kopi sambil ngopi langsung di bar. Semua minuman diseduh memakai roastingan Javanica yang baru digiling di tempat.",
+                "Drop by for fresh beans and enjoy a cup at our slow bar. Every drink is pulled and brewed from freshly ground Javanica roasts."
+              )}
             </p>
 
             <div className="mt-5 lg:mt-6 relative aspect-[16/9] lg:aspect-[4/3] overflow-hidden bg-[#3f6b47] group">
@@ -87,13 +91,19 @@ export function BarMenuShowcaseSection() {
 
             <div className="pt-4 mt-1 border-t border-[#e5ded0] flex items-center justify-between gap-4">
               <span className="text-[11px] sm:text-[12px] text-[#7a827d]">
-                +{BAR_MENU_ITEMS.length - signatureDrinks.length} menu lainnya di halaman bar
+                +{BAR_MENU_ITEMS.length - signatureDrinks.length}{" "}
+                {pick("menu lainnya di halaman bar", "more drinks on the full bar menu")}
               </span>
                 <Link
                   href="/menu"
                   className="group/all inline-flex items-center gap-1.5 text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.09em] text-[#2c4330] hover:text-[#ff6002] transition-colors shrink-0"
                 >
-                  <span>LIHAT SEMUA {BAR_MENU_ITEMS.length} MENU</span>
+                  <span>
+                    {pick(
+                      `LIHAT SEMUA ${BAR_MENU_ITEMS.length} MENU`,
+                      `VIEW ALL ${BAR_MENU_ITEMS.length} DRINKS`
+                    )}
+                  </span>
                   <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-200 group-hover/all:translate-x-1" />
                 </Link>
               </div>
