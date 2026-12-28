@@ -1,206 +1,157 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
-  MapPin,
-  MessageCircle,
   Minus,
   Plus,
+  ReceiptText,
+  ShieldCheck,
   ShoppingBag,
   Trash2,
-  Truck,
 } from "lucide-react";
 import { SubpageBanner } from "@/components/SubpageBanner";
 import { useCart } from "@/components/CartContext";
-import { AccentKey, formatRupiah, ROASTERY_BEANS } from "@/data/javanicaContent";
-import { getBrandIdentity } from "@/lib/brandConfig";
-import { trackInitiateCheckout } from "@/lib/metaPixel";
-import { ShopeeBadge, TokopediaBadge } from "@/components/MarketplaceLogos";
-
-type DeliveryMethod = "pickup" | "instant" | "ekspedisi";
-
-const DELIVERY_OPTIONS: {
-  id: DeliveryMethod;
-  title: string;
-  desc: string;
-  badge: string;
-}[] = [
-  {
-    id: "pickup",
-    title: "Ambil di Roastery (Jl. BKR 155)",
-    desc: "Bisa sekalian lihat gilingan fresh & ngopi di bar Bandung",
-    badge: "GRATIS",
-  },
-  {
-    id: "instant",
-    title: "Kurir Instan Bandung",
-    desc: "GoSend / GrabExpress Same Day area Kota Bandung",
-    badge: "VIA WA",
-  },
-  {
-    id: "ekspedisi",
-    title: "Ekspedisi Luar Kota",
-    desc: "JNE / J&T / Paxel ke seluruh Indonesia (packing valve aman)",
-    badge: "VIA WA",
-  },
-];
-
-const ACCENT_BG: Record<AccentKey, string> = {
-  orange: "bg-[#ff6002]",
-  tea: "bg-[#3f6b47]",
-  hojicha: "bg-[#b5621e]",
-  forest: "bg-[#1a5c45]",
-};
+import { formatRupiah, ROASTERY_BEANS } from "@/data/javanicaContent";
+import { getLatestLocalTransaction, TransactionRecord } from "@/lib/transactions";
+import { useLanguage } from "@/components/LanguageContext";
 
 export default function CartPage() {
-  const brand = getBrandIdentity();
   const { items, totalCount, subtotal, updateQty, removeItem, clearBag } = useCart();
+  const { pick } = useLanguage();
+  const [latestTx, setLatestTx] = useState<TransactionRecord | null>(null);
 
-  const [delivery, setDelivery] = useState<DeliveryMethod>("pickup");
-  const [customerName, setCustomerName] = useState("");
-  const [notes, setNotes] = useState("");
+  useEffect(() => {
+    setLatestTx(getLatestLocalTransaction());
+  }, []);
 
   const featuredBeans = ROASTERY_BEANS.filter((b) => b.featured).slice(0, 4);
 
-  const buildWhatsAppCheckoutUrl = () => {
-    const selectedDelivery =
-      DELIVERY_OPTIONS.find((d) => d.id === delivery)?.title || "Ambil di Roastery";
-    const lines = [
-      `Halo ${brand.brandTop} ${brand.brandBottom}, saya mau order biji kopi:`,
-      "",
-      ...items.map(
-        (item, idx) =>
-          `${idx + 1}. ${item.name}${item.variant ? ` (${item.variant})` : ""} × ${item.qty} — ${formatRupiah(
-            item.price * item.qty
-          )}`
-      ),
-      "",
-      `Subtotal: ${formatRupiah(subtotal)}`,
-      `Pengiriman: ${selectedDelivery}`,
-      ...(customerName.trim() ? [`Nama: ${customerName.trim()}`] : []),
-      ...(notes.trim() ? [`Catatan / Alamat: ${notes.trim()}`] : []),
-      "",
-      "Mohon konfirmasi total & pembayarannya ya. Terima kasih!",
-    ];
-
-    const phone = brand.whatsappNumber.replace(/\D/g, "");
-    return `https://wa.me/${phone}?text=${encodeURIComponent(lines.join("\n"))}`;
-  };
-
   return (
-    <div className={`bg-white ${items.length > 0 ? "pb-24 lg:pb-0" : ""}`}>
-      <SubpageBanner
-        title="KERANJANG BELANJA"
-        subtitle="FRESHLY ROASTED IN BANDUNG · PICKUP JL. BKR 155 ATAU KIRIM KE SELURUH INDONESIA"
-        theme="boulder"
-      />
+    <div className={`bg-[#f9f7f2] min-h-[70vh] ${items.length > 0 ? "pb-24 lg:pb-0" : ""}`}>
+      <SubpageBanner title={pick("KERANJANG", "CART")} theme="silver" />
 
-      <section className="py-10 lg:py-16">
-        <div className="wc-container">
+      <section className="py-10 lg:py-14">
+        <div className="max-w-[1080px] mx-auto px-4 sm:px-6 lg:px-8">
           {items.length === 0 ? (
-            /* Empty Cart State + Quick Recommended Beans */
             <div>
-              <div className="max-w-xl mx-auto text-center py-8 sm:py-12 px-6 rounded-lg bg-[#f7f4ee] border border-[#e7dfd1]">
-                <div className="w-14 h-14 rounded-full bg-[#2c4330] text-[#ff6002] flex items-center justify-center mx-auto">
+              <div className="max-w-lg mx-auto text-center py-10 px-6 rounded-2xl bg-white border border-[#e5ded0]">
+                <div className="w-14 h-14 rounded-full bg-[#f5f1e8] text-[#2c4330] flex items-center justify-center mx-auto">
                   <ShoppingBag className="w-6 h-6" />
                 </div>
-                <h2 className="mt-4 text-[24px] sm:text-[28px] font-bold uppercase text-[#1e3122]">
-                  KERANJANG MASIH KOSONG
+                <h2 className="mt-4 text-[22px] sm:text-[26px] font-bold text-[#1e3122]">
+                  {pick("Keranjang masih kosong", "Your cart is empty")}
                 </h2>
-                <p className="mt-2 text-[14.5px] text-[#555e58] leading-relaxed">
-                  Belum ada biji kopi yang dipilih. Yuk cek koleksi house blend dan single origin
-                  Jawa Barat kami — bisa pilih Whole Bean atau langsung giling sesuai alat seduhmu.
+                <p className="mt-2 text-[14px] text-[#5c6961] leading-relaxed">
+                  {pick(
+                    "Belum ada biji kopi yang dipilih. Pilih house blend atau single origin Jawa Barat favoritmu dulu yuk.",
+                    "No coffee beans added yet. Browse our West Java house blends and single origins."
+                  )}
                 </p>
                 <div className="mt-6">
                   <Link
                     href="/shop"
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md bg-[#ff6002] hover:bg-[#e85500] text-white font-bold uppercase text-[13px] tracking-[0.1em] transition-colors"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#ff6002] hover:bg-[#e85500] text-white font-bold text-[13.5px] uppercase tracking-[0.06em] transition-colors"
                   >
-                    <span>LIHAT KATALOG BIJI KOPI</span>
+                    <span>{pick("Lihat Katalog Kopi", "Browse Coffee Shop")}</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
+
+                {/* Quiet single-line link ONLY visible if user has a previous transaction */}
+                {latestTx && (
+                  <div className="mt-5 pt-4 border-t border-[#efe9dc]">
+                    <Link
+                      href={`/transaksi/${encodeURIComponent(latestTx.orderCode)}`}
+                      className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#55635a] hover:text-[#ff6002] transition-colors"
+                    >
+                      <ReceiptText className="w-3.5 h-3.5 text-[#3f6b47]" />
+                      <span>
+                        {pick("Lihat transaksi terakhirmu:", "View your latest transaction:")}{" "}
+                        <strong className="font-mono text-[#1e3122]">{latestTx.orderCode}</strong> →
+                      </span>
+                    </Link>
+                  </div>
+                )}
               </div>
 
-              {/* Quick Recommendations */}
-              <div className="mt-14">
-                <div className="flex items-end justify-between gap-4 mb-6">
-                  <h3 className="text-[20px] lg:text-[26px] font-bold uppercase text-[#1e3122]">
-                    PALING BANYAK DICARI
+              {/* Recommendations */}
+              <div className="mt-12">
+                <div className="flex items-end justify-between gap-4 mb-5">
+                  <h3 className="text-[19px] sm:text-[22px] font-bold text-[#1e3122]">
+                    {pick("Paling Banyak Dicari", "Popular Roasts")}
                   </h3>
                   <Link
                     href="/shop"
-                    className="text-[12px] font-bold uppercase tracking-[0.1em] text-[#2c4330] hover:text-[#ff6002]"
+                    className="text-[13px] font-bold text-[#2c4330] hover:text-[#ff6002]"
                   >
-                    SEMUA BIJI KOPI →
+                    {pick("Semua kopi →", "All coffee →")}
                   </Link>
                 </div>
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3.5 gap-y-7 sm:gap-x-6">
+
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                   {featuredBeans.map((bean) => (
-                    <article key={bean.id} className="group flex flex-col min-w-0">
-                      <Link href={`/produk/${bean.slug}`} className="flex flex-col flex-1 min-w-0">
-                        <div
-                          className={`relative w-full aspect-[4/3] overflow-hidden shrink-0 ${ACCENT_BG[bean.accent]}`}
-                        >
-                          <figure className="absolute inset-0 w-full h-full overflow-hidden wc-cutter-bottom">
-                            <img
-                              src={bean.image}
-                              alt={bean.name}
-                              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            />
-                          </figure>
-                        </div>
-                        <div className="pt-3">
-                          <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#6d7670]">
-                            {bean.category}
-                          </span>
-                          <h4 className="mt-0.5 text-[15px] sm:text-[18px] font-bold text-[#1e3122] group-hover:text-[#ff6002] transition-colors">
-                            {bean.name}
-                          </h4>
-                          <span className="mt-1 block text-[14px] sm:text-[16px] font-bold text-[#1e3122]">
-                            {formatRupiah(bean.basePrice200g)}
-                          </span>
-                        </div>
-                      </Link>
-                    </article>
+                    <Link
+                      key={bean.id}
+                      href={`/produk/${bean.slug}`}
+                      className="group flex flex-col rounded-[14px] bg-white border border-[#e5ded0] hover:border-[#2c4330]/45 hover:shadow-md transition-all p-2 sm:p-2.5"
+                    >
+                      <div className="relative w-full aspect-square rounded-[10px] overflow-hidden bg-[#f4efe7]">
+                        <img
+                          src={bean.image}
+                          alt={bean.name}
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
+                      <div className="px-1 pt-2.5 pb-1">
+                        <span className="text-[10px] font-bold uppercase text-[#6d7871]">
+                          {bean.category}
+                        </span>
+                        <h4 className="mt-0.5 text-[15px] font-bold text-[#1e3122] group-hover:text-[#ff6002] transition-colors">
+                          {bean.name}
+                        </h4>
+                        <span className="mt-1 block text-[14.5px] font-bold text-[#2c4330] tabular-nums">
+                          {formatRupiah(bean.basePrice200g)}
+                        </span>
+                      </div>
+                    </Link>
                   ))}
                 </div>
               </div>
             </div>
           ) : (
-            /* Populated 2-Column Full-Page Cart & Checkout */
-            <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_0.9fr] gap-8 lg:gap-12 items-start">
-              {/* LEFT: Daftar Biji Kopi di Keranjang */}
-              <div>
-                <div className="flex items-center justify-between pb-4 border-b-2 border-[#2c4330]">
-                  <h2 className="text-[18px] sm:text-[20px] font-bold uppercase tracking-[0.04em] text-[#1e3122]">
-                    DAFTAR PESANAN ({totalCount} ITEM)
+            /* Clean 2-Column Dedicated Cart Page (No Floating Bar!) */
+            <div className="grid grid-cols-1 lg:grid-cols-[1.45fr_0.95fr] gap-6 lg:gap-8 items-start">
+              {/* LEFT: Cart Items */}
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-[17px] sm:text-[19px] font-bold text-[#1e3122]">
+                    {pick("Produk di Keranjang", "Items in Cart")} ({totalCount})
                   </h2>
                   <button
                     type="button"
                     onClick={clearBag}
-                    className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#7a827d] hover:text-red-600 transition-colors cursor-pointer"
+                    className="text-[12.5px] font-semibold text-[#7a857e] hover:text-red-600 transition-colors cursor-pointer"
                   >
-                    Kosongkan
+                    {pick("Kosongkan", "Clear all")}
                   </button>
                 </div>
 
-                <ul className="divide-y divide-[#ece5d9]">
+                <div className="space-y-3">
                   {items.map((item) => {
                     const key = `${item.id}-${item.variant ?? "default"}`;
                     const productHref = item.slug ? `/produk/${item.slug}` : "/shop";
 
                     return (
-                      <li
+                      <div
                         key={key}
-                        className="py-5 sm:py-6 flex items-start gap-4 sm:gap-5"
+                        className="rounded-2xl bg-white border border-[#e5ded0] p-4 sm:p-5 flex items-start gap-4"
                       >
                         <Link
                           href={productHref}
-                          className="w-20 h-20 sm:w-24 sm:h-24 rounded-md overflow-hidden bg-[#f7f4ee] shrink-0 border border-[#e7dfd1]"
+                          className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-[#f4efe7] shrink-0 border border-[#ece5d9]"
                         >
                           <img
                             src={item.image}
@@ -214,12 +165,12 @@ export default function CartPage() {
                             <div className="min-w-0">
                               <Link
                                 href={productHref}
-                                className="text-[17px] sm:text-[19px] font-bold text-[#1e3122] hover:text-[#ff6002] transition-colors block truncate"
+                                className="text-[16px] sm:text-[18px] font-bold text-[#1e3122] hover:text-[#ff6002] transition-colors block truncate"
                               >
                                 {item.name}
                               </Link>
                               {item.variant && (
-                                <span className="mt-1 inline-block px-2.5 py-0.5 rounded bg-[#f7f4ee] border border-[#e7dfd1] text-[11.5px] font-semibold text-[#3d4741]">
+                                <span className="mt-1 inline-block px-2.5 py-0.5 rounded-full bg-[#f5f1e8] text-[11.5px] font-semibold text-[#3d4741]">
                                   {item.variant}
                                 </span>
                               )}
@@ -229,19 +180,19 @@ export default function CartPage() {
                               type="button"
                               onClick={() => removeItem(item.id, item.variant)}
                               aria-label={`Hapus ${item.name}`}
-                              className="p-1.5 text-[#8c948f] hover:text-red-600 transition-colors cursor-pointer shrink-0"
+                              className="p-1.5 text-[#8a948e] hover:text-red-600 transition-colors cursor-pointer shrink-0"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
                           </div>
 
                           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                            <div className="inline-flex items-center rounded border border-[#dcd5c9] bg-white">
+                            <div className="inline-flex items-center rounded-xl border border-[#dcd5c9] bg-white">
                               <button
                                 type="button"
                                 onClick={() => updateQty(item.id, item.variant, -1)}
                                 aria-label="Kurangi jumlah"
-                                className="w-8 h-8 flex items-center justify-center text-[#1e3122] hover:bg-[#f7f4ee] hover:text-[#ff6002] cursor-pointer"
+                                className="w-8 h-8 flex items-center justify-center text-[#1e3122] hover:bg-[#f7f4ee] hover:text-[#ff6002] cursor-pointer rounded-l-xl"
                               >
                                 <Minus className="w-3.5 h-3.5" />
                               </button>
@@ -252,7 +203,7 @@ export default function CartPage() {
                                 type="button"
                                 onClick={() => updateQty(item.id, item.variant, 1)}
                                 aria-label="Tambah jumlah"
-                                className="w-8 h-8 flex items-center justify-center text-[#1e3122] hover:bg-[#f7f4ee] hover:text-[#ff6002] cursor-pointer"
+                                className="w-8 h-8 flex items-center justify-center text-[#1e3122] hover:bg-[#f7f4ee] hover:text-[#ff6002] cursor-pointer rounded-r-xl"
                               >
                                 <Plus className="w-3.5 h-3.5" />
                               </button>
@@ -260,200 +211,106 @@ export default function CartPage() {
 
                             <div className="text-right">
                               {item.qty > 1 && (
-                                <span className="block text-[11px] text-[#7a827d] tabular-nums">
+                                <span className="block text-[11px] text-[#7a857e] tabular-nums">
                                   {formatRupiah(item.price)} / pack
                                 </span>
                               )}
-                              <span className="text-[17px] sm:text-[18px] font-bold text-[#1e3122] tabular-nums">
+                              <span className="text-[16.5px] sm:text-[18px] font-bold text-[#1e3122] tabular-nums">
                                 {formatRupiah(item.price * item.qty)}
                               </span>
                             </div>
                           </div>
                         </div>
-                      </li>
+                      </div>
                     );
                   })}
-                </ul>
+                </div>
 
-                <div className="pt-5 border-t border-[#ece5d9]">
+                <div className="pt-2">
                   <Link
                     href="/shop"
-                    className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.09em] text-[#2c4330] hover:text-[#ff6002] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#2c4330] hover:text-[#ff6002] transition-colors"
                   >
                     <ArrowLeft className="w-4 h-4" />
-                    <span>TAMBAH BIJI KOPI LAINNYA</span>
+                    <span>{pick("Tambah kopi lainnya", "Continue shopping")}</span>
                   </Link>
                 </div>
               </div>
 
-              {/* RIGHT: Sticky Ringkasan & Checkout Panel */}
-              <div className="lg:sticky lg:top-[120px] rounded-lg overflow-hidden border border-[#e5ded0] bg-[#f7f4ee]">
-                <div className="bg-[#2c4330] text-white px-6 py-4 flex items-center justify-between">
-                  <span className="text-[14px] font-bold uppercase tracking-[0.12em]">
-                    RINGKASAN CHECKOUT
+              {/* RIGHT: Clean Sticky Order Summary -> Proceeds to /checkout */}
+              <div className="lg:sticky lg:top-[120px] rounded-2xl bg-white border border-[#e5ded0] p-6 shadow-[0_6px_24px_rgba(30,49,34,0.04)]">
+                <h3 className="text-[16px] font-bold text-[#1e3122] pb-4 border-b border-[#efe9dc]">
+                  {pick("Ringkasan Belanja", "Order Summary")}
+                </h3>
+
+                <div className="py-4 space-y-2.5 text-[14px]">
+                  <div className="flex items-center justify-between text-[#55635a]">
+                    <span>
+                      Subtotal ({totalCount} {pick("item", "items")})
+                    </span>
+                    <span className="font-semibold text-[#1e3122] tabular-nums">
+                      {formatRupiah(subtotal)}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between text-[#55635a]">
+                    <span>{pick("Pengiriman", "Delivery")}</span>
+                    <span className="text-[13px] text-[#6d7871]">
+                      {pick("Dipilih saat checkout", "Selected at checkout")}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-[#efe9dc] flex items-baseline justify-between">
+                  <span className="text-[14px] font-bold text-[#1e3122]">
+                    {pick("Total", "Total")}
                   </span>
-                  <span className="text-[12px] text-[#ebe0be] font-medium">
-                    JL. BKR 155 · BANDUNG
+                  <span className="text-[22px] font-bold text-[#ff6002] tabular-nums">
+                    {formatRupiah(subtotal)}
                   </span>
                 </div>
 
-                <div className="p-6 space-y-6">
-                  {/* Metode Pengambilan / Kirim */}
-                  <div>
-                    <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#555e58] mb-2.5">
-                      <Truck className="w-3.5 h-3.5 text-[#3f6b47]" />
-                      <span>1. METODE PENGAMBILAN / KIRIM</span>
-                    </span>
-                    <div className="space-y-2">
-                      {DELIVERY_OPTIONS.map((opt) => {
-                        const active = delivery === opt.id;
-                        return (
-                          <button
-                            key={opt.id}
-                            type="button"
-                            onClick={() => setDelivery(opt.id)}
-                            className={[
-                              "w-full text-left rounded-md p-3.5 border transition-all cursor-pointer",
-                              active
-                                ? "border-[#2c4330] bg-white shadow-xs"
-                                : "border-[#e2dbd0] bg-white/60 hover:bg-white",
-                            ].join(" ")}
-                          >
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="text-[13.5px] font-bold text-[#1e3122]">
-                                {opt.title}
-                              </span>
-                              <span
-                                className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded ${
-                                  active
-                                    ? "bg-[#2c4330] text-[#ff7f33]"
-                                    : "bg-[#ece5d9] text-[#555e58]"
-                                }`}
-                              >
-                                {opt.badge}
-                              </span>
-                            </div>
-                            <p className="mt-0.5 text-[12px] text-[#6d7670]">{opt.desc}</p>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
+                <Link
+                  href="/checkout"
+                  className="mt-5 w-full h-12 px-5 rounded-xl bg-[#ff6002] hover:bg-[#e85500] text-white font-bold text-[14px] uppercase tracking-[0.05em] inline-flex items-center justify-center gap-2 transition-colors shadow-xs"
+                >
+                  <span>{pick("Lanjut ke Checkout", "Proceed to Checkout")}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
 
-                  {/* Detail Pemesan */}
-                  <div className="space-y-3">
-                    <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#555e58]">
-                      <MapPin className="w-3.5 h-3.5 text-[#3f6b47]" />
-                      <span>2. DETAIL PEMESAN (OPSIONAL)</span>
-                    </span>
-                    <input
-                      type="text"
-                      value={customerName}
-                      onChange={(e) => setCustomerName(e.target.value)}
-                      placeholder="Nama lengkap kamu"
-                      className="w-full h-11 px-3.5 rounded-md border border-[#dcd5c9] bg-white text-[14px] text-[#1e3122] placeholder:text-[#8c948f] focus:outline-none focus:border-[#2c4330]"
-                    />
-                    <textarea
-                      rows={2}
-                      value={notes}
-                      onChange={(e) => setNotes(e.target.value)}
-                      placeholder={
-                        delivery === "pickup"
-                          ? "Jam rencana ambil di BKR 155 / catatan gilingan..."
-                          : "Alamat kirim lengkap + catatan gilingan..."
-                      }
-                      className="w-full px-3.5 py-2.5 rounded-md border border-[#dcd5c9] bg-white text-[14px] text-[#1e3122] placeholder:text-[#8c948f] focus:outline-none focus:border-[#2c4330] resize-none"
-                    />
-                  </div>
-
-                  {/* Ringkasan Harga */}
-                  <div className="pt-4 border-t border-[#e2dbd0] space-y-2">
-                    <div className="flex items-center justify-between text-[13.5px] text-[#555e58]">
-                      <span>Subtotal ({totalCount} item)</span>
-                      <span className="font-semibold text-[#1e3122] tabular-nums">
-                        {formatRupiah(subtotal)}
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between text-[13.5px] text-[#555e58]">
-                      <span>Ongkir / Pickup</span>
-                      <span className="font-semibold text-[#3f6b47]">
-                        {delivery === "pickup" ? "Gratis (Pickup)" : "Konfirmasi di WA"}
-                      </span>
-                    </div>
-                    <div className="pt-3 border-t border-[#e2dbd0] flex items-baseline justify-between">
-                      <span className="text-[14px] font-bold uppercase tracking-[0.06em] text-[#1e3122]">
-                        ESTIMASI TOTAL
-                      </span>
-                      <span className="text-[24px] font-bold text-[#1e3122] tabular-nums">
-                        {formatRupiah(subtotal)}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Primary WhatsApp Checkout CTA */}
-                  <a
-                    href={buildWhatsAppCheckoutUrl()}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={() =>
-                      trackInitiateCheckout({
-                        contentIds: items.map((i) => i.id),
-                        numItems: totalCount,
-                        value: subtotal,
-                      })
-                    }
-                    className="w-full h-[52px] px-6 rounded-md bg-[#ff6002] hover:bg-[#e85500] text-white font-bold uppercase text-[13.5px] tracking-[0.09em] inline-flex items-center justify-center gap-2 transition-colors shadow-sm"
-                  >
-                    <MessageCircle className="w-4 h-4" />
-                    <span>CHECKOUT VIA WHATSAPP</span>
-                  </a>
-
-                  {/* Marketplace Alternatives */}
-                  <div className="pt-4 border-t border-[#e2dbd0]">
-                    <span className="block text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#7a827d] mb-2.5 text-center">
-                      ATAU CHECKOUT LEWAT OFFICIAL MARKETPLACE
-                    </span>
-                    <div className="flex flex-wrap items-center justify-center gap-2.5">
-                      <TokopediaBadge href={brand.marketplaces.tokopedia} variant="compact" />
-                      <ShopeeBadge href={brand.marketplaces.shopee} variant="compact" />
-                    </div>
-                  </div>
+                <div className="mt-4 pt-4 border-t border-[#efe9dc] flex items-center gap-2 text-[12px] text-[#5c6961]">
+                  <ShieldCheck className="w-4 h-4 text-[#3f6b47] shrink-0" />
+                  <span>
+                    {pick(
+                      "Pembayaran via QRIS & Transfer Bank + upload bukti transaksi.",
+                      "Payment via QRIS & Bank Transfer with proof of payment upload."
+                    )}
+                  </span>
                 </div>
               </div>
             </div>
           )}
         </div>
       </section>
-
-      {/* Mobile Floating Bottom Checkout Bar on /keranjang (ala Shopee) */}
+      {/* Clean Mobile Docked Bottom Bar on /keranjang (only < lg; desktop uses sticky summary card) */}
       {items.length > 0 && (
-        <div className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white/95 backdrop-blur-md border-t border-[#e5ded0] shadow-[0_-8px_24px_rgba(10,31,22,0.1)] px-4 py-3">
+        <div className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white border-t border-[#e0d9cc] px-4 py-3 shadow-[0_-4px_18px_rgba(30,49,34,0.06)]">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <span className="block text-[11px] font-semibold text-[#6d7670]">
-                Total ({totalCount} item)
+              <span className="block text-[11px] font-semibold text-[#647169]">
+                Total ({totalCount} {pick("item", "items")})
               </span>
-              <span className="text-[19px] font-bold text-[#ff6002] tabular-nums leading-tight">
+              <span className="text-[18px] font-extrabold text-[#1e3122] tabular-nums leading-tight">
                 {formatRupiah(subtotal)}
               </span>
             </div>
 
-            <a
-              href={buildWhatsAppCheckoutUrl()}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() =>
-                trackInitiateCheckout({
-                  contentIds: items.map((i) => i.id),
-                  numItems: totalCount,
-                  value: subtotal,
-                })
-              }
-              className="h-11 px-5 rounded-xl bg-[#ff6002] hover:bg-[#e85500] text-white font-bold uppercase text-[12.5px] tracking-[0.07em] inline-flex items-center gap-2 shadow-sm shrink-0"
+            <Link
+              href="/checkout"
+              className="h-[44px] px-5 rounded-xl bg-[#ff6002] hover:bg-[#e85500] text-white font-bold text-[13px] inline-flex items-center gap-1.5 shrink-0"
             >
-              <MessageCircle className="w-4 h-4" />
-              <span>Checkout WA</span>
-            </a>
+              <span>{pick("Lanjut ke checkout", "Checkout")}</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       )}

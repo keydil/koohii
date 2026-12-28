@@ -17,7 +17,6 @@ import {
   ShoppingBag,
 } from "lucide-react";
 import {
-  AccentKey,
   BeanProduct,
   calcBeanPrice,
   formatRupiah,
@@ -29,13 +28,7 @@ import { getBrandIdentity } from "@/lib/brandConfig";
 import { trackAddToCart, trackContact, trackViewContent } from "@/lib/metaPixel";
 import { useCart } from "./CartContext";
 import { ShopeeBadge, TokopediaBadge } from "./MarketplaceLogos";
-
-const ACCENT_BG: Record<AccentKey, string> = {
-  orange: "bg-[#ff6002]",
-  tea: "bg-[#3f6b47]",
-  hojicha: "bg-[#b5621e]",
-  forest: "bg-[#1a5c45]",
-};
+import { useLanguage } from "./LanguageContext";
 
 function getRoastLevelStep(level: BeanProduct["roastLevel"]): number {
   switch (level) {
@@ -60,12 +53,13 @@ interface BeanDetailClientProps {
 export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) {
   const router = useRouter();
   const brand = getBrandIdentity();
-  const { addItem, totalCount } = useCart();
+  const { addItem } = useCart();
+  const { pick } = useLanguage();
 
   const [weight, setWeight] = useState<WeightOption["id"]>("200g");
   const [grind, setGrind] = useState<string>("whole");
   const [qty, setQty] = useState<number>(1);
-  const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const [justAdded, setJustAdded] = useState(false);
 
   useEffect(() => {
     trackViewContent({
@@ -92,7 +86,7 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
     ? `${weightLabel(weight)} · Raw Green Bean`
     : `${weightLabel(weight)} · ${activeGrindObj.shortLabel}`;
 
-  const handleAction = (goToCart: boolean) => {
+  const handleAction = (goToCheckout: boolean) => {
     addItem(
       {
         id: bean.id,
@@ -113,13 +107,13 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
       qty,
     });
 
-    if (goToCart) {
-      router.push("/keranjang");
+    if (goToCheckout) {
+      router.push("/checkout");
       return;
     }
 
-    setToastMsg(`${qty}× ${bean.name} (${currentVariantLabel}) masuk keranjang`);
-    setTimeout(() => setToastMsg(null), 3200);
+    setJustAdded(true);
+    setTimeout(() => setJustAdded(false), 3200);
   };
 
   const waAskUrl = `https://wa.me/${brand.whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent(
@@ -127,79 +121,66 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
   )}`;
 
   return (
-    <div className="bg-white pb-24">
-      {/* Slim Flush Breadcrumb Bar */}
-      <div className="bg-[#f7f4ee] border-b border-[#e8e1d5]">
-        <div className="wc-container py-3.5 flex flex-wrap items-center justify-between gap-3">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex items-center gap-2 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.11em] text-[#6d7670]"
-          >
-            <Link href="/" className="hover:text-[#2c4330] transition-colors">
-              HOME
-            </Link>
-            <span className="text-[#c0b7a8]">/</span>
-            <Link href="/shop" className="hover:text-[#2c4330] transition-colors">
-              ROASTED BEANS
-            </Link>
-            <span className="text-[#c0b7a8]">/</span>
-            <span className="text-[#2c4330] font-bold">{bean.name}</span>
-          </nav>
-
+    <div className="bg-[#f9f7f2] pb-24">
+      {/* Clean Top Back Bar */}
+      <div className="bg-white border-b border-[#eae3d6]">
+        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-3">
           <Link
             href="/shop"
-            className="inline-flex items-center gap-1.5 text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.1em] text-[#2c4330] hover:text-[#ff6002] transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#f5f1e8] hover:bg-[#ece5d7] text-[12.5px] font-semibold text-[#2c4330] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>KATALOG</span>
+            <span>{pick("Semua Kopi", "All Coffee")}</span>
           </Link>
+
+          <span className="text-[12px] font-medium text-[#75817a] truncate">
+            {bean.category} · {bean.roastLevel}
+          </span>
         </div>
       </div>
 
-      {/* Main Product Showcase */}
-      <section className="py-8 lg:py-12">
-        <div className="wc-container">
-          <div className="grid grid-cols-1 lg:grid-cols-[1.04fr_0.96fr] gap-8 lg:gap-12 xl:gap-16 items-start">
-            {/* LEFT COLUMN: Framed Product Visual + Roast Passport Card */}
-            <div className="lg:sticky lg:top-[120px]">
-              <div
-                className={`relative w-full aspect-[4/3] rounded-lg overflow-hidden shadow-sm ${ACCENT_BG[bean.accent]}`}
-              >
-                <figure className="absolute inset-0 w-full h-full overflow-hidden wc-cutter-bottom">
+      {/* Main Product Showcase (Clean 2-Column, Zero Floating Bar) */}
+      <section className="py-7 sm:py-10 lg:py-12">
+        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-7 lg:gap-12 items-start">
+            {/* LEFT COLUMN: Clean Square Product Card + Taste & Origin Passport */}
+            <div className="lg:sticky lg:top-[120px] space-y-5">
+              <div className="rounded-2xl bg-white border border-[#e5ded0] p-3 sm:p-4 shadow-[0_6px_24px_rgba(30,49,34,0.04)]">
+                <div className="relative w-full aspect-square rounded-xl overflow-hidden bg-[#f4efe7]">
                   <img
                     src={bean.image}
                     alt={bean.name}
                     className="w-full h-full object-cover"
                   />
-                </figure>
+                </div>
               </div>
 
-              {/* Visual Roast & Origin Passport Card */}
-              <div className="mt-5 rounded-lg bg-[#f7f4ee] border border-[#e7dfd1] p-5 sm:p-6">
-                <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#e5ddd0]">
+              {/* Profil Rasa & Origin Card */}
+              <div className="rounded-2xl bg-white border border-[#e5ded0] p-5 sm:p-6">
+                <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#efe9dc]">
                   <div className="flex items-center gap-2">
                     <Flame className="w-4 h-4 text-[#ff6002]" />
-                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#555e58]">
-                      ROAST PROFILE
+                    <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#55635a]">
+                      {pick("TINGKAT SANGRAI", "ROAST PROFILE")}
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2.5">
                     <div className="flex items-center gap-1" aria-hidden="true">
                       {[1, 2, 3, 4, 5].map((step) => (
                         <span
                           key={step}
-                          className={`h-2 w-5 sm:w-6 rounded-full transition-colors ${
+                          className={`h-2 w-5 rounded-full ${
                             step <= roastStep
                               ? step >= 4
                                 ? "bg-[#2c4330]"
                                 : "bg-[#ff6002]"
-                              : "bg-[#dcd4c6]"
+                              : "bg-[#e5ded0]"
                           }`}
                         />
                       ))}
                     </div>
-                    <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#2c4330]">
+                    <span className="text-[12px] font-bold text-[#2c4330]">
                       {bean.roastLevel}
                     </span>
                   </div>
@@ -209,8 +190,8 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
                   <div className="flex items-start gap-2.5">
                     <MapPin className="w-4 h-4 text-[#3f6b47] shrink-0 mt-0.5" />
                     <div>
-                      <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-[#7a827d]">
-                        ORIGIN
+                      <span className="block text-[10.5px] font-bold uppercase tracking-[0.1em] text-[#7a857e]">
+                        Origin
                       </span>
                       <span className="text-[13px] font-semibold text-[#1e3122] leading-snug">
                         {bean.origin}
@@ -221,8 +202,8 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
                   <div className="flex items-start gap-2.5">
                     <Coffee className="w-4 h-4 text-[#3f6b47] shrink-0 mt-0.5" />
                     <div>
-                      <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-[#7a827d]">
-                        PROCESS
+                      <span className="block text-[10.5px] font-bold uppercase tracking-[0.1em] text-[#7a857e]">
+                        Process
                       </span>
                       <span className="text-[13px] font-semibold text-[#1e3122] leading-snug">
                         {bean.process}
@@ -233,8 +214,8 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
                   <div className="flex items-start gap-2.5">
                     <Flame className="w-4 h-4 text-[#3f6b47] shrink-0 mt-0.5" />
                     <div>
-                      <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-[#7a827d]">
-                        COCOK UNTUK
+                      <span className="block text-[10.5px] font-bold uppercase tracking-[0.1em] text-[#7a857e]">
+                        {pick("Cocok Untuk", "Best For")}
                       </span>
                       <span className="text-[13px] font-semibold text-[#1e3122] leading-snug">
                         {bean.recommendedFor}
@@ -245,8 +226,8 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
                   <div className="flex items-start gap-2.5">
                     <PackageCheck className="w-4 h-4 text-[#3f6b47] shrink-0 mt-0.5" />
                     <div>
-                      <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-[#7a827d]">
-                        KEMASAN
+                      <span className="block text-[10.5px] font-bold uppercase tracking-[0.1em] text-[#7a857e]">
+                        {pick("Kemasan", "Packaging")}
                       </span>
                       <span className="text-[13px] font-semibold text-[#1e3122] leading-snug">
                         One-Way Valve · Roast Bandung
@@ -257,42 +238,42 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
               </div>
             </div>
 
-            {/* RIGHT COLUMN: Direct Inline Variant Configurator (Mobile & Desktop) */}
-            <div>
+            {/* RIGHT COLUMN: Clean Inline Variant Configurator & Direct Actions */}
+            <div className="rounded-2xl bg-white border border-[#e5ded0] p-5 sm:p-7 lg:p-8 shadow-[0_6px_24px_rgba(30,49,34,0.04)]">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="px-2.5 py-1 rounded bg-[#2c4330] text-[#ebe0be] text-[10px] font-bold uppercase tracking-[0.14em]">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#2c4330] text-[#ebe0be] text-[10.5px] font-bold uppercase tracking-[0.08em]">
                   {bean.category}
                 </span>
                 {bean.badge && (
-                  <span className="px-2.5 py-1 rounded bg-[#fff1e8] text-[#ff6002] text-[10px] font-bold uppercase tracking-[0.14em]">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#fff0e6] text-[#ff6002] text-[10.5px] font-bold uppercase tracking-[0.08em]">
                     {bean.badge}
                   </span>
                 )}
               </div>
 
-              <h1 className="mt-3 text-[32px] sm:text-[40px] lg:text-[46px] font-bold uppercase leading-[108%] text-[#1e3122] tracking-tight">
+              <h1 className="mt-3 text-[28px] sm:text-[36px] font-bold leading-[112%] text-[#1e3122] tracking-tight">
                 {bean.name}
               </h1>
 
-              <p className="mt-1.5 text-[15px] font-medium text-[#5b6961]">{bean.subtitle}</p>
+              <p className="mt-1 text-[14.5px] font-medium text-[#5c6961]">{bean.subtitle}</p>
 
-              {/* Price Lockup */}
-              <div className="mt-5 pb-5 border-b border-[#ece5d9] flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="text-[30px] sm:text-[36px] font-bold text-[#ff6002] tabular-nums leading-none">
+              {/* Dynamic Price */}
+              <div className="mt-5 pb-5 border-b border-[#efe9dc] flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                <span className="text-[28px] sm:text-[34px] font-bold text-[#ff6002] tabular-nums leading-none">
                   {formatRupiah(totalPrice)}
                 </span>
-                <span className="text-[13px] font-medium text-[#6d7670]">
+                <span className="text-[13px] font-medium text-[#6f7b74]">
                   / {qty > 1 ? `${qty} × ` : ""}
                   {weightLabel(weight)}
                 </span>
               </div>
 
               {/* Tasting Notes */}
-              <div className="mt-5 flex flex-wrap items-center gap-2">
+              <div className="mt-4 flex flex-wrap items-center gap-1.5">
                 {bean.tastingNotes.map((note) => (
                   <span
                     key={note}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#f7f4ee] border border-[#e7dfd1] text-[12px] font-semibold text-[#2c4330]"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f7f4ee] border border-[#e8e1d3] text-[12px] font-semibold text-[#2c4330]"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-[#ff6002]" aria-hidden="true" />
                     {note}
@@ -300,14 +281,14 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
                 ))}
               </div>
 
-              <p className="mt-4 text-[14.5px] lg:text-[15.5px] leading-[165%] text-[#3d4741]">
+              <p className="mt-4 text-[14.5px] leading-[165%] text-[#3d4741]">
                 {bean.description}
               </p>
 
-              {/* STEP 1: Berat Kemasan */}
-              <div className="mt-7">
-                <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#5b6961] mb-2.5">
-                  1. PILIH BERAT KEMASAN
+              {/* STEP 1: Pilih Berat */}
+              <div className="mt-6">
+                <span className="block text-[12px] font-bold uppercase tracking-[0.08em] text-[#55635a] mb-2.5">
+                  {pick("Pilih berat", "Choose weight")}
                 </span>
                 <div className="grid grid-cols-3 gap-2.5">
                   {ROASTED_WEIGHT_OPTIONS.map((w) => {
@@ -320,37 +301,31 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
                         type="button"
                         onClick={() => setWeight(w.id)}
                         className={[
-                          "relative rounded-lg p-3 sm:p-3.5 border text-left transition-all cursor-pointer overflow-hidden",
+                          "relative rounded-xl p-3 border text-left transition-all cursor-pointer",
                           selected
-                            ? "border-[#2c4330] bg-[#2c4330] text-white shadow-sm"
-                            : "border-[#e2dbd0] bg-white text-[#1e3122] hover:border-[#2c4330]/60",
+                            ? "border-[#2c4330] bg-[#2c4330] text-white shadow-xs"
+                            : "border-[#dfd8cb] bg-white text-[#1e3122] hover:border-[#2c4330]/50",
                         ].join(" ")}
                       >
-                        {selected && (
-                          <span
-                            className="absolute inset-x-0 top-0 h-[3px] bg-[#ff6002]"
-                            aria-hidden="true"
-                          />
-                        )}
                         <div className="flex items-center justify-between gap-1">
-                          <span className="text-[15px] sm:text-[16px] font-bold uppercase tracking-wide">
+                          <span className="text-[14.5px] sm:text-[15.5px] font-bold">
                             {weightLabel(w.id)}
                           </span>
                           {isBestValue && (
                             <span
-                              className={`text-[9px] font-bold uppercase px-1.5 py-0.5 rounded ${
+                              className={`text-[9px] font-bold uppercase px-1.5 py-0.5 rounded-full ${
                                 selected
                                   ? "bg-[#ff6002] text-white"
-                                  : "bg-[#fff1e8] text-[#ff6002]"
+                                  : "bg-[#fff0e6] text-[#ff6002]"
                               }`}
                             >
-                              HEMAT
+                              {pick("HEMAT", "SAVE")}
                             </span>
                           )}
                         </div>
                         <span
-                          className={`block text-[11px] sm:text-[11.5px] mt-1 font-medium tabular-nums ${
-                            selected ? "text-[#ebe0be]" : "text-[#6d7670]"
+                          className={`block text-[11.5px] mt-1 font-medium tabular-nums ${
+                            selected ? "text-[#ebe0be]" : "text-[#6d7871]"
                           }`}
                         >
                           {formatRupiah(optPrice)}
@@ -361,20 +336,12 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
                 </div>
               </div>
 
-              {/* STEP 2: Level Gilingan */}
+              {/* STEP 2: Pilih Gilingan */}
               {!bean.isGreenBean && (
                 <div className="mt-6">
-                  <div className="flex items-baseline justify-between gap-2 mb-2.5">
-                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#5b6961]">
-                      2. PILIH LEVEL GILINGAN
-                    </span>
-                    <Link
-                      href="/brew-guides"
-                      className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#3f6b47] hover:text-[#ff6002] transition-colors"
-                    >
-                      PANDUAN →
-                    </Link>
-                  </div>
+                  <span className="block text-[12px] font-bold uppercase tracking-[0.08em] text-[#55635a] mb-2.5">
+                    {pick("Pilih gilingan", "Choose grind size")}
+                  </span>
 
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                     {GRIND_OPTIONS.map((g) => {
@@ -385,10 +352,10 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
                           type="button"
                           onClick={() => setGrind(g.id)}
                           className={[
-                            "rounded-lg px-3 py-2.5 border text-[12.5px] font-bold transition-all cursor-pointer text-center",
+                            "rounded-xl px-3 py-2.5 border text-[12.5px] font-semibold transition-all cursor-pointer text-center",
                             selected
                               ? "border-[#2c4330] bg-[#2c4330] text-white"
-                              : "border-[#e2dbd0] bg-white text-[#232b26] hover:border-[#2c4330]/60",
+                              : "border-[#dfd8cb] bg-white text-[#232b26] hover:border-[#2c4330]/50",
                           ].join(" ")}
                         >
                           {g.shortLabel}
@@ -397,32 +364,30 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
                     })}
                   </div>
 
-                  <div className="mt-2.5 rounded-lg bg-[#f7f4ee] border border-[#eae3d6] px-3.5 py-2.5">
-                    <p className="text-[12px] sm:text-[12.5px] text-[#3d4741]">
-                      <strong className="text-[#2c4330]">{activeGrindObj.label}:</strong>{" "}
-                      {activeGrindObj.recommendedFor}
-                    </p>
-                  </div>
+                  <p className="mt-2.5 rounded-xl bg-[#f7f4ee] px-3.5 py-2.5 text-[12.5px] text-[#3d4741]">
+                    <strong className="text-[#2c4330]">{activeGrindObj.label}:</strong>{" "}
+                    {activeGrindObj.recommendedFor}
+                  </p>
                 </div>
               )}
 
               {/* STEP 3: Jumlah */}
-              <div className="mt-6 flex items-center justify-between gap-4 pt-5 border-t border-[#ece5d9]">
+              <div className="mt-6 flex items-center justify-between gap-4 pt-5 border-t border-[#efe9dc]">
                 <div>
-                  <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#5b6961]">
-                    {bean.isGreenBean ? "2." : "3."} JUMLAH PACK
+                  <span className="block text-[12px] font-bold uppercase tracking-[0.08em] text-[#55635a]">
+                    {pick("Jumlah", "Quantity")}
                   </span>
-                  <span className="text-[12px] text-[#7a827d]">
-                    Subtotal: <strong className="text-[#1e3122]">{formatRupiah(totalPrice)}</strong>
+                  <span className="text-[12.5px] text-[#75817a]">
+                    {currentVariantLabel}
                   </span>
                 </div>
 
-                <div className="inline-flex items-center justify-between rounded-lg border border-[#dcd5c9] h-11 w-[128px] px-1.5 bg-white">
+                <div className="inline-flex items-center justify-between rounded-xl border border-[#dcd5c9] h-11 w-[124px] px-1.5 bg-white">
                   <button
                     type="button"
                     onClick={() => setQty((q) => Math.max(1, q - 1))}
                     aria-label="Kurangi jumlah"
-                    className="w-8 h-8 rounded flex items-center justify-center text-[#1e3122] hover:bg-[#f7f4ee] hover:text-[#ff6002] transition-colors cursor-pointer"
+                    className="w-8 h-8 rounded-lg flex items-center justify-center text-[#1e3122] hover:bg-[#f7f4ee] hover:text-[#ff6002] transition-colors cursor-pointer"
                   >
                     <Minus className="w-4 h-4" />
                   </button>
@@ -431,21 +396,39 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
                     type="button"
                     onClick={() => setQty((q) => q + 1)}
                     aria-label="Tambah jumlah"
-                    className="w-8 h-8 rounded flex items-center justify-center text-[#1e3122] hover:bg-[#f7f4ee] hover:text-[#ff6002] transition-colors cursor-pointer"
+                    className="w-8 h-8 rounded-lg flex items-center justify-center text-[#1e3122] hover:bg-[#f7f4ee] hover:text-[#ff6002] transition-colors cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                   </button>
                 </div>
               </div>
 
-              {/* Quiet Official Marketplace Strip */}
-              <div className="mt-7 pt-5 border-t border-[#ece5d9]">
-                <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#6d7670] mb-3">
-                  ATAU ORDER LANGSUNG DI OFFICIAL STORE
+              {/* Payment & Ask WA Info */}
+              <div className="mt-6 pt-5 border-t border-[#efe9dc] flex flex-wrap items-center justify-between gap-3 text-[12.5px] text-[#5c6961]">
+                <span>
+                  {pick("Pembayaran: ", "Payment: ")}
+                  <strong className="text-[#1e3122]">QRIS &amp; Transfer Bank</strong>
                 </span>
-                <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={waAskUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => trackContact(`WhatsApp Product: ${bean.name}`)}
+                  className="inline-flex items-center gap-1.5 font-semibold text-[#2c4330] hover:text-[#ff6002] transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>{pick("Tanya via WhatsApp", "Ask via WhatsApp")}</span>
+                </a>
+              </div>
+
+              {/* Quiet Marketplace Alternatives */}
+              <div className="mt-5 pt-4 border-t border-[#efe9dc]">
+                <span className="block text-[11px] font-bold uppercase tracking-[0.1em] text-[#7a857e] mb-2.5">
+                  {pick("Atau order di Official Store", "Or order on Official Store")}
+                </span>
+                <div className="flex flex-wrap items-center gap-2.5">
                   <TokopediaBadge
-                    href={brand.marketplaces.tokopedia}
+                    href={bean.tokopediaUrl || brand.marketplaces.tokopedia}
                     variant="light"
                     subtitle="Javanica Coffee Mart"
                   />
@@ -461,153 +444,117 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
         </div>
       </section>
 
-      {/* Related Beans Section */}
-      <section className="py-12 lg:py-16 bg-[#f7f4ee] border-t border-[#e5ded0]">
-        <div className="wc-container">
-          <div className="flex items-end justify-between gap-4 mb-8">
-            <h2 className="text-[24px] lg:text-[32px] font-bold uppercase leading-[115%] text-[#1e3122]">
-              BIJI KOPI LAINNYA
+      {/* Related Beans Section (Matching New Clean Card Design) */}
+      <section className="py-12 lg:py-16 bg-white border-t border-[#e8e1d5]">
+        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-end justify-between gap-4 mb-7">
+            <h2 className="text-[22px] lg:text-[28px] font-bold uppercase leading-[115%] text-[#1e3122]">
+              {pick("Kopi Lainnya", "More Coffee Beans")}
             </h2>
             <Link
               href="/shop"
-              className="inline-flex items-center gap-1.5 text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.1em] text-[#2c4330] hover:text-[#ff6002] transition-colors"
+              className="inline-flex items-center gap-1 text-[13px] font-bold text-[#2c4330] hover:text-[#ff6002] transition-colors"
             >
-              <span>SEMUA KATALOG</span>
+              <span>{pick("Lihat semua", "View all")}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3.5 gap-y-7 sm:gap-x-6 lg:gap-x-7">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
             {relatedBeans.map((rel) => (
-              <article key={rel.id} className="group flex flex-col min-w-0">
-                <Link
-                  href={`/produk/${rel.slug}`}
-                  className="text-left flex flex-col flex-1 min-w-0"
-                >
-                  <div
-                    className={`relative w-full aspect-[4/3] overflow-hidden shrink-0 ${ACCENT_BG[rel.accent]}`}
-                  >
-                    <figure className="absolute inset-0 w-full h-full overflow-hidden wc-cutter-bottom">
-                      <img
-                        src={rel.image}
-                        alt={rel.name}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </figure>
-                  </div>
+              <Link
+                key={rel.id}
+                href={`/produk/${rel.slug}`}
+                className="group flex flex-col min-w-0 rounded-[14px] bg-[#f9f7f2] border border-[#e6dfd3] hover:border-[#2c4330]/45 hover:bg-white hover:shadow-md transition-all p-2 sm:p-2.5"
+              >
+                <div className="relative w-full aspect-square rounded-[10px] overflow-hidden bg-[#f4efe7] shrink-0">
+                  <img
+                    src={rel.image}
+                    alt={rel.name}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
 
-                  <div className="pt-3 flex flex-col flex-1 justify-between gap-2.5 min-w-0">
-                    <div>
-                      <span className="text-[9.5px] sm:text-[11px] font-bold uppercase tracking-[0.1em] text-[#6d7670]">
-                        {rel.category}
-                      </span>
-                      <h3 className="mt-0.5 text-[15px] sm:text-[18px] font-bold text-[#1e3122] leading-tight group-hover:text-[#ff6002] transition-colors line-clamp-2">
-                        {rel.name}
-                      </h3>
-                    </div>
-
-                    <span className="text-[14px] sm:text-[16px] font-bold text-[#1e3122]">
-                      {formatRupiah(rel.basePrice200g)}
+                <div className="px-1 pt-2.5 pb-1 flex flex-col flex-1 justify-between gap-2 min-w-0">
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-[0.06em] text-[#6d7871]">
+                      {rel.category}
                     </span>
+                    <h3 className="mt-0.5 text-[15px] sm:text-[16px] font-bold text-[#1e3122] leading-snug group-hover:text-[#ff6002] transition-colors line-clamp-2">
+                      {rel.name}
+                    </h3>
                   </div>
-                </Link>
-              </article>
+
+                  <span className="text-[14.5px] sm:text-[16px] font-bold text-[#2c4330] tabular-nums">
+                    {formatRupiah(rel.basePrice200g)}
+                  </span>
+                </div>
+              </Link>
             ))}
           </div>
         </div>
       </section>
-
-      {/* Subtle Floating Toast right above Floating Bar when added */}
-      {toastMsg && (
-        <div className="fixed bottom-[86px] inset-x-0 z-40 px-4 pointer-events-none">
-          <div className="max-w-[520px] mx-auto pointer-events-auto animate-float-in rounded-xl bg-[#2c4330] text-white px-4 py-3 shadow-xl border border-white/15 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <span className="w-6 h-6 rounded-full bg-[#3f6b47] flex items-center justify-center shrink-0">
-                <Check className="w-3.5 h-3.5" strokeWidth={3} />
-              </span>
-              <span className="text-[12.5px] sm:text-[13px] text-[#f5efe4] truncate">
-                {toastMsg}
-              </span>
-            </div>
+      {/* Ephemeral Pill Toast above Docked Buybar (matching kopibing.id) */}
+      {justAdded && (
+        <div className="fixed bottom-[90px] left-1/2 -translate-x-1/2 z-50 pointer-events-auto animate-float-in">
+          <div className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#2c4330] text-white text-[13px] font-semibold shadow-lg whitespace-nowrap">
+            <Check className="w-4 h-4 text-[#ff7f33]" strokeWidth={2.8} />
+            <span>{pick("Masuk keranjang", "Added to cart")}</span>
             <Link
               href="/keranjang"
-              className="text-[12px] font-bold uppercase tracking-wider text-[#ff7f33] hover:text-white shrink-0"
+              className="text-[#ff7f33] hover:text-white font-bold pl-1 border-l border-white/20"
             >
-              LIHAT →
+              {pick("Lihat →", "View →")}
             </Link>
           </div>
         </div>
       )}
 
-      {/* FLOATING STICKY BOTTOM ACTION BAR (Direct 1-Tap — Zero Popup / Zero Sheet!) */}
-      <div className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#e5ded0] shadow-[0_-8px_28px_rgba(10,31,22,0.1)]">
-        <div className="max-w-[1584px] mx-auto px-3 sm:px-6 lg:px-12 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4">
-          {/* Left: Chat WA + (sm+) Cart Icon + (md+) Live Selected Variant & Price */}
-          <div className="flex items-center gap-2 sm:gap-3.5 shrink-0 md:min-w-0 md:shrink">
-            <a
-              href={waAskUrl}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => trackContact(`WhatsApp Product: ${bean.name}`)}
-              aria-label="Chat WhatsApp tentang produk ini"
-              className="w-11 h-11 rounded-xl border border-[#e5ded0] hover:border-[#3f6b47] text-[#2c4330] hover:text-[#3f6b47] flex flex-col items-center justify-center transition-colors shrink-0"
-            >
-              <MessageCircle className="w-4 h-4" />
-              <span className="text-[9px] font-bold uppercase mt-0.5 leading-none">Chat</span>
-            </a>
-
-            {/* Shown on sm+ (mobile already has fixed Cart icon in top navbar to avoid crowding) */}
-            <Link
-              href="/keranjang"
-              aria-label="Buka halaman keranjang"
-              className="hidden sm:flex relative w-11 h-11 rounded-xl border border-[#e5ded0] hover:border-[#ff6002] text-[#2c4330] hover:text-[#ff6002] flex-col items-center justify-center transition-colors shrink-0"
-            >
-              <ShoppingBag className="w-4 h-4" />
-              <span className="text-[9px] font-bold uppercase mt-0.5 leading-none">Tas</span>
-              {totalCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#ff6002] text-white text-[10px] font-bold flex items-center justify-center">
-                  {totalCount}
-                </span>
-              )}
-            </Link>
-
-            <div className="hidden md:flex items-center gap-3 pl-3 border-l border-[#e5ded0] min-w-0">
-              <img
-                src={bean.image}
-                alt={bean.name}
-                className="w-11 h-11 rounded-lg object-cover border border-[#e5ded0] shrink-0"
-              />
-              <div className="min-w-0">
-                <p className="text-[14px] font-bold text-[#1e3122] truncate">
-                  {bean.name}{" "}
-                  <span className="text-[#6d7670] font-medium">
-                    ({currentVariantLabel} × {qty})
-                  </span>
-                </p>
-                <p className="text-[15px] font-bold text-[#ff6002] tabular-nums leading-tight">
-                  {formatRupiah(totalPrice)}
-                </p>
-              </div>
-            </div>
+      {/* Restrained Docked Buybar ONLY on PDP (kopibing.id style: centered 640px card on desktop, clean full-width on mobile) */}
+      <div className="fixed bottom-0 left-0 right-0 md:left-1/2 md:right-auto md:-translate-x-1/2 md:w-[640px] z-40 bg-white border-t md:border md:border-b-0 border-[#e0d9cc] md:rounded-t-[14px] px-4 py-3 shadow-[0_-4px_18px_rgba(30,49,34,0.06)]">
+        <div className="flex items-center justify-between gap-2.5 sm:gap-3">
+          {/* Selected Variant & Live Price */}
+          <div className="flex-1 min-w-0">
+            <span className="block text-[11px] font-semibold text-[#647169] truncate">
+              {currentVariantLabel}
+              {qty > 1 ? ` · ×${qty}` : ""}
+            </span>
+            <span className="block text-[16px] sm:text-[19px] font-extrabold text-[#1e3122] tabular-nums leading-tight">
+              {formatRupiah(totalPrice)}
+            </span>
           </div>
 
-          {/* Right: Direct 1-Click Actions (+ Keranjang & Beli Sekarang) */}
-          <div className="grid grid-cols-2 sm:flex items-center gap-2 flex-1 md:flex-none justify-end min-w-0">
+          {/* 2 Clean Actions */}
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => handleAction(false)}
-              className="h-11 sm:h-12 px-2 sm:px-5 rounded-xl border-2 border-[#ff6002] bg-[#fff4ee] hover:bg-[#ffe8db] text-[#ff6002] font-bold text-[11.5px] sm:text-[13px] uppercase tracking-[0.03em] sm:tracking-[0.06em] inline-flex items-center justify-center gap-1 sm:gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+              className={[
+                "h-[44px] sm:h-[46px] px-3 sm:px-4 rounded-xl border-[1.5px] font-bold text-[12.5px] sm:text-[13.5px] inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap",
+                justAdded
+                  ? "border-[#2f6f44] bg-[#2f6f44] text-white"
+                  : "border-[#2c4330] bg-white hover:bg-[#f5f1e8] text-[#2c4330]",
+              ].join(" ")}
             >
-              <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" strokeWidth={2.6} />
-              <span>Keranjang</span>
+              {justAdded ? (
+                <>
+                  <Check className="w-4 h-4" strokeWidth={2.8} />
+                  <span>{pick("Ditambahkan", "Added")}</span>
+                </>
+              ) : (
+                <>
+                  <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                  <span>{pick("+ Keranjang", "+ Cart")}</span>
+                </>
+              )}
             </button>
 
             <button
               type="button"
               onClick={() => handleAction(true)}
-              className="h-11 sm:h-12 px-2 sm:px-6 rounded-xl bg-[#ff6002] hover:bg-[#e85500] text-white font-bold text-[11.5px] sm:text-[13px] uppercase tracking-[0.03em] sm:tracking-[0.06em] inline-flex items-center justify-center gap-1.5 transition-colors shadow-sm cursor-pointer whitespace-nowrap"
+              className="h-[44px] sm:h-[46px] px-3.5 sm:px-5 rounded-xl bg-[#ff6002] hover:bg-[#e85500] text-white font-bold text-[12.5px] sm:text-[13.5px] inline-flex items-center justify-center transition-colors cursor-pointer whitespace-nowrap"
             >
-              <span>Beli Sekarang</span>
+              {pick("Beli langsung", "Buy now")}
             </button>
           </div>
         </div>

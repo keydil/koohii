@@ -5,10 +5,10 @@ import { SITE_URL } from "@/lib/metaPixel";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CartProvider } from "@/components/CartContext";
-import { FloatingCheckoutBar } from "@/components/FloatingCheckoutBar";
 import { NavigationProgressBar } from "@/components/NavigationProgressBar";
 import { MetaPixel } from "@/components/MetaPixel";
 import { MotionProvider } from "@/components/ScrollReveal";
+import { LanguageProvider } from "@/components/LanguageContext";
 
 const brand = getBrandIdentity();
 const fbDomainVerification = process.env.NEXT_PUBLIC_META_DOMAIN_VERIFICATION;
@@ -81,15 +81,16 @@ export default function RootLayout({
       <body className="antialiased bg-white text-[#171513]" suppressHydrationWarning>
         <MetaPixel />
         <MotionProvider>
-          <CartProvider>
-            <NavigationProgressBar />
-            <div className="min-h-screen flex flex-col bg-white text-[#171513]">
-              <Header />
-              <main className="flex-1 pt-[76px] lg:pt-[100px]">{children}</main>
-              <Footer />
-            </div>
-            <FloatingCheckoutBar />
-          </CartProvider>
+          <LanguageProvider>
+            <CartProvider>
+              <NavigationProgressBar />
+              <div className="min-h-screen flex flex-col bg-white text-[#171513]">
+                <Header />
+                <main className="flex-1 pt-[76px] lg:pt-[100px]">{children}</main>
+                <Footer />
+              </div>
+            </CartProvider>
+          </LanguageProvider>
         </MotionProvider>
       </body>
     </html>
