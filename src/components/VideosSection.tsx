@@ -1,18 +1,21 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
+import Link from "next/link";
+import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { motion } from "framer-motion";
-import { VIDEOS_DATA, VideoItem } from "@/data/siteContent";
+import { VIDEOS_ARCHIVE } from "@/data/subpagesData";
 import { SkewedButton } from "./SkewedButton";
 import { EDITORIAL_EASE, ScrollReveal } from "./ScrollReveal";
 import { CoffeeBeanBackdrop } from "./CoffeeBeanBackdrop";
+import { useLanguage } from "./LanguageContext";
 
 export function VideosSection() {
+  const { pick } = useLanguage();
   const trackRef = useRef<HTMLDivElement>(null);
-  const [activeVideo, setActiveVideo] = useState<VideoItem | null>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
+  const featuredVideos = VIDEOS_ARCHIVE.slice(0, 6);
 
   const updateScrollButtons = () => {
     const el = trackRef.current;
@@ -42,9 +45,11 @@ export function VideosSection() {
         <ScrollReveal>
           <div className="flex flex-wrap items-center gap-5 lg:gap-8 mb-8 lg:mb-10">
             <h2 className="text-[32px] lg:text-[48px] font-bold uppercase leading-[115%] text-white">
-              INSIDE THE ROASTERY
+              {pick("DI BALIK ROASTERY", "INSIDE THE ROASTERY")}
             </h2>
-            <SkewedButton href="/videos/index">ALL VIDEOS</SkewedButton>
+            <SkewedButton href="/videos/index">
+              {pick("SEMUA VIDEO", "ALL VIDEOS")}
+            </SkewedButton>
           </div>
         </ScrollReveal>
 
@@ -75,11 +80,9 @@ export function VideosSection() {
             onScroll={updateScrollButtons}
             className="flex gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory pr-12 lg:pr-24 -mr-4 md:-mr-6 lg:-mr-12"
           >
-            {VIDEOS_DATA.map((video, idx) => (
-              <motion.button
+            {featuredVideos.map((video, idx) => (
+              <motion.div
                 key={video.id}
-                type="button"
-                onClick={() => setActiveVideo(video)}
                 initial={{ opacity: 0, y: 32, scale: 0.96 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, amount: 0.15 }}
@@ -89,84 +92,46 @@ export function VideosSection() {
                   ease: EDITORIAL_EASE,
                 }}
                 whileHover={{ y: -6, transition: { duration: 0.22, ease: "easeOut" } }}
-                className="group relative shrink-0 snap-start w-[260px] sm:w-[290px] lg:w-[314px] xl:w-[344px] aspect-[10/16] rounded-lg overflow-hidden bg-[#0a1f16] text-left cursor-pointer"
+                className="shrink-0 snap-start w-[260px] sm:w-[290px] lg:w-[314px] xl:w-[344px]"
               >
-                <img
-                  src={video.image}
-                  alt={video.title}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                />
+                <Link
+                  href={`/videos/${video.slug}`}
+                  className="group relative block w-full aspect-[10/16] rounded-lg overflow-hidden bg-[#0a1f16] text-left"
+                >
+                  <img
+                    src={video.image}
+                    alt={video.title}
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
 
-                <div
-                  className="absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-black/95 via-black/60 to-transparent"
-                  aria-hidden="true"
-                />
+                  <div
+                    className="absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-black/95 via-black/60 to-transparent"
+                    aria-hidden="true"
+                  />
 
-                <span className="absolute top-4 left-4 px-2.5 py-1 bg-[#0e291e]/85 text-[#e8dec8] text-[12px] font-semibold tracking-wider rounded">
-                  {video.duration}
-                </span>
+                  <span className="absolute top-4 left-4 px-2.5 py-1 bg-[#0e291e]/85 text-[#e8dec8] text-[12px] font-semibold tracking-wider rounded">
+                    {video.duration}
+                  </span>
 
-                <div className="absolute inset-x-0 bottom-0 p-5 lg:p-6 pr-20 flex flex-col gap-2.5">
-                  <h3 className="text-white text-[18px] lg:text-[21px] font-medium leading-[135%] line-clamp-3">
-                    {video.title}
-                  </h3>
-                  <time className="text-[#e8dec8]/85 text-[12px] lg:text-[13px] font-bold uppercase tracking-[0.1em]">
-                    {video.date}
-                  </time>
-                </div>
+                  <div className="absolute inset-x-0 bottom-0 p-5 lg:p-6 pr-20 flex flex-col gap-2.5">
+                    <h3 className="text-white text-[18px] lg:text-[21px] font-medium leading-[135%] line-clamp-3">
+                      {video.title}
+                    </h3>
+                    <time className="text-[#e8dec8]/85 text-[12px] lg:text-[13px] font-bold uppercase tracking-[0.1em]">
+                      {video.date}
+                    </time>
+                  </div>
 
-                {/* Circular Play Icon hovering to #ff6002 */}
-                <span className="absolute bottom-6 right-5 w-12 h-12 rounded-full border-2 border-white flex items-center justify-center text-white bg-black/25 group-hover:bg-[#ff6002] group-hover:border-[#ff6002] group-hover:text-white group-hover:scale-110 transition-all duration-300">
-                  <Play className="w-5 h-5 fill-current ml-0.5" />
-                </span>
-              </motion.button>
+                  {/* Circular Play Icon hovering to #ff6002 */}
+                  <span className="absolute bottom-6 right-5 w-12 h-12 rounded-full border-2 border-white flex items-center justify-center text-white bg-black/25 group-hover:bg-[#ff6002] group-hover:border-[#ff6002] group-hover:text-white group-hover:scale-110 transition-all duration-300">
+                    <Play className="w-5 h-5 fill-current ml-0.5" />
+                  </span>
+                </Link>
+              </motion.div>
             ))}
           </div>
         </div>
       </div>
-
-      {/* Interactive Video Preview Modal */}
-      {activeVideo && (
-        <div
-          className="fixed inset-0 z-[70] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
-          onClick={() => setActiveVideo(null)}
-        >
-          <div
-            className="relative w-full max-w-3xl bg-[#0e291e] rounded-lg overflow-hidden border border-white/15 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="relative aspect-video bg-black">
-              <img
-                src={activeVideo.image}
-                alt={activeVideo.title}
-                className="w-full h-full object-cover opacity-60"
-              />
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-white p-6 text-center">
-                <div className="w-16 h-16 rounded-full bg-[#ff6002] text-white flex items-center justify-center mb-4 shadow-lg">
-                  <Play className="w-7 h-7 fill-current ml-1" />
-                </div>
-                <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#7ad09d]">
-                  {activeVideo.category} · {activeVideo.duration}
-                </span>
-                <h3 className="text-xl lg:text-2xl font-bold mt-2 max-w-xl">
-                  {activeVideo.title}
-                </h3>
-                <p className="text-sm text-[#e8dec8]/80 mt-2">
-                  Javanica Roastery Reel preview — ready to embed YouTube or Instagram Reels.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveVideo(null)}
-                aria-label="Close video modal"
-                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/60 text-white hover:bg-[#ff6002] flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

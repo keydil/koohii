@@ -46,8 +46,8 @@ export function NewsArchiveView({ bannerTitle, items }: NewsArchiveViewProps) {
                   onClick={() => setSelected(featured)}
                   className="w-full text-left flex flex-col h-full cursor-pointer"
                 >
-                  <div className={`relative w-full aspect-video ${ACCENT_BG[featured.accent]}`}>
-                    <figure className="w-full h-full overflow-hidden wc-cutter-bottom">
+                  <div className={`relative w-full aspect-video overflow-hidden shrink-0 ${ACCENT_BG[featured.accent]}`}>
+                    <figure className="absolute inset-0 w-full h-full overflow-hidden wc-cutter-bottom">
                       <img
                         src={featured.image}
                         alt={featured.title}
@@ -86,8 +86,8 @@ export function NewsArchiveView({ bannerTitle, items }: NewsArchiveViewProps) {
                     onClick={() => setSelected(item)}
                     className="w-full text-left flex flex-col h-full cursor-pointer"
                   >
-                    <div className={`relative w-full aspect-video ${ACCENT_BG[item.accent]}`}>
-                      <figure className="w-full h-full overflow-hidden wc-cutter-bottom">
+                    <div className={`relative w-full aspect-video overflow-hidden shrink-0 ${ACCENT_BG[item.accent]}`}>
+                      <figure className="absolute inset-0 w-full h-full overflow-hidden wc-cutter-bottom">
                         <img
                           src={item.image}
                           alt={item.title}
@@ -130,8 +130,8 @@ export function NewsArchiveView({ bannerTitle, items }: NewsArchiveViewProps) {
                     onClick={() => setSelected(item)}
                     className="w-full text-left flex flex-col h-full cursor-pointer"
                   >
-                    <div className={`relative w-full aspect-video ${ACCENT_BG[item.accent]}`}>
-                      <figure className="w-full h-full overflow-hidden wc-cutter-bottom">
+                    <div className={`relative w-full aspect-video overflow-hidden shrink-0 ${ACCENT_BG[item.accent]}`}>
+                      <figure className="absolute inset-0 w-full h-full overflow-hidden wc-cutter-bottom">
                         <img
                           src={item.image}
                           alt={item.title}

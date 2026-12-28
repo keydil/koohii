@@ -364,17 +364,20 @@ export const TEAM_RANKINGS: TeamRankingEntry[] = [
 
 export interface ArchiveVideoItem {
   id: string;
+  slug: string;
   title: string;
   summary: string;
   date: string;
   duration: string;
   category: string;
   image: string;
+  youtubeId?: string;
 }
 
 export const VIDEOS_ARCHIVE: ArchiveVideoItem[] = [
   {
     id: "va-1",
+    slug: "small-batch-roasting-full-moon-aurora-bkr-155",
     title: "SMALL-BATCH ROASTING: Proses sangrai Full Moon & Aurora di Jl. BKR 155 Bandung",
     summary:
       "Intip langsung proses sangrai rutin di mesin drum roaster Javanica — mulai dari green beans Jawa Barat pilihan sampai cooling tray beraroma cokelat dan karamel.",
@@ -385,6 +388,7 @@ export const VIDEOS_ARCHIVE: ArchiveVideoItem[] = [
   },
   {
     id: "va-2",
+    slug: "in-store-bar-ceremonial-matcha-lemon-japanese-coffee",
     title: "IN-STORE BAR: Meracik Ceremonial Matcha & Lemon Japanese Coffee di BKR 155",
     summary:
       "Dua menu bar favorit pengunjung Bandung: matcha seremonial di-whisk manual dan Japanese iced filter Black Citrus dengan perasan lemon segar.",
@@ -395,6 +399,7 @@ export const VIDEOS_ARCHIVE: ArchiveVideoItem[] = [
   },
   {
     id: "va-3",
+    slug: "manual-brew-v60-red-blossom-cikajang-manglayang",
     title: "MANUAL BREW V60: Mengulik manis floral Red Blossom (Cikajang & Manglayang)",
     summary:
       "Panduan rasio 1:15 dan suhu air 91°C buat ngeluarin karakter red berry & floral juicy dari single origin natural Jawa Barat.",
@@ -405,6 +410,7 @@ export const VIDEOS_ARCHIVE: ArchiveVideoItem[] = [
   },
   {
     id: "va-4",
+    slug: "grinding-depan-pintu-5-level-gilingan-javanica",
     title: "GRINDING DI DEPAN PINTU: Kenapa 5 level gilingan menentukan rasa seduhanmu",
     summary:
       "Dari Whole Bean, Fine untuk Espresso, hingga Coarse untuk French Press & Cold Brew — digiling fresh tepat sebelum masuk kemasan valve.",
@@ -415,6 +421,7 @@ export const VIDEOS_ARCHIVE: ArchiveVideoItem[] = [
   },
   {
     id: "va-5",
+    slug: "espresso-calibration-18g-full-moon-west-java-arabica",
     title: "ESPRESSO CALIBRATION: Dialing in 18g Full Moon 100% West Java Arabica",
     summary:
       "Resep ekstraksi 1:2 selama 28 detik untuk menghasilkan crema keemasan, body seimbang, dan aftertaste dark chocolate tanpa pahit berlebih.",
@@ -425,6 +432,7 @@ export const VIDEOS_ARCHIVE: ArchiveVideoItem[] = [
   },
   {
     id: "va-6",
+    slug: "cupping-table-blind-tasting-papandayan-gunung-manik",
     title: "CUPPING TABLE: Blind tasting panen baru Papandayan & Gunung Manik",
     summary:
       "Tim roaster Javanica menguji konsistensi skor cupping setiap lot baru dari petani Jawa Barat sebelum dirilis ke katalog.",
@@ -435,9 +443,10 @@ export const VIDEOS_ARCHIVE: ArchiveVideoItem[] = [
   },
   {
     id: "va-7",
+    slug: "milky-way-aurora-base-espresso-es-kopi-susu",
     title: "MILKY WAY & AURORA: Rahasia base espresso mantap buat Es Kopi Susu kedai",
     summary:
-      "Perbandingan karakter 50:50 Arabica-Robusta Aurora dan Dark Roast Milky Way buat kedai kopi & barista rumahan.",
+      "Perbandingan karakter Arabica-Robusta Aurora dan Dark Roast Milky Way buat kedai kopi & barista rumahan.",
     date: "01 OCTOBER 2026",
     duration: "05:05",
     category: "B2B SUPPLY",
@@ -445,6 +454,7 @@ export const VIDEOS_ARCHIVE: ArchiveVideoItem[] = [
   },
   {
     id: "va-8",
+    slug: "morning-at-jl-bkr-155-aroma-sangrai-pagi",
     title: "MORNING AT JL. BKR 155: Aroma sangrai pagi sebelum pintu roastery dibuka",
     summary:
       "Rutinitas persiapan roaster, kalibrasi grinder depan pintu, dan penyeduhan batch pertama setiap Senin sampai Sabtu pukul 09.00 WIB.",
@@ -455,6 +465,7 @@ export const VIDEOS_ARCHIVE: ArchiveVideoItem[] = [
   },
   {
     id: "va-9",
+    slug: "west-java-origin-trip-palintang-garut",
     title: "WEST JAVA ORIGIN TRIP: Kunjungan kebun kopi dataran tinggi Palintang & Garut",
     summary:
       "Melihat langsung petik merah ceri kopi dan proses penjemuran natural bersama mitra petani lokal Jawa Barat.",
@@ -463,31 +474,260 @@ export const VIDEOS_ARCHIVE: ArchiveVideoItem[] = [
     category: "ORIGIN",
     image: "/images/news-2.jpg",
   },
+  {
+    id: "va-10",
+    slug: "vineyard-wine-series-extended-fermentation-story",
+    title: "VINEYARD WINE SERIES: Proses fermentasi natural extended dataran tinggi Jawa Barat",
+    summary:
+      "Mengenal proses fermentasi khusus berhari-hari yang menghasilkan aroma red wine dan buah tropis pekat di setiap cangkir filter.",
+    date: "08 SEPTEMBER 2026",
+    duration: "04:30",
+    category: "ORIGIN",
+    image: "/images/video-3.jpg",
+  },
+  {
+    id: "va-11",
+    slug: "black-citrus-full-wash-japanese-iced-recipe",
+    title: "BLACK CITRUS FULL WASH: Resep Japanese Iced Coffee super segar ala Bar BKR 155",
+    summary:
+      "Cara mudah menyeduh single origin Black Citrus di atas es batu jernih untuk menonjolkan kesegaran jeruk dan aftertaste teh hitam.",
+    date: "01 SEPTEMBER 2026",
+    duration: "03:18",
+    category: "BREW GUIDE",
+    image: "/images/video-2.jpg",
+  },
+  {
+    id: "va-12",
+    slug: "eclipse-robusta-specialty-garut-roast-profile",
+    title: "ECLIPSE ROBUSTA SPECIALTY: Mengubah stigma Robusta lewat panen Garut 1.250 mdpl",
+    summary:
+      "Eksplorasi Robusta specialty petik merah asal Garut dengan crema tebal dan sentuhan dark chocolate bersih tanpa rasa getir.",
+    date: "22 AUGUST 2026",
+    duration: "04:12",
+    category: "ROASTERY",
+    image: "/images/news-1.jpg",
+  },
 ];
+
+export function getVideoBySlug(slug: string): ArchiveVideoItem | undefined {
+  return VIDEOS_ARCHIVE.find((v) => v.slug === slug);
+}
+
+export interface AlbumPhotoItem {
+  src: string;
+  caption: string;
+}
 
 export interface ArchivePhotoAlbum {
   id: string;
+  slug: string;
   title: string;
   date: string;
   photoCount: string;
   image: string;
   location: string;
+  photos: AlbumPhotoItem[];
+}
+
+const JAVANICA_GALLERY_POOL: AlbumPhotoItem[] = [
+  {
+    src: "/images/news-3.jpg",
+    caption: "Bandung — Proses sangrai small-batch drum roaster Javanica Coffee & Roastery, Jl. BKR No. 155.",
+  },
+  {
+    src: "/images/hero-matcha-latte.jpg",
+    caption: "Bandung — Racikan ceremonial matcha latte art di slow bar Javanica Jl. BKR 155.",
+  },
+  {
+    src: "/images/video-1.jpg",
+    caption: "Bandung — Ekstraksi espresso House Blend Full Moon dengan crema keemasan pekat.",
+  },
+  {
+    src: "/images/video-2.jpg",
+    caption: "Bandung — Menu bar Ceremonial Matcha whisk manual menggunakan chasen bambu.",
+  },
+  {
+    src: "/images/video-3.jpg",
+    caption: "Bandung — Penyeduhan manual brew V60 single origin Jawa Barat Red Blossom & Black Citrus.",
+  },
+  {
+    src: "/images/video-4.jpg",
+    caption: "Bandung — Gilingan biji kopi segar sesuai alat seduh di area grinder depan pintu BKR 155.",
+  },
+  {
+    src: "/images/news-1.jpg",
+    caption: "Bandung — Kalibrasi resep espresso harian untuk menjaga konsistensi rasa manis & body.",
+  },
+  {
+    src: "/images/news-2.jpg",
+    caption: "Bandung — Persiapan daun teh pilihan & bahan bar non-kopi di meja slow bar.",
+  },
+  {
+    src: "/images/calendar-bg.jpg",
+    caption: "Bandung — Meja cupping & kurasi lot panen terbaru petani pegunungan Jawa Barat.",
+  },
+  {
+    src: "/images/hero.jpg",
+    caption: "Bandung — Suasana pagi penyeduhan batch pertama di Javanica Coffee & Roastery.",
+  },
+  {
+    src: "/images/products/full-moon.jpg",
+    caption: "Bandung — Kemasan one-way valve Javanica Full Moon 100% West Java Arabica.",
+  },
+  {
+    src: "/images/products/red-blossom.jpg",
+    caption: "Bandung — Single Origin Red Blossom Natural asal Cikajang & Gunung Manglayang.",
+  },
+  {
+    src: "/images/products/aurora.jpg",
+    caption: "Bandung — House Blend Aurora perpaduan Arabica & Robusta Garut untuk es kopi susu.",
+  },
+  {
+    src: "/images/products/black-citrus.jpg",
+    caption: "Bandung — Single Origin Black Citrus Full Wash dengan aroma teh hitam & jeruk segar.",
+  },
+];
+
+function buildAlbumPhotos(coverSrc: string, startOffset: number): AlbumPhotoItem[] {
+  const ordered: AlbumPhotoItem[] = [];
+  const coverMatch = JAVANICA_GALLERY_POOL.find((p) => p.src === coverSrc);
+  if (coverMatch) ordered.push(coverMatch);
+  for (let i = 0; i < JAVANICA_GALLERY_POOL.length && ordered.length < 11; i++) {
+    const candidate =
+      JAVANICA_GALLERY_POOL[(startOffset + i) % JAVANICA_GALLERY_POOL.length];
+    if (!ordered.some((item) => item.src === candidate.src)) {
+      ordered.push(candidate);
+    }
+  }
+  return ordered;
 }
 
 export const PHOTO_ALBUMS_ARCHIVE: ArchivePhotoAlbum[] = [
-  { id: "pa-1", title: "Small-Batch Drum Roasting | Jl. BKR 155 Bandung", date: "22 SEPTEMBER 2026", photoCount: "24 photos", image: "/images/news-3.jpg", location: "Jl. BKR 155, Bandung" },
-  { id: "pa-2", title: "In-Store Slow Bar | Lemon Japanese & Ceremonial Matcha", date: "21 SEPTEMBER 2026", photoCount: "18 photos", image: "/images/video-2.jpg", location: "Bandung, West Java" },
-  { id: "pa-3", title: "Full Moon & Supermoon Espresso Calibration", date: "14 SEPTEMBER 2026", photoCount: "26 photos", image: "/images/news-1.jpg", location: "Javanica Roastery" },
-  { id: "pa-4", title: "Front-Door Grinding & Valve Packaging Routine", date: "14 SEPTEMBER 2026", photoCount: "16 photos", image: "/images/video-4.jpg", location: "Cigereleng, Bandung" },
-  { id: "pa-5", title: "Manual Brew Sessions | Red Blossom & Black Citrus", date: "08 SEPTEMBER 2026", photoCount: "22 photos", image: "/images/video-3.jpg", location: "Javanica Bar BKR 155" },
-  { id: "pa-6", title: "West Java Single Origin Cupping Table", date: "02 SEPTEMBER 2026", photoCount: "20 photos", image: "/images/calendar-bg.jpg", location: "Bandung, West Java" },
-  { id: "pa-7", title: "Gunung Manglayang & Papandayan Harvest Lot", date: "25 AUGUST 2026", photoCount: "31 photos", image: "/images/hero.jpg", location: "West Java Highlands" },
-  { id: "pa-8", title: "Morning Service at Javanica Roastery Bar", date: "19 AUGUST 2026", photoCount: "28 photos", image: "/images/video-1.jpg", location: "Jl. BKR 155, Bandung" },
-  { id: "pa-9", title: "Ceremonial Matcha & Tea Whisking Study", date: "12 AUGUST 2026", photoCount: "19 photos", image: "/images/news-2.jpg", location: "Bandung, West Java" },
-  { id: "pa-10", title: "Cikajang Garut Natural & Robusta Sorting", date: "27 JULY 2026", photoCount: "34 photos", image: "/images/video-1.jpg", location: "Cikajang, Garut" },
-  { id: "pa-11", title: "Sumedang Daendels Lot | Green Bean QC", date: "14 JULY 2026", photoCount: "25 photos", image: "/images/video-3.jpg", location: "Sumedang, West Java" },
-  { id: "pa-12", title: "B2B Wholesale Roasting & Cafe Partner Cupping", date: "03 JULY 2026", photoCount: "29 photos", image: "/images/news-3.jpg", location: "Jl. BKR 155, Bandung" },
+  {
+    id: "pa-1",
+    slug: "small-batch-drum-roasting-bkr-155",
+    title: "Small-Batch Drum Roasting | Jl. BKR 155 Bandung",
+    date: "22 SEPTEMBER 2026",
+    photoCount: "11 photos",
+    image: "/images/news-3.jpg",
+    location: "Jl. BKR 155, Bandung",
+    photos: buildAlbumPhotos("/images/news-3.jpg", 0),
+  },
+  {
+    id: "pa-2",
+    slug: "in-store-slow-bar-lemon-japanese-ceremonial-matcha",
+    title: "In-Store Slow Bar | Lemon Japanese & Ceremonial Matcha",
+    date: "21 SEPTEMBER 2026",
+    photoCount: "11 photos",
+    image: "/images/video-2.jpg",
+    location: "Bandung, West Java",
+    photos: buildAlbumPhotos("/images/video-2.jpg", 1),
+  },
+  {
+    id: "pa-3",
+    slug: "full-moon-supermoon-espresso-calibration",
+    title: "Full Moon & Supermoon Espresso Calibration",
+    date: "14 SEPTEMBER 2026",
+    photoCount: "11 photos",
+    image: "/images/news-1.jpg",
+    location: "Javanica Roastery",
+    photos: buildAlbumPhotos("/images/news-1.jpg", 2),
+  },
+  {
+    id: "pa-4",
+    slug: "front-door-grinding-valve-packaging-routine",
+    title: "Front-Door Grinding & Valve Packaging Routine",
+    date: "14 SEPTEMBER 2026",
+    photoCount: "11 photos",
+    image: "/images/video-4.jpg",
+    location: "Cigereleng, Bandung",
+    photos: buildAlbumPhotos("/images/video-4.jpg", 4),
+  },
+  {
+    id: "pa-5",
+    slug: "manual-brew-sessions-red-blossom-black-citrus",
+    title: "Manual Brew Sessions | Red Blossom & Black Citrus",
+    date: "08 SEPTEMBER 2026",
+    photoCount: "11 photos",
+    image: "/images/video-3.jpg",
+    location: "Javanica Bar BKR 155",
+    photos: buildAlbumPhotos("/images/video-3.jpg", 5),
+  },
+  {
+    id: "pa-6",
+    slug: "west-java-single-origin-cupping-table",
+    title: "West Java Single Origin Cupping Table",
+    date: "02 SEPTEMBER 2026",
+    photoCount: "11 photos",
+    image: "/images/calendar-bg.jpg",
+    location: "Bandung, West Java",
+    photos: buildAlbumPhotos("/images/calendar-bg.jpg", 6),
+  },
+  {
+    id: "pa-7",
+    slug: "gunung-manglayang-papandayan-harvest-lot",
+    title: "Gunung Manglayang & Papandayan Harvest Lot",
+    date: "25 AUGUST 2026",
+    photoCount: "11 photos",
+    image: "/images/hero.jpg",
+    location: "West Java Highlands",
+    photos: buildAlbumPhotos("/images/hero.jpg", 7),
+  },
+  {
+    id: "pa-8",
+    slug: "morning-service-javanica-roastery-bar",
+    title: "Morning Service at Javanica Roastery Bar",
+    date: "19 AUGUST 2026",
+    photoCount: "11 photos",
+    image: "/images/video-1.jpg",
+    location: "Jl. BKR 155, Bandung",
+    photos: buildAlbumPhotos("/images/video-1.jpg", 8),
+  },
+  {
+    id: "pa-9",
+    slug: "ceremonial-matcha-tea-whisking-study",
+    title: "Ceremonial Matcha & Tea Whisking Study",
+    date: "12 AUGUST 2026",
+    photoCount: "11 photos",
+    image: "/images/news-2.jpg",
+    location: "Bandung, West Java",
+    photos: buildAlbumPhotos("/images/news-2.jpg", 9),
+  },
+  {
+    id: "pa-10",
+    slug: "cikajang-garut-natural-robusta-sorting",
+    title: "Cikajang Garut Natural & Robusta Sorting",
+    date: "27 JULY 2026",
+    photoCount: "11 photos",
+    image: "/images/hero-matcha-latte.jpg",
+    location: "Cikajang, Garut",
+    photos: buildAlbumPhotos("/images/hero-matcha-latte.jpg", 10),
+  },
+  {
+    id: "pa-11",
+    slug: "sumedang-daendels-lot-green-bean-qc",
+    title: "Sumedang Daendels Lot | Green Bean QC",
+    date: "14 JULY 2026",
+    photoCount: "11 photos",
+    image: "/images/video-3.jpg",
+    location: "Sumedang, West Java",
+    photos: buildAlbumPhotos("/images/video-3.jpg", 3),
+  },
+  {
+    id: "pa-12",
+    slug: "b2b-wholesale-roasting-cafe-partner-cupping",
+    title: "B2B Wholesale Roasting & Cafe Partner Cupping",
+    date: "03 JULY 2026",
+    photoCount: "11 photos",
+    image: "/images/news-3.jpg",
+    location: "Jl. BKR 155, Bandung",
+    photos: buildAlbumPhotos("/images/news-3.jpg", 5),
+  },
 ];
+
+export function getPhotoAlbumBySlug(slug: string): ArchivePhotoAlbum | undefined {
+  return PHOTO_ALBUMS_ARCHIVE.find((a) => a.slug === slug);
+}
 
 export interface ArchiveNewsItem {
   id: string;
