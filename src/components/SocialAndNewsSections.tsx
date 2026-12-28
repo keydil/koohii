@@ -12,6 +12,7 @@ import {
 } from "@/data/siteContent";
 import { SkewedButton } from "./SkewedButton";
 import { EDITORIAL_EASE, ScrollReveal } from "./ScrollReveal";
+import { useLanguage } from "./LanguageContext";
 
 const ACCENT_BG: Record<AccentTone, string> = {
   boulder: "bg-[#ff6002]",
@@ -278,11 +279,12 @@ export function ConversationsSection() {
 }
 
 export function WorldClimbingNewsSection() {
+  const { pick } = useLanguage();
   return (
     <SplitNewsSection
       id="world-climbing-news"
-      heading="ROASTERY JOURNAL"
-      ctaLabel="SEMUA ARTIKEL"
+      heading={pick("JURNAL ROASTERY", "ROASTERY JOURNAL")}
+      ctaLabel={pick("SEMUA ARTIKEL", "ALL ARTICLES")}
       ctaHref="/journal"
       items={WORLD_NEWS_DATA}
     />
