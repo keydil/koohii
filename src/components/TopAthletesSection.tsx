@@ -5,7 +5,7 @@ import { TOP_ATHLETES } from "@/data/siteContent";
 import { FlagBadge } from "./FlagBadge";
 
 const DISCIPLINE_TEXT: Record<"boulder" | "lead" | "speed", string> = {
-  boulder: "text-[#ff6002]",
+  boulder: "text-[#bd4800]",
   lead: "text-[#2d7a4f]",
   speed: "text-[#b5621e]",
 };
@@ -100,7 +100,7 @@ export function TopAthletesSection() {
                 href={`/rankings/world?discipline=${athlete.disciplineTone}&gender=${
                   athlete.genderLabel === "LEAD CURATOR" ? "women" : "men"
                 }`}
-                className="mt-4 inline-flex items-center gap-1.5 text-[14px] lg:text-[15px] font-semibold uppercase tracking-[0.03em] text-[#0e291e] hover:text-[#ff6002] transition-colors self-start"
+                className="mt-4 inline-flex items-center gap-1.5 text-[14px] lg:text-[15px] font-semibold uppercase tracking-[0.03em] text-[#0e291e] hover:text-[#bd4800] transition-colors self-start"
               >
                 <span>{athlete.ctaLabel}</span>
                 <ChevronRight className="w-4 h-4" strokeWidth={2.5} />

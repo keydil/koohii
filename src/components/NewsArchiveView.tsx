@@ -7,14 +7,14 @@ import { PartnersSection } from "@/components/GalleriesAndPartnersSections";
 import { ArchiveNewsItem } from "@/data/subpagesData";
 
 const ACCENT_BG: Record<ArchiveNewsItem["accent"], string> = {
-  boulder: "bg-[#ff6002]",
+  boulder: "bg-[#bd4800]",
   lead: "bg-[#2d7a4f]",
   speed: "bg-[#b5621e]",
   purple: "bg-[#1a5c45]",
 };
 
 const ACCENT_TEXT: Record<ArchiveNewsItem["accent"], string> = {
-  boulder: "text-[#ff6002]",
+  boulder: "text-[#bd4800]",
   lead: "text-[#2d7a4f]",
   speed: "text-[#b5621e]",
   purple: "text-[#1a5c45]",
@@ -63,7 +63,7 @@ export function NewsArchiveView({ bannerTitle, items }: NewsArchiveViewProps) {
                     >
                       {featured.category}
                     </span>
-                    <h2 className="text-[24px] lg:text-[32px] font-bold leading-[118%] text-[#0a1f16] group-hover:text-[#ff6002] transition-colors">
+                    <h2 className="text-[24px] lg:text-[32px] font-bold leading-[118%] text-[#0a1f16] group-hover:text-[#bd4800] transition-colors">
                       {featured.title}
                     </h2>
                     <p className="text-[16px] leading-[155%] text-[#4c524e]">
@@ -103,7 +103,7 @@ export function NewsArchiveView({ bannerTitle, items }: NewsArchiveViewProps) {
                       >
                         {item.category}
                       </span>
-                      <h3 className="text-[17px] font-bold leading-[125%] text-[#0a1f16] group-hover:text-[#ff6002] transition-colors line-clamp-3">
+                      <h3 className="text-[17px] font-bold leading-[125%] text-[#0a1f16] group-hover:text-[#bd4800] transition-colors line-clamp-3">
                         {item.title}
                       </h3>
                       <div className="mt-auto pt-1 flex flex-col gap-2">
@@ -147,7 +147,7 @@ export function NewsArchiveView({ bannerTitle, items }: NewsArchiveViewProps) {
                       >
                         {item.category}
                       </span>
-                      <h3 className="text-[17px] font-bold leading-[125%] text-[#0a1f16] group-hover:text-[#ff6002] transition-colors line-clamp-3">
+                      <h3 className="text-[17px] font-bold leading-[125%] text-[#0a1f16] group-hover:text-[#bd4800] transition-colors line-clamp-3">
                         {item.title}
                       </h3>
                       <div className="mt-auto pt-1 flex flex-col gap-2">
@@ -178,7 +178,7 @@ export function NewsArchiveView({ bannerTitle, items }: NewsArchiveViewProps) {
             className="w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-white rounded-lg shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative aspect-video bg-[#0e291e]">
+            <div className="relative aspect-video bg-[#2c4330]">
               <img
                 src={selected.image}
                 alt={selected.title}
@@ -188,7 +188,7 @@ export function NewsArchiveView({ bannerTitle, items }: NewsArchiveViewProps) {
                 type="button"
                 onClick={() => setSelected(null)}
                 aria-label="Close article"
-                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/65 text-white hover:bg-[#ff6002] flex items-center justify-center transition-colors cursor-pointer"
+                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/65 text-white hover:bg-[#bd4800] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>

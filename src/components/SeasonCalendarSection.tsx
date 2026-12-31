@@ -7,7 +7,7 @@ import { CALENDAR_EVENTS, SEASON_HEADER } from "@/data/siteContent";
 import { SkewedButton } from "./SkewedButton";
 
 const DISCIPLINE_COLOR: Record<"ESPRESSO" | "TEA & MATCHA" | "POUR OVER", string> = {
-  ESPRESSO: "text-[#ff6002]",
+  ESPRESSO: "text-[#bd4800]",
   "TEA & MATCHA": "text-[#2d7a4f]",
   "POUR OVER": "text-[#b5621e]",
 };
@@ -85,9 +85,9 @@ export function SeasonCalendarSection() {
                 key={ev.id}
                 className="group shrink-0 snap-start w-[275px] sm:w-[300px] lg:w-[314px] xl:w-[332px] min-h-[385px] bg-white text-[#0a1f16] rounded-lg px-6 py-9 flex flex-col justify-between shadow-[0_8px_28px_rgba(10,31,22,0.18)] hover:-translate-y-1 transition-transform duration-200"
               >
-                {/* Top Oversized #ff6002 Date Block */}
+                {/* Top Oversized #bd4800 Date Block */}
                 <div>
-                  <div className="text-[42px] lg:text-[48px] font-bold leading-[110%] text-[#ff6002] tracking-tight">
+                  <div className="text-[42px] lg:text-[48px] font-bold leading-[110%] text-[#bd4800] tracking-tight">
                     {ev.days}
                   </div>
                   <div className="mt-1 text-[17px] lg:text-[18px] font-bold uppercase tracking-[0.06em] text-[#0e291e]">
@@ -121,7 +121,7 @@ export function SeasonCalendarSection() {
 
                 <Link
                   href="/calendar/index"
-                  className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0e291e] group-hover:text-[#ff6002] transition-colors"
+                  className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0e291e] group-hover:text-[#bd4800] transition-colors"
                 >
                   EVENT DETAILS &rarr;
                 </Link>

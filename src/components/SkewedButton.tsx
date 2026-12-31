@@ -25,7 +25,7 @@ export function SkewedButton({
     "inline-flex items-center justify-center gap-2 relative",
     sizeClasses,
     "before:content-[''] before:absolute before:inset-0 before:-skew-x-12",
-    "before:bg-[#ff6002] hover:before:bg-[#ff7f33] focus-visible:before:bg-[#ff7f33]",
+    "before:bg-[#bd4800] hover:before:bg-[#ff7f33] focus-visible:before:bg-[#ff7f33]",
     "before:transition-colors before:duration-200",
     "transition-transform duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0",
     "text-white font-semibold uppercase leading-[110%]",

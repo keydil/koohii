@@ -2,7 +2,7 @@
  * KOOHII COFFEE & TEA — CENTRALIZED SITE CONTENT
  * --------------------------------------------------------------------------
  * Brand: KOOHII COFFEE (コーヒー)
- * Palette: #ff6002 Persimmon Roast Orange + Deep Tea-Leaf Forest Green (#0E291E / #2D7A4F)
+ * Palette: #bd4800 Persimmon Roast Orange + Deep Tea-Leaf Forest Green (#0E291E / #2D7A4F)
  */
 
 export type AccentTone = "boulder" | "lead" | "speed" | "purple";

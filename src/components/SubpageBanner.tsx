@@ -35,7 +35,7 @@ export function SubpageBanner({
           {title}
         </h1>
         <span
-          className="mt-3 block h-1 w-14 -skew-x-[45deg] bg-[#ff6002]"
+          className="mt-3 block h-1 w-14 -skew-x-[45deg] bg-[#bd4800]"
           aria-hidden="true"
         />
         {subtitle && (

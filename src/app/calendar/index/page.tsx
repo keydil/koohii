@@ -22,7 +22,7 @@ const MONTHS = [
 ];
 
 const DISCIPLINE_COLOR: Record<CalendarDetailEvent["disciplineTone"], string> = {
-  boulder: "text-[#ff6002]",
+  boulder: "text-[#bd4800]",
   lead: "text-[#2d7a4f]",
   speed: "text-[#b5621e]",
   purple: "text-[#1a5c45]",
@@ -117,7 +117,7 @@ export default function CalendarPage() {
                       className={[
                         "text-[15px] transition-colors text-right",
                         hasEvents
-                          ? "text-[#0a1f16] font-semibold hover:text-[#ff6002] cursor-pointer"
+                          ? "text-[#0a1f16] font-semibold hover:text-[#bd4800] cursor-pointer"
                           : "text-[#c9c3b8] cursor-default",
                       ].join(" ")}
                     >
@@ -228,7 +228,7 @@ export default function CalendarPage() {
                             className="bg-white rounded-lg border border-[#e8e1d5] shadow-[0_4px_20px_rgba(14,41,30,0.06)] hover:shadow-[0_8px_28px_rgba(14,41,30,0.12)] transition-shadow p-5 lg:p-6"
                           >
                             <div className="flex flex-wrap items-baseline gap-3 mb-3">
-                              <span className="text-[28px] lg:text-[34px] font-bold leading-none text-[#ff6002]">
+                              <span className="text-[28px] lg:text-[34px] font-bold leading-none text-[#bd4800]">
                                 {ev.days}
                               </span>
                               <span className="text-[14px] font-bold uppercase tracking-[0.08em] text-[#767d78]">
@@ -261,14 +261,14 @@ export default function CalendarPage() {
                               <button
                                 type="button"
                                 onClick={() => setActiveModalEvent({ event: ev, mode: "info" })}
-                                className="text-[14px] font-semibold text-[#2d7a4f] underline underline-offset-4 hover:text-[#ff6002] cursor-pointer"
+                                className="text-[14px] font-semibold text-[#2d7a4f] underline underline-offset-4 hover:text-[#bd4800] cursor-pointer"
                               >
                                 Tasting guide
                               </button>
                               <button
                                 type="button"
                                 onClick={() => setActiveModalEvent({ event: ev, mode: "reg" })}
-                                className="text-[14px] font-semibold text-[#2d7a4f] underline underline-offset-4 hover:text-[#ff6002] cursor-pointer"
+                                className="text-[14px] font-semibold text-[#2d7a4f] underline underline-offset-4 hover:text-[#bd4800] cursor-pointer"
                               >
                                 RSVP &amp; Seats
                               </button>
@@ -296,7 +296,7 @@ export default function CalendarPage() {
             className="w-full max-w-lg bg-white rounded-lg shadow-2xl overflow-hidden border border-[#d6cfc3]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="bg-[#0e291e] text-white px-6 py-4 flex items-center justify-between">
+            <div className="bg-[#2c4330] text-white px-6 py-4 flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#ff7f33]">
                 {activeModalEvent.mode === "info" ? "TASTING GUIDE" : "SEAT RESERVATION"}
               </span>

@@ -55,7 +55,7 @@ export function AboutUsView({
                   className={[
                     "text-[13px] lg:text-[14px] font-bold uppercase tracking-[0.06em] pb-1 transition-colors",
                     active
-                      ? "text-[#0a1f16] border-b-2 border-[#ff6002]"
+                      ? "text-[#0a1f16] border-b-2 border-[#bd4800]"
                       : "text-[#5b6961] hover:text-[#0a1f16]",
                   ].join(" ")}
                 >
@@ -93,7 +93,7 @@ export function AboutUsView({
                     <li key={doc.label} className="py-3.5 flex items-center justify-between gap-4">
                       <a
                         href="#documents"
-                        className="inline-flex items-center gap-3 text-[16px] font-semibold text-[#2d7a4f] underline underline-offset-4 hover:text-[#ff6002]"
+                        className="inline-flex items-center gap-3 text-[16px] font-semibold text-[#2d7a4f] underline underline-offset-4 hover:text-[#bd4800]"
                       >
                         <FileText className="w-5 h-5 shrink-0" />
                         <span>{doc.label}</span>
@@ -123,12 +123,12 @@ export function AboutUsView({
                           aria-expanded={isOpen}
                           className="w-full flex items-center justify-between text-left py-1 cursor-pointer group"
                         >
-                          <span className="text-[19px] font-bold text-[#2d7a4f] group-hover:text-[#ff6002]">
+                          <span className="text-[19px] font-bold text-[#2d7a4f] group-hover:text-[#bd4800]">
                             {item.year}
                           </span>
                           <ChevronRight
                             className={`w-5 h-5 text-[#2d7a4f] transition-transform ${
-                              isOpen ? "rotate-90 text-[#ff6002]" : ""
+                              isOpen ? "rotate-90 text-[#bd4800]" : ""
                             }`}
                           />
                         </button>

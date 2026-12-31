@@ -15,14 +15,14 @@ import { EDITORIAL_EASE, ScrollReveal } from "./ScrollReveal";
 import { useLanguage } from "./LanguageContext";
 
 const ACCENT_BG: Record<AccentTone, string> = {
-  boulder: "bg-[#ff6002]",
+  boulder: "bg-[#bd4800]",
   lead: "bg-[#3f6b47]",
   speed: "bg-[#b5621e]",
   purple: "bg-[#1a5c45]",
 };
 
 const ACCENT_TEXT: Record<AccentTone, string> = {
-  boulder: "text-[#ff6002]",
+  boulder: "text-[#bd4800]",
   lead: "text-[#3f6b47]",
   speed: "text-[#b5621e]",
   purple: "text-[#1a5c45]",
@@ -156,7 +156,7 @@ export function SocialMediaSection() {
             aria-label="Previous Instagram post"
             className={`w-11 h-11 rounded-full flex items-center justify-center transition-colors ${
               canPrev
-                ? "bg-[#2c4330] text-white hover:bg-[#ff6002] cursor-pointer"
+                ? "bg-[#2c4330] text-white hover:bg-[#bd4800] cursor-pointer"
                 : "bg-[#cfd6d2] text-white cursor-not-allowed"
             }`}
           >
@@ -171,7 +171,7 @@ export function SocialMediaSection() {
                 onClick={() => scrollToSlide(i)}
                 aria-label={`Slide ${i + 1}`}
                 className={`h-2 rounded-full transition-all cursor-pointer ${
-                  i === activeIdx ? "w-6 bg-[#ff6002]" : "w-2 bg-[#d8d1c4]"
+                  i === activeIdx ? "w-6 bg-[#bd4800]" : "w-2 bg-[#d8d1c4]"
                 }`}
               />
             ))}
@@ -184,7 +184,7 @@ export function SocialMediaSection() {
             aria-label="Next Instagram post"
             className={`w-11 h-11 rounded-full flex items-center justify-center transition-colors ${
               canNext
-                ? "bg-[#2c4330] text-white hover:bg-[#ff6002] cursor-pointer"
+                ? "bg-[#2c4330] text-white hover:bg-[#bd4800] cursor-pointer"
                 : "bg-[#cfd6d2] text-white cursor-not-allowed"
             }`}
           >
@@ -248,7 +248,7 @@ function SplitNewsSection({ id, heading, ctaLabel, ctaHref, items }: SplitNewsSe
                     >
                       {item.category}
                     </span>
-                    <h3 className="text-[17px] xl:text-[20px] font-semibold leading-[125%] text-[#171513] group-hover:text-[#ff6002] transition-colors line-clamp-3">
+                    <h3 className="text-[17px] xl:text-[20px] font-semibold leading-[125%] text-[#171513] group-hover:text-[#bd4800] transition-colors line-clamp-3">
                       {item.title}
                     </h3>
                   </div>

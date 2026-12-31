@@ -73,7 +73,7 @@ export default function PartnershipPage() {
                   </span>
                   <h3 className="mt-4 text-[22px] font-bold text-[#1e3122]">{tier.name}</h3>
                   <p className="mt-1 text-sm text-[#5b6961]">{tier.idealFor}</p>
-                  <div className="mt-4 text-[24px] font-bold text-[#ff6002]">{tier.priceNote}</div>
+                  <div className="mt-4 text-[24px] font-bold text-[#bd4800]">{tier.priceNote}</div>
                   <hr className="my-5 border-[#ebe4d9]" />
                   <ul className="flex flex-col gap-3 text-[14px] text-[#2a332d]">
                     {tier.includes.map((inc) => (
@@ -87,7 +87,7 @@ export default function PartnershipPage() {
 
                 <a
                   href="#inquiry"
-                  className="mt-7 w-full py-3 px-4 rounded bg-[#2c4330] hover:bg-[#ff6002] text-white text-center text-[13px] font-bold uppercase tracking-[0.06em] transition-colors"
+                  className="mt-7 w-full py-3 px-4 rounded bg-[#2c4330] hover:bg-[#bd4800] text-white text-center text-[13px] font-bold uppercase tracking-[0.06em] transition-colors"
                 >
                   MINTA PRICE LIST B2B
                 </a>
@@ -101,7 +101,7 @@ export default function PartnershipPage() {
         <div className="wc-container max-w-[1160px]">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#ff6002]">
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#bd4800]">
                 FREE SAMPLE CUPPING · JL. BKR 155
               </span>
               <h2 className="mt-2 text-[30px] lg:text-[40px] font-bold uppercase text-[#1e3122] leading-tight">
@@ -134,7 +134,7 @@ export default function PartnershipPage() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Nama kamu"
-                    className="w-full h-11 px-3.5 rounded border border-[#d6cfc3] text-sm focus:outline-none focus:border-[#ff6002]"
+                    className="w-full h-11 px-3.5 rounded border border-[#d6cfc3] text-sm focus:outline-none focus:border-[#bd4800]"
                   />
                 </div>
                 <div>
@@ -147,7 +147,7 @@ export default function PartnershipPage() {
                     value={cafeName}
                     onChange={(e) => setCafeName(e.target.value)}
                     placeholder="Coffee shop / resto / kantor"
-                    className="w-full h-11 px-3.5 rounded border border-[#d6cfc3] text-sm focus:outline-none focus:border-[#ff6002]"
+                    className="w-full h-11 px-3.5 rounded border border-[#d6cfc3] text-sm focus:outline-none focus:border-[#bd4800]"
                   />
                 </div>
               </div>
@@ -194,13 +194,13 @@ export default function PartnershipPage() {
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Misal: Lokasi di Bandung, cari blend untuk es kopi susu yang bold & tidak asam..."
-                  className="w-full p-3.5 rounded border border-[#d6cfc3] text-sm focus:outline-none focus:border-[#ff6002]"
+                  className="w-full p-3.5 rounded border border-[#d6cfc3] text-sm focus:outline-none focus:border-[#bd4800]"
                 />
               </div>
 
               <button
                 type="submit"
-                className="mt-2 py-3.5 px-6 rounded bg-[#ff6002] hover:bg-[#ff7f33] text-white font-bold uppercase tracking-[0.06em] text-[14px] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="mt-2 py-3.5 px-6 rounded bg-[#bd4800] hover:bg-[#ff7f33] text-white font-bold uppercase tracking-[0.06em] text-[14px] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <Send className="w-4 h-4" />
                 <span>KIRIM INQUIRY VIA WHATSAPP</span>

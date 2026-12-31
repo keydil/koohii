@@ -159,7 +159,7 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
               <div className="rounded-2xl bg-white border border-[#e5ded0] p-5 sm:p-6">
                 <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#efe9dc]">
                   <div className="flex items-center gap-2">
-                    <Flame className="w-4 h-4 text-[#ff6002]" />
+                    <Flame className="w-4 h-4 text-[#bd4800]" />
                     <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#55635a]">
                       {pick("TINGKAT SANGRAI", "ROAST PROFILE")}
                     </span>
@@ -174,7 +174,7 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
                             step <= roastStep
                               ? step >= 4
                                 ? "bg-[#2c4330]"
-                                : "bg-[#ff6002]"
+                                : "bg-[#bd4800]"
                               : "bg-[#e5ded0]"
                           }`}
                         />
@@ -245,7 +245,7 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
                   {bean.category}
                 </span>
                 {bean.badge && (
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#fff0e6] text-[#ff6002] text-[10.5px] font-bold uppercase tracking-[0.08em]">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#fff0e6] text-[#bd4800] text-[10.5px] font-bold uppercase tracking-[0.08em]">
                     {bean.badge}
                   </span>
                 )}
@@ -259,7 +259,7 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
 
               {/* Dynamic Price */}
               <div className="mt-5 pb-5 border-b border-[#efe9dc] flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                <span className="text-[28px] sm:text-[34px] font-bold text-[#ff6002] tabular-nums leading-none">
+                <span className="text-[28px] sm:text-[34px] font-bold text-[#bd4800] tabular-nums leading-none">
                   {formatRupiah(totalPrice)}
                 </span>
                 <span className="text-[13px] font-medium text-[#6f7b74]">
@@ -275,7 +275,7 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
                     key={note}
                     className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f7f4ee] border border-[#e8e1d3] text-[12px] font-semibold text-[#2c4330]"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#ff6002]" aria-hidden="true" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#bd4800]" aria-hidden="true" />
                     {note}
                   </span>
                 ))}
@@ -315,8 +315,8 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
                             <span
                               className={`text-[9px] font-bold uppercase px-1.5 py-0.5 rounded-full ${
                                 selected
-                                  ? "bg-[#ff6002] text-white"
-                                  : "bg-[#fff0e6] text-[#ff6002]"
+                                  ? "bg-[#bd4800] text-white"
+                                  : "bg-[#fff0e6] text-[#bd4800]"
                               }`}
                             >
                               {pick("HEMAT", "SAVE")}
@@ -387,7 +387,7 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
                     type="button"
                     onClick={() => setQty((q) => Math.max(1, q - 1))}
                     aria-label="Kurangi jumlah"
-                    className="w-8 h-8 rounded-lg flex items-center justify-center text-[#1e3122] hover:bg-[#f7f4ee] hover:text-[#ff6002] transition-colors cursor-pointer"
+                    className="w-8 h-8 rounded-lg flex items-center justify-center text-[#1e3122] hover:bg-[#f7f4ee] hover:text-[#bd4800] transition-colors cursor-pointer"
                   >
                     <Minus className="w-4 h-4" />
                   </button>
@@ -396,7 +396,7 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
                     type="button"
                     onClick={() => setQty((q) => q + 1)}
                     aria-label="Tambah jumlah"
-                    className="w-8 h-8 rounded-lg flex items-center justify-center text-[#1e3122] hover:bg-[#f7f4ee] hover:text-[#ff6002] transition-colors cursor-pointer"
+                    className="w-8 h-8 rounded-lg flex items-center justify-center text-[#1e3122] hover:bg-[#f7f4ee] hover:text-[#bd4800] transition-colors cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                   </button>
@@ -414,7 +414,7 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => trackContact(`WhatsApp Product: ${bean.name}`)}
-                  className="inline-flex items-center gap-1.5 font-semibold text-[#2c4330] hover:text-[#ff6002] transition-colors"
+                  className="inline-flex items-center gap-1.5 font-semibold text-[#2c4330] hover:text-[#bd4800] transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>{pick("Tanya via WhatsApp", "Ask via WhatsApp")}</span>
@@ -453,7 +453,7 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
             </h2>
             <Link
               href="/shop"
-              className="inline-flex items-center gap-1 text-[13px] font-bold text-[#2c4330] hover:text-[#ff6002] transition-colors"
+              className="inline-flex items-center gap-1 text-[13px] font-bold text-[#2c4330] hover:text-[#bd4800] transition-colors"
             >
               <span>{pick("Lihat semua", "View all")}</span>
               <ArrowRight className="w-4 h-4" />
@@ -480,7 +480,7 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
                     <span className="text-[10px] font-bold uppercase tracking-[0.06em] text-[#6d7871]">
                       {rel.category}
                     </span>
-                    <h3 className="mt-0.5 text-[15px] sm:text-[16px] font-bold text-[#1e3122] leading-snug group-hover:text-[#ff6002] transition-colors line-clamp-2">
+                    <h3 className="mt-0.5 text-[15px] sm:text-[16px] font-bold text-[#1e3122] leading-snug group-hover:text-[#bd4800] transition-colors line-clamp-2">
                       {rel.name}
                     </h3>
                   </div>
@@ -552,7 +552,7 @@ export function BeanDetailClient({ bean, relatedBeans }: BeanDetailClientProps) 
             <button
               type="button"
               onClick={() => handleAction(true)}
-              className="h-[44px] sm:h-[46px] px-3.5 sm:px-5 rounded-xl bg-[#ff6002] hover:bg-[#e85500] text-white font-bold text-[12.5px] sm:text-[13.5px] inline-flex items-center justify-center transition-colors cursor-pointer whitespace-nowrap"
+              className="h-[44px] sm:h-[46px] px-3.5 sm:px-5 rounded-xl bg-[#bd4800] hover:bg-[#a33e00] text-white font-bold text-[12.5px] sm:text-[13.5px] inline-flex items-center justify-center transition-colors cursor-pointer whitespace-nowrap"
             >
               {pick("Beli langsung", "Buy now")}
             </button>

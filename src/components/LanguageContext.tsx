@@ -85,7 +85,7 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
         className={[
           "px-2.5 py-1 rounded-full font-bold uppercase tracking-[0.08em] transition-colors cursor-pointer leading-none",
           lang === "id"
-            ? "bg-[#ff6002] text-white"
+            ? "bg-[#bd4800] text-white"
             : "text-[#ebe0be]/80 hover:text-white",
         ].join(" ")}
       >
@@ -98,7 +98,7 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
         className={[
           "px-2.5 py-1 rounded-full font-bold uppercase tracking-[0.08em] transition-colors cursor-pointer leading-none",
           lang === "en"
-            ? "bg-[#ff6002] text-white"
+            ? "bg-[#bd4800] text-white"
             : "text-[#ebe0be]/80 hover:text-white",
         ].join(" ")}
       >

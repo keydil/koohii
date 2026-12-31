@@ -25,7 +25,7 @@ export default function SiteIndexPage() {
                     <li>
                       <Link
                         href={item.href}
-                        className="text-[15px] font-semibold text-[#2d7a4f] hover:text-[#ff6002] hover:underline"
+                        className="text-[15px] font-semibold text-[#2d7a4f] hover:text-[#bd4800] hover:underline"
                       >
                         {item.label} Overview &rarr;
                       </Link>
@@ -35,7 +35,7 @@ export default function SiteIndexPage() {
                     <li key={sub.href}>
                       <Link
                         href={sub.href}
-                        className="text-[15px] font-semibold text-[#2d7a4f] hover:text-[#ff6002] hover:underline"
+                        className="text-[15px] font-semibold text-[#2d7a4f] hover:text-[#bd4800] hover:underline"
                       >
                         {sub.label}
                       </Link>

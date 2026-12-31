@@ -168,7 +168,7 @@ export function Footer() {
             {SOCIAL_LINKS.map((soc) => {
               const isExternal = soc.href.startsWith("http");
               const iconClass =
-                "w-[36px] h-[36px] rounded-full border border-[#ebe0be]/55 flex items-center justify-center text-white opacity-85 hover:opacity-100 hover:bg-[#ff6002] hover:text-white hover:border-[#ff6002] transition-all";
+                "w-[36px] h-[36px] rounded-full border border-[#ebe0be]/55 flex items-center justify-center text-white opacity-85 hover:opacity-100 hover:bg-[#bd4800] hover:text-white hover:border-[#bd4800] transition-all";
 
               if (isExternal) {
                 return (

@@ -23,7 +23,7 @@ const DISCIPLINE_LABELS: Record<"boulder" | "lead" | "speed", string> = {
 };
 
 const MEDAL_COLOR: Record<number, string> = {
-  1: "text-[#ff6002]",
+  1: "text-[#bd4800]",
   2: "text-[#2d7a4f]",
   3: "text-[#b5621e]",
 };
@@ -84,7 +84,7 @@ function RankingsContent() {
                 >
                   {tab.label}
                   {active && (
-                    <span className="absolute left-0 right-0 -bottom-1 h-[3px] bg-[#ff6002]" />
+                    <span className="absolute left-0 right-0 -bottom-1 h-[3px] bg-[#bd4800]" />
                   )}
                 </Link>
               );
@@ -118,7 +118,7 @@ function RankingsContent() {
                         >
                           {DISCIPLINE_LABELS[disc]}
                           {active && (
-                            <span className="absolute left-0 right-0 -bottom-[17px] h-[4px] bg-[#ff6002]" />
+                            <span className="absolute left-0 right-0 -bottom-[17px] h-[4px] bg-[#bd4800]" />
                           )}
                         </button>
                       );
@@ -141,10 +141,10 @@ function RankingsContent() {
                       aria-checked={gender === "men"}
                       aria-label="Toggle Curators or Masters rankings"
                       onClick={() => setGender(gender === "women" ? "men" : "women")}
-                      className="relative w-12 h-6 rounded-full bg-[#0e291e] transition-colors cursor-pointer p-1"
+                      className="relative w-12 h-6 rounded-full bg-[#2c4330] transition-colors cursor-pointer p-1"
                     >
                       <span
-                        className={`block w-4 h-4 rounded-full bg-[#ff6002] transition-transform duration-200 ${
+                        className={`block w-4 h-4 rounded-full bg-[#bd4800] transition-transform duration-200 ${
                           gender === "men" ? "translate-x-6" : "translate-x-0"
                         }`}
                       />
@@ -166,7 +166,7 @@ function RankingsContent() {
                 <div className="overflow-x-auto rounded-lg border border-[#e8e1d5] shadow-sm">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="bg-[#0e291e] text-white text-[13px] lg:text-[14px] font-bold uppercase tracking-[0.08em]">
+                      <tr className="bg-[#2c4330] text-white text-[13px] lg:text-[14px] font-bold uppercase tracking-[0.08em]">
                         <th className="py-4 px-4 w-20">RANK</th>
                         <th className="py-4 px-4">ROASTERY / BAR</th>
                         <th className="py-4 px-4 text-right">ESPRESSO</th>
@@ -215,7 +215,7 @@ function RankingsContent() {
                 </div>
               ) : (
                 <div className="overflow-hidden rounded-lg border border-[#e8e1d5] shadow-sm">
-                  <div className="grid grid-cols-[64px_1fr_105px_95px] sm:grid-cols-[80px_1fr_130px_115px] bg-[#0e291e] text-white text-[13px] lg:text-[14px] font-bold uppercase tracking-[0.08em] py-4 px-4 lg:px-6 shadow">
+                  <div className="grid grid-cols-[64px_1fr_105px_95px] sm:grid-cols-[80px_1fr_130px_115px] bg-[#2c4330] text-white text-[13px] lg:text-[14px] font-bold uppercase tracking-[0.08em] py-4 px-4 lg:px-6 shadow">
                     <span>RANK</span>
                     <span>NAME</span>
                     <span>ORIGIN</span>
@@ -300,7 +300,7 @@ function RankingsContent() {
                 </h2>
                 <Link
                   href="/calendar/index"
-                  className="text-[12px] font-bold uppercase text-[#2d7a4f] hover:text-[#ff6002]"
+                  className="text-[12px] font-bold uppercase text-[#2d7a4f] hover:text-[#bd4800]"
                 >
                   ALL &rarr;
                 </Link>
@@ -313,7 +313,7 @@ function RankingsContent() {
                     href="/calendar/index"
                     className="block bg-white rounded-lg p-5 shadow-sm hover:shadow-md transition-shadow border border-[#ede7dc]"
                   >
-                    <div className="text-[32px] font-bold leading-none text-[#ff6002]">
+                    <div className="text-[32px] font-bold leading-none text-[#bd4800]">
                       {ev.days}
                     </div>
                     <div className="text-[13px] font-bold uppercase tracking-[0.06em] text-[#0e291e] mt-1">
@@ -326,7 +326,7 @@ function RankingsContent() {
                           key={d}
                           className={`text-[12px] font-bold uppercase tracking-[0.08em] ${
                             d === "ESPRESSO"
-                              ? "text-[#ff6002]"
+                              ? "text-[#bd4800]"
                               : d === "TEA & MATCHA"
                                 ? "text-[#2d7a4f]"
                                 : "text-[#b5621e]"

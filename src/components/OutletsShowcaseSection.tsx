@@ -52,21 +52,21 @@ export function OutletsShowcaseSection() {
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </figure>
-                <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#0e291e]/90 text-[#e8dec8] text-[10px] font-bold uppercase tracking-[0.12em] rounded-xs">
+                <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#2c4330]/90 text-[#e8dec8] text-[10px] font-bold uppercase tracking-[0.12em] rounded-xs">
                   {outlet.city}
                 </span>
-                <span className="absolute bottom-4 right-3 px-2.5 py-0.5 bg-[#ff6002] text-white text-[10px] font-bold uppercase tracking-wider rounded-xs">
+                <span className="absolute bottom-4 right-3 px-2.5 py-0.5 bg-[#bd4800] text-white text-[10px] font-bold uppercase tracking-wider rounded-xs">
                   {outlet.badge}
                 </span>
               </div>
 
               <div className="p-5 lg:p-6 flex flex-col flex-1 justify-between gap-4">
                 <div>
-                  <h3 className="text-[20px] font-bold text-[#0a1f16] group-hover:text-[#ff6002] transition-colors">
+                  <h3 className="text-[20px] font-bold text-[#0a1f16] group-hover:text-[#bd4800] transition-colors">
                     {outlet.name}
                   </h3>
                   <p className="mt-2 text-[14px] text-[#4c524e] flex items-start gap-2">
-                    <MapPin className="w-4 h-4 shrink-0 text-[#ff6002] mt-0.5" />
+                    <MapPin className="w-4 h-4 shrink-0 text-[#bd4800] mt-0.5" />
                     <span>{outlet.address}</span>
                   </p>
                   <p className="mt-1.5 text-[13px] font-semibold text-[#2d7a4f] flex items-center gap-2">
@@ -90,7 +90,7 @@ export function OutletsShowcaseSection() {
                   href={outlet.mapsUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="pt-3 border-t border-[#f0eae0] inline-flex items-center justify-between text-[13px] font-bold uppercase tracking-[0.06em] text-[#0e291e] hover:text-[#ff6002] transition-colors"
+                  className="pt-3 border-t border-[#f0eae0] inline-flex items-center justify-between text-[13px] font-bold uppercase tracking-[0.06em] text-[#0e291e] hover:text-[#bd4800] transition-colors"
                 >
                   <span>OPEN IN GOOGLE MAPS</span>
                   <ExternalLink className="w-4 h-4" />

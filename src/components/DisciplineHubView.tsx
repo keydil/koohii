@@ -6,7 +6,7 @@ import { PartnersSection } from "@/components/GalleriesAndPartnersSections";
 import { DisciplineHubConfig, RANKINGS_DATA, RankingEntry } from "@/data/subpagesData";
 
 const RANK_COLOR: Record<DisciplineHubConfig["tone"], string> = {
-  boulder: "text-[#ff6002]",
+  boulder: "text-[#bd4800]",
   lead: "text-[#2d7a4f]",
   speed: "text-[#b5621e]",
   purple: "text-[#1a5c45]",
@@ -105,7 +105,7 @@ export function DisciplineHubView({ config }: { config: DisciplineHubConfig }) {
                 {config.heading}
               </h2>
               <span
-                className="mt-4 block h-1.5 w-20 -skew-x-[45deg] bg-[#ff6002]"
+                className="mt-4 block h-1.5 w-20 -skew-x-[45deg] bg-[#bd4800]"
                 aria-hidden="true"
               />
             </div>

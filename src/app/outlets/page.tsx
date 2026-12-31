@@ -11,17 +11,15 @@ export default function VisitBandungRoasteryPage() {
   return (
     <div className="bg-white">
       <SubpageBanner
-        title="VISIT US · BANDUNG"
-        subtitle="SINGLE FLAGSHIP ROASTERY & COFFEE BAR · JL. BKR NO. 155, CIGERELENG"
+        title="CONTACT"
         theme="silver"
-        variant="tall-slanted"
       />
 
       <section className="py-8 lg:py-16">
         <div className="wc-container max-w-[1220px]">
           <div className="grid grid-cols-1 lg:grid-cols-[1.08fr_0.92fr] gap-6 lg:gap-x-12 xl:gap-x-14 lg:gap-y-6 items-start">
             {/* 1. Store Visual (First on both Mobile & Desktop Left-Top) */}
-            <div className="lg:col-start-1 lg:row-start-1 relative rounded-xl overflow-hidden bg-[#ff6002] shadow-sm aspect-[16/10]">
+            <div className="lg:col-start-1 lg:row-start-1 relative rounded-xl overflow-hidden bg-[#bd4800] shadow-sm aspect-[16/10]">
               <figure className="w-full h-full overflow-hidden wc-cutter-bottom">
                 <img
                   src="/images/news-3.jpg"
@@ -47,7 +45,7 @@ export default function VisitBandungRoasteryPage() {
 
               <div className="flex flex-col gap-4 text-[14.5px] sm:text-[15px] text-[#2a332d]">
                 <div className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-[#ff6002] shrink-0 mt-0.5" />
+                  <MapPin className="w-5 h-5 text-[#bd4800] shrink-0 mt-0.5" />
                   <div>
                     <p className="font-bold text-[#1e3122]">{brand.storeAddress}</p>
                     <p className="text-[13px] sm:text-sm text-[#5b6961] mt-0.5">
@@ -60,7 +58,7 @@ export default function VisitBandungRoasteryPage() {
                   <Clock className="w-5 h-5 text-[#3f6b47] shrink-0 mt-0.5" />
                   <div>
                     <p className="font-bold text-[#1e3122]">{brand.storeHours}</p>
-                    <p className="text-[13px] sm:text-sm font-semibold text-[#ff6002]">
+                    <p className="text-[13px] sm:text-sm font-semibold text-[#bd4800]">
                       {brand.storeClosedDay}
                     </p>
                   </div>
@@ -85,7 +83,7 @@ export default function VisitBandungRoasteryPage() {
             {/* 3. Experience Highlights (Below Address on Mobile; Left-Bottom under Photo on Desktop) */}
             <div className="lg:col-start-1 lg:row-start-2 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
               <div className="p-4 sm:p-5 rounded-lg bg-[#f7f4ee] border border-[#e8e1d5] flex sm:flex-col items-start gap-3 sm:gap-0">
-                <Flame className="w-5 h-5 sm:w-6 sm:h-6 text-[#ff6002] shrink-0 mt-0.5 sm:mt-0" />
+                <Flame className="w-5 h-5 sm:w-6 sm:h-6 text-[#bd4800] shrink-0 mt-0.5 sm:mt-0" />
                 <div>
                   <h3 className="sm:mt-3 text-[14px] sm:text-[15px] font-bold uppercase text-[#1e3122]">
                     ON-SITE ROASTING

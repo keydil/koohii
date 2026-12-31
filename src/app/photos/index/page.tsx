@@ -115,7 +115,7 @@ export default function PhotoGalleriesPage() {
             kebutuhan liputan atau kolaborasi, hubungi{" "}
             <a
               href={`mailto:${brand.email}`}
-              className="text-[#3f6b47] underline hover:text-[#ff6002]"
+              className="text-[#3f6b47] underline hover:text-[#bd4800]"
             >
               {brand.email}
             </a>

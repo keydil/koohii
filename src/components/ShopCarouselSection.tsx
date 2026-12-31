@@ -76,14 +76,14 @@ export function ShopCarouselSection() {
                 key={product.id}
                 className="group shrink-0 snap-start w-[285px] sm:w-[310px] lg:w-[330px] bg-white text-[#0a1f16] rounded-lg overflow-hidden shadow-[0_8px_28px_rgba(10,31,22,0.2)] hover:-translate-y-1 transition-transform duration-200 flex flex-col"
               >
-                <div className="relative aspect-[4/3] bg-[#0e291e] overflow-hidden">
+                <div className="relative aspect-[4/3] bg-[#2c4330] overflow-hidden">
                   <img
                     src={product.image}
                     alt={product.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   {product.badge && (
-                    <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#ff6002] text-white text-[10px] font-bold uppercase tracking-wider rounded-xs">
+                    <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#bd4800] text-white text-[10px] font-bold uppercase tracking-wider rounded-xs">
                       {product.badge}
                     </span>
                   )}
@@ -106,7 +106,7 @@ export function ShopCarouselSection() {
                   </div>
 
                   <div className="pt-4 border-t border-[#e8e1d5] flex items-center justify-between gap-3">
-                    <span className="text-[20px] font-bold text-[#ff6002]">
+                    <span className="text-[20px] font-bold text-[#bd4800]">
                       {formatRupiah(product.price)}
                     </span>
                     <button
@@ -120,7 +120,7 @@ export function ShopCarouselSection() {
                           variant: product.weightOrSize.split("·")[0].trim(),
                         })
                       }
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-[#0e291e] hover:bg-[#ff6002] text-white text-[12px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-[#2c4330] hover:bg-[#bd4800] text-white text-[12px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" strokeWidth={2.8} />
                       <span>ADD TO BAG</span>

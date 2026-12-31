@@ -878,7 +878,7 @@ export const DISCIPLINE_HUBS: Record<string, DisciplineHubConfig> = {
     rules: [
       "Standard recipe: 19g finely ground specialty beans yielding 38g–42g rich espresso in 27–31 seconds at 93°C.",
       "Every morning starts with refractometer calibration to hit 20.5%–21.5% balanced extraction.",
-      "Served solo in warm #ff6002 Mashiko stoneware cups or paired with silky microfoamed milk and botanical oat cream.",
+      "Served solo in warm #bd4800 Mashiko stoneware cups or paired with silky microfoamed milk and botanical oat cream.",
       "Weekly rotating single-origin guest espressos from Ethiopia, Gayo Aceh, Colombia, and Kenya.",
     ],
   },
@@ -972,7 +972,7 @@ export const EDITORIAL_PAGES: Record<string, EditorialPageConfig> = {
   },
   "sport-equipment": {
     bannerTitle: "BREW GEAR & CERAMICS",
-    subtitle: "DRIPPERS, CHASEN WHISKS, KETTLES & #FF6002 STONEWARE",
+    subtitle: "DRIPPERS, CHASEN WHISKS, KETTLES & #bd4800 STONEWARE",
     accent: "boulder",
     intro:
       "Great ingredients deserve thoughtful tools. Koohii curates precision Japanese pour-over glassware, hand-carved bamboo tea whisks, and bespoke Mashiko ceramics built for daily home ritual.",
@@ -985,7 +985,7 @@ export const EDITORIAL_PAGES: Record<string, EditorialPageConfig> = {
         bullets: [
           "Hario V60 & Kalita Wave 185 Ceramic Drippers",
           "80-Prong Takayama Bamboo Chasen & Stoneware Matcha Chawan",
-          "Koohii Signature #ff6002 Persimmon Tasting Cups (180ml & 240ml)",
+          "Koohii Signature #bd4800 Persimmon Tasting Cups (180ml & 240ml)",
         ],
       },
     ],
@@ -1066,7 +1066,7 @@ export const EDITORIAL_PAGES: Record<string, EditorialPageConfig> = {
 
 export const HISTORY_TIMELINE = [
   { year: "2026", text: "Koohii launches the Autumn Reserve series pairing first-harvest Uji Matcha with Aceh Gayo Honey Arabica across Tokyo and Jakarta." },
-  { year: "2025", text: "Signature #ff6002 Mashiko ceramic line debuts alongside our new Kiyosumi-Shirakawa experimental slow bar." },
+  { year: "2025", text: "Signature #bd4800 Mashiko ceramic line debuts alongside our new Kiyosumi-Shirakawa experimental slow bar." },
   { year: "2024", text: "Opened Koohii Senopati Lab in Jakarta and hosted our first Asia Coffee & Tea Craft Summit." },
   { year: "2022", text: "Established direct-trade partnerships with organic tea estates in Uji, Kyoto and Shizuoka." },
   { year: "2020", text: "Launched our first 15kg small-batch roastery dedicated to clean Japanese kissaten-inspired light roasts." },

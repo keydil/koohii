@@ -43,7 +43,7 @@ export function EventsShowcaseSection() {
             >
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#2c4330]">
                 <img
-                  src="/images/news-3.jpg"
+                  src="/images/events/origin-brew.png"
                   alt="Coffee Origin Experience Javanica"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
@@ -52,7 +52,7 @@ export function EventsShowcaseSection() {
                   <span className="px-3 py-1 rounded-full bg-[#2c4330]/90 text-[#ebe0be] text-[11px] font-bold uppercase tracking-[0.06em]">
                     OPEN (10 Person)
                   </span>
-                  <span className="px-3 py-1 rounded-full bg-[#ff6002] text-white text-[11px] font-bold uppercase tracking-[0.06em]">
+                  <span className="px-3 py-1 rounded-full bg-[#bd4800] text-white text-[11px] font-bold uppercase tracking-[0.06em]">
                     PRIVATE (Max 3 Person)
                   </span>
                 </div>
@@ -64,7 +64,7 @@ export function EventsShowcaseSection() {
                     <Mountain className="w-4 h-4" />
                     <span>WEST JAVA HIGHLANDS</span>
                   </span>
-                  <h3 className="mt-1.5 text-[22px] sm:text-[25px] font-bold text-[#1e3122] group-hover:text-[#ff6002] transition-colors">
+                  <h3 className="mt-1.5 text-[22px] sm:text-[25px] font-bold text-[#1e3122] group-hover:text-[#bd4800] transition-colors">
                     Coffee Origin Experience
                   </h3>
                   <p className="mt-2 text-[14px] sm:text-[14.5px] leading-relaxed text-[#55635a]">
@@ -86,7 +86,7 @@ export function EventsShowcaseSection() {
                     </span>
                   </div>
 
-                  <span className="inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.06em] text-[#ff6002]">
+                  <span className="inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.06em] text-[#bd4800]">
                     <span>{pick("Pilih & Apply", "Explore & Apply")}</span>
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                   </span>
@@ -103,7 +103,7 @@ export function EventsShowcaseSection() {
             >
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#2c4330]">
                 <img
-                  src="/images/video-4.jpg"
+                  src="/images/events/post-harvest-sorting.png"
                   alt="Post Harvest Processing Class Javanica"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
@@ -112,7 +112,7 @@ export function EventsShowcaseSection() {
                   <span className="px-3 py-1 rounded-full bg-[#2c4330]/90 text-[#ebe0be] text-[11px] font-bold uppercase tracking-[0.06em]">
                     OPEN CLASS · BASIC
                   </span>
-                  <span className="px-3 py-1 rounded-full bg-[#ff6002] text-white text-[11px] font-bold uppercase tracking-[0.06em]">
+                  <span className="px-3 py-1 rounded-full bg-[#bd4800] text-white text-[11px] font-bold uppercase tracking-[0.06em]">
                     INTERMEDIATE
                   </span>
                 </div>
@@ -124,7 +124,7 @@ export function EventsShowcaseSection() {
                     <GraduationCap className="w-4 h-4" />
                     <span>OPEN CLASS · JADWAL JAVANICA</span>
                   </span>
-                  <h3 className="mt-1.5 text-[22px] sm:text-[25px] font-bold text-[#1e3122] group-hover:text-[#ff6002] transition-colors">
+                  <h3 className="mt-1.5 text-[22px] sm:text-[25px] font-bold text-[#1e3122] group-hover:text-[#bd4800] transition-colors">
                     Post Harvest Processing (Open)
                   </h3>
                   <p className="mt-2 text-[14px] sm:text-[14.5px] leading-relaxed text-[#55635a]">
@@ -156,7 +156,7 @@ export function EventsShowcaseSection() {
                     </span>
                   </div>
 
-                  <span className="inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.06em] text-[#ff6002]">
+                  <span className="inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.06em] text-[#bd4800]">
                     <span>{pick("Pilih Level & Apply", "Choose Level & Apply")}</span>
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                   </span>

@@ -129,7 +129,7 @@ export function BeansCatalogSection({
                 setCategory("ALL");
                 setQuery("");
               }}
-              className="mt-3 text-[13px] font-bold text-[#ff6002] hover:underline cursor-pointer"
+              className="mt-3 text-[13px] font-bold text-[#bd4800] hover:underline cursor-pointer"
             >
               {pick("Tampilkan semua kopi", "Show all beans")}
             </button>
@@ -182,11 +182,11 @@ export function BeansCatalogSection({
                     {/* Card Details */}
                     <div className="px-1 sm:px-1.5 pt-2.5 sm:pt-3 pb-1 flex flex-col flex-1 justify-between gap-2.5 min-w-0">
                       <div className="min-w-0">
-                        {/* Compact Pill Badges */}
-                        <div className="flex flex-wrap items-center gap-1.5">
+                        {/* Compact Single-Row Pill Badges */}
+                        <div className="flex items-center gap-1 sm:gap-1.5 whitespace-nowrap overflow-hidden">
                           <span
                             className={[
-                              "px-2 py-0.5 rounded-full text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.05em]",
+                              "px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.04em] shrink-0",
                               bean.category === "HOUSE BLEND"
                                 ? "bg-[#2c4330] text-[#ebe0be]"
                                 : bean.category === "SINGLE ORIGIN"
@@ -197,19 +197,19 @@ export function BeansCatalogSection({
                             {bean.category === "HOUSE BLEND"
                               ? "Blend"
                               : bean.category === "SINGLE ORIGIN"
-                              ? "Single Origin"
-                              : "Green Bean"}
+                              ? "Origin"
+                              : "Green"}
                           </span>
 
                           {bean.badge && (
-                            <span className="px-2 py-0.5 rounded-full bg-[#fff0e6] text-[#ff6002] text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.05em]">
+                            <span className="px-1.5 sm:px-2 py-0.5 rounded-full bg-[#fff0e6] text-[#bd4800] text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.04em] truncate">
                               {bean.badge}
                             </span>
                           )}
                         </div>
 
                         {/* Product Name */}
-                        <h3 className="mt-2 text-[15px] sm:text-[17px] font-bold text-[#1e3122] leading-[1.25] group-hover:text-[#ff6002] transition-colors line-clamp-2">
+                        <h3 className="mt-2 text-[15px] sm:text-[17px] font-bold text-[#1e3122] leading-[1.25] group-hover:text-[#bd4800] transition-colors line-clamp-2">
                           {bean.name}
                         </h3>
 
@@ -236,7 +236,7 @@ export function BeansCatalogSection({
 
                         <div className="mt-2.5 pt-2 border-t border-[#efeae0] flex items-center justify-between gap-2 text-[11px] text-[#6d7871]">
                           <span className="truncate">{bean.roastLevel}</span>
-                          <span className="font-semibold text-[#2c4330] group-hover:text-[#ff6002] transition-colors shrink-0">
+                          <span className="font-semibold text-[#2c4330] group-hover:text-[#bd4800] transition-colors shrink-0">
                             {pick("Detail →", "Details →")}
                           </span>
                         </div>

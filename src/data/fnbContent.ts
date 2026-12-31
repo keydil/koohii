@@ -289,7 +289,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "ESPRESSO & COFFEE",
     price: 36000,
     description:
-      "Classic balanced flat white / latte with glossy microfoam poured into our signature #ff6002 stoneware cup.",
+      "Classic balanced flat white / latte with glossy microfoam poured into our signature #bd4800 stoneware cup.",
     tastingNotes: ["Milk Chocolate", "Toasted Almond", "Creamy"],
     serve: ["HOT", "ICED"],
     image: "/images/video-1.jpg",
@@ -437,7 +437,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
   },
   {
     id: "sp-5",
-    name: "Koohii #ff6002 Stoneware Cup",
+    name: "Koohii #bd4800 Stoneware Cup",
     category: "CERAMICS & GEAR",
     weightOrSize: "210ml · Hand-Thrown Ceramic",
     price: 185000,
@@ -613,7 +613,7 @@ export const CATERING_PACKAGES: CateringPackage[] = [
     duration: "3 Hours Service",
     idealFor: "Brand Activations, Office Meetings & Media Previews",
     includes: [
-      "Portable #ff6002 & Tea-Green Minimalist Coffee Cart",
+      "Portable #bd4800 & Tea-Green Minimalist Coffee Cart",
       "2 Certified Koohii Baristas + Commercial Espresso Machine",
       "Choice of 4 Signature Coffee & Uji Matcha Drinks",
       "Custom Co-Branded Cup Sleeves Available",

@@ -70,7 +70,7 @@ export function BarMenuShowcaseSection() {
                   >
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-                        <h3 className="text-[16px] lg:text-[19px] font-bold text-[#1e3122] group-hover:text-[#ff6002] transition-colors">
+                        <h3 className="text-[16px] lg:text-[19px] font-bold text-[#1e3122] group-hover:text-[#bd4800] transition-colors">
                           {drink.name}
                         </h3>
                         <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.1em] text-[#7a827d]">
@@ -96,7 +96,7 @@ export function BarMenuShowcaseSection() {
               </span>
                 <Link
                   href="/menu"
-                  className="group/all inline-flex items-center gap-1.5 text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.09em] text-[#2c4330] hover:text-[#ff6002] transition-colors shrink-0"
+                  className="group/all inline-flex items-center gap-1.5 text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.09em] text-[#2c4330] hover:text-[#bd4800] transition-colors shrink-0"
                 >
                   <span>
                     {pick(

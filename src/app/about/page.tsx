@@ -55,7 +55,7 @@ export default function AboutJavanicaPage() {
         <div className="wc-container max-w-[1240px]">
           <div className="grid grid-cols-1 lg:grid-cols-[1.02fr_0.98fr] gap-10 xl:gap-16 items-center">
             <ScrollReveal>
-              <div className="relative rounded-xl overflow-hidden bg-[#ff6002] aspect-[16/11] shadow-sm group">
+              <div className="relative rounded-xl overflow-hidden bg-[#bd4800] aspect-[16/11] shadow-sm group">
                 <figure className="absolute inset-0 w-full h-full overflow-hidden wc-cutter-bottom">
                   <img
                     src="/images/news-3.jpg"
@@ -103,7 +103,7 @@ export default function AboutJavanicaPage() {
                 </SkewedButton>
                 <Link
                   href="/outlets"
-                  className="group inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.09em] text-[#2c4330] hover:text-[#ff6002] transition-colors"
+                  className="group inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.09em] text-[#2c4330] hover:text-[#bd4800] transition-colors"
                 >
                   <span>{pick("KUNJUNGI JL. BKR 155", "VISIT JL. BKR 155")}</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -130,7 +130,7 @@ export default function AboutJavanicaPage() {
                       <span className="w-10 h-10 rounded-lg bg-[#2c4330] text-[#ebe0be] flex items-center justify-center">
                         <Icon className="w-5 h-5" />
                       </span>
-                      <span className="text-[13px] font-bold tracking-[0.14em] text-[#ff6002]">
+                      <span className="text-[13px] font-bold tracking-[0.14em] text-[#bd4800]">
                         {item.num}
                       </span>
                     </div>

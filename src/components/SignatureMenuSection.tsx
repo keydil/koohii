@@ -7,7 +7,7 @@ import { SkewedButton } from "./SkewedButton";
 import { useCart } from "./CartContext";
 
 const ACCENT_BG: Record<AccentKey, string> = {
-  orange: "bg-[#ff6002]",
+  orange: "bg-[#bd4800]",
   tea: "bg-[#2d7a4f]",
   hojicha: "bg-[#b5621e]",
   forest: "bg-[#1a5c45]",
@@ -62,7 +62,7 @@ export function SignatureMenuSection() {
                 className={[
                   "px-4 py-2 rounded text-[13px] font-bold uppercase tracking-[0.06em] whitespace-nowrap transition-colors cursor-pointer",
                   active
-                    ? "bg-[#0e291e] text-white"
+                    ? "bg-[#2c4330] text-white"
                     : "bg-[#f7f4ee] text-[#35463d] hover:bg-[#e8dec8]",
                 ].join(" ")}
               >
@@ -93,7 +93,7 @@ export function SignatureMenuSection() {
                   <span
                     className={[
                       "absolute top-3 left-3 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-white rounded-xs shadow",
-                      item.badge === "BEST SELLER" ? "bg-[#ff6002]" : "bg-[#0e291e]",
+                      item.badge === "BEST SELLER" ? "bg-[#bd4800]" : "bg-[#2c4330]",
                     ].join(" ")}
                   >
                     {item.badge}
@@ -123,7 +123,7 @@ export function SignatureMenuSection() {
                       {item.jpName}
                     </span>
                   </div>
-                  <h3 className="mt-1 text-[19px] font-bold text-[#0a1f16] leading-snug group-hover:text-[#ff6002] transition-colors">
+                  <h3 className="mt-1 text-[19px] font-bold text-[#0a1f16] leading-snug group-hover:text-[#bd4800] transition-colors">
                     {item.name}
                   </h3>
                   <p className="mt-1.5 text-[13px] leading-relaxed text-[#4c524e] line-clamp-2">
@@ -159,7 +159,7 @@ export function SignatureMenuSection() {
                         variant: item.serve.includes("ICED") ? "ICED" : "HOT",
                       })
                     }
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-[#0e291e] hover:bg-[#ff6002] text-white text-[12px] font-bold uppercase tracking-[0.06em] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-[#2c4330] hover:bg-[#bd4800] text-white text-[12px] font-bold uppercase tracking-[0.06em] transition-colors cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" strokeWidth={2.8} />
                     <span>ADD</span>

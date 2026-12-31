@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  /* JAVANICA COFFEE & ROASTERY — Rimba Botanical Forest Green + #ff6002 Persimmon Roast + Oat Cream */
+  /* JAVANICA COFFEE & ROASTERY — Rimba Botanical Forest Green + #bd4800 Persimmon Roast + Oat Cream */
   --color-white: #ffffff;
   --color-black: #171513;
   --color-tea-dark: #1e3122;
@@ -11,8 +11,8 @@
   --color-tea-matcha: #55845d;
   --color-tea-mint: #86a38a;
 
-  /* Signature Roast Orange (#ff6002) & Oat Cream (#ebe0be) */
-  --color-koohii-orange: #ff6002;
+  /* Signature Roast Orange (#bd4800) & Oat Cream (#ebe0be) */
+  --color-koohii-orange: #bd4800;
   --color-koohii-orange-light: #ff7f33;
   --color-koohii-amber: #ffb347;
   --color-hojicha: #b5621e;
@@ -107,6 +107,15 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Editorial Serif & Technical Mono (from Stitch Event spec) */
+.font-editorial {
+  font-family: "Gelasio", Georgia, serif;
+}
+
+.font-mono {
+  font-family: "Red Hat Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 /* Slanted -45deg mini accent bar */

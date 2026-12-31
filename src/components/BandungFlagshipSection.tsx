@@ -17,7 +17,7 @@ export function BandungFlagshipSection() {
         <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 xl:gap-16 items-center">
           {/* Left: Clean Architectural Roastery Photo */}
           <ScrollReveal>
-            <div className="relative aspect-[16/10] overflow-hidden bg-[#ff6002] group">
+            <div className="relative aspect-[16/10] overflow-hidden bg-[#bd4800] group">
               <figure className="absolute inset-0 w-full h-full overflow-hidden wc-cutter-bottom">
                 <img
                   src="/images/news-3.jpg"
@@ -71,7 +71,7 @@ export function BandungFlagshipSection() {
                 </dt>
                 <dd className="text-[#1e3122] font-medium">
                   {pick("Senin – Sabtu, 09.00 – 18.00 WIB", "Monday – Saturday, 09:00 – 18:00 WIB")}{" "}
-                  <span className="text-[#ff6002] font-semibold">
+                  <span className="text-[#bd4800] font-semibold">
                     · {pick("Minggu Tutup", "Closed Sunday")}
                   </span>
                 </dd>

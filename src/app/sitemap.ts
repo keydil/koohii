@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/events",
     "/events/coffee-origin-experience",
     "/events/post-harvest-processing",
+    "/events/custom-group-charter",
     "/photos/index",
     "/videos/index",
     "/keranjang",

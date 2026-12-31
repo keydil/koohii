@@ -66,7 +66,7 @@ export function NavigationProgressBar() {
       className="fixed top-0 left-0 right-0 z-[100] h-[3px] pointer-events-none bg-transparent"
     >
       <div
-        className="h-full bg-[#ff6002] shadow-[0_0_10px_rgba(255,96,2,0.85)] transition-[width,opacity] duration-200 ease-out"
+        className="h-full bg-[#bd4800] shadow-[0_0_10px_rgba(255,96,2,0.85)] transition-[width,opacity] duration-200 ease-out"
         style={{ width: `${progress}%`, opacity: progress === 100 ? 0 : 1 }}
       />
     </div>

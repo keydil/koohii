@@ -45,7 +45,7 @@ export default function RoasteryFlagshipPage() {
                 </h3>
                 <p>
                   Designed with warm Japanese timber, dark tea-leaf plaster walls, and signature{" "}
-                  <span className="font-bold text-[#ff6002]">#ff6002</span> Mashiko ceramic vessels,
+                  <span className="font-bold text-[#bd4800]">#bd4800</span> Mashiko ceramic vessels,
                   our slow bar lets guests sit directly across from the brewer and watch every gram
                   and degree of extraction.
                 </p>
@@ -67,8 +67,8 @@ export default function RoasteryFlagshipPage() {
             </div>
 
             <aside className="bg-[#f7f4ee] rounded-lg border border-[#e8e1d5] p-8 flex flex-col items-center text-center">
-              <div className="w-40 h-40 rounded-full bg-[#0e291e] text-white flex flex-col items-center justify-center shadow-lg border-4 border-[#ff6002]">
-                <span className="text-[32px] font-extrabold tracking-tight leading-none text-[#ff6002]">
+              <div className="w-40 h-40 rounded-full bg-[#2c4330] text-white flex flex-col items-center justify-center shadow-lg border-4 border-[#bd4800]">
+                <span className="text-[32px] font-extrabold tracking-tight leading-none text-[#bd4800]">
                   KOOHII
                 </span>
                 <span className="mt-1 text-[10px] font-bold uppercase tracking-[0.22em] text-[#7ad09d]">
@@ -90,7 +90,7 @@ export default function RoasteryFlagshipPage() {
       </section>
 
       <section className="wc-container max-w-[1260px] mb-12">
-        <figure className="relative rounded-lg overflow-hidden aspect-[16/7] bg-[#0e291e]">
+        <figure className="relative rounded-lg overflow-hidden aspect-[16/7] bg-[#2c4330]">
           <img
             src="/images/hero.jpg"
             alt="Koohii Flagship Coffee & Matcha Counter"
@@ -106,7 +106,7 @@ export default function RoasteryFlagshipPage() {
         <div className="wc-container max-w-[1260px]">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#ff6002]">
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#bd4800]">
                 HEAD ROASTER NOTE
               </span>
               <h2 className="mt-2 text-[26px] lg:text-[32px] font-bold uppercase text-[#0a1f16] leading-tight">
@@ -118,7 +118,7 @@ export default function RoasteryFlagshipPage() {
               </p>
             </div>
 
-            <blockquote className="bg-white rounded-lg p-7 lg:p-8 border-l-4 border-[#ff6002] shadow-sm">
+            <blockquote className="bg-white rounded-lg p-7 lg:p-8 border-l-4 border-[#bd4800] shadow-sm">
               <p className="text-[20px] lg:text-[23px] font-semibold italic leading-[150%] text-[#0a1f16]">
                 &ldquo;When a morning espresso carries the brightness of ripe persimmon and ends as
                 calmly as a bowl of Uji sencha, you know the roast did its job.&rdquo;

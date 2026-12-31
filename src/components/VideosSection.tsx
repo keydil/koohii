@@ -109,7 +109,7 @@ export function VideosSection() {
                     aria-hidden="true"
                   />
 
-                  <span className="absolute top-4 left-4 px-2.5 py-1 bg-[#0e291e]/85 text-[#e8dec8] text-[12px] font-semibold tracking-wider rounded">
+                  <span className="absolute top-4 left-4 px-2.5 py-1 bg-[#2c4330]/85 text-[#e8dec8] text-[12px] font-semibold tracking-wider rounded">
                     {video.duration}
                   </span>
 
@@ -122,8 +122,8 @@ export function VideosSection() {
                     </time>
                   </div>
 
-                  {/* Circular Play Icon hovering to #ff6002 */}
-                  <span className="absolute bottom-6 right-5 w-12 h-12 rounded-full border-2 border-white flex items-center justify-center text-white bg-black/25 group-hover:bg-[#ff6002] group-hover:border-[#ff6002] group-hover:text-white group-hover:scale-110 transition-all duration-300">
+                  {/* Circular Play Icon hovering to #bd4800 */}
+                  <span className="absolute bottom-6 right-5 w-12 h-12 rounded-full border-2 border-white flex items-center justify-center text-white bg-black/25 group-hover:bg-[#bd4800] group-hover:border-[#bd4800] group-hover:text-white group-hover:scale-110 transition-all duration-300">
                     <Play className="w-5 h-5 fill-current ml-0.5" />
                   </span>
                 </Link>

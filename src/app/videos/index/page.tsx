@@ -44,7 +44,7 @@ export default function VideosArchivePage() {
                   href={`/videos/${featured.slug}`}
                   className="w-full text-left flex flex-col"
                 >
-                  <div className="relative w-full aspect-video overflow-hidden shrink-0 bg-[#ff6002]">
+                  <div className="relative w-full aspect-video overflow-hidden shrink-0 bg-[#bd4800]">
                     <figure className="absolute inset-0 w-full h-full overflow-hidden wc-cutter-bottom">
                       <img
                         src={featured.image}
@@ -52,13 +52,13 @@ export default function VideosArchivePage() {
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     </figure>
-                    <span className="absolute bottom-3 left-3 lg:bottom-5 lg:left-4 z-10 w-8 h-8 lg:w-12 lg:h-12 rounded-full bg-black/25 border-2 border-white text-white flex items-center justify-center group-hover:bg-[#ff6002] group-hover:border-[#ff6002] transition-colors">
+                    <span className="absolute bottom-3 left-3 lg:bottom-5 lg:left-4 z-10 w-8 h-8 lg:w-12 lg:h-12 rounded-full bg-black/25 border-2 border-white text-white flex items-center justify-center group-hover:bg-[#bd4800] group-hover:border-[#bd4800] transition-colors">
                       <Play className="w-3.5 h-3.5 lg:w-5 lg:h-5 fill-current ml-0.5" />
                     </span>
                   </div>
 
                   <div className="mt-3.5 lg:mt-5 flex flex-col gap-2.5 lg:gap-3.5">
-                    <h2 className="text-[18px] sm:text-[22px] lg:text-[28px] font-semibold leading-[128%] text-[#171513] group-hover:text-[#ff6002] transition-colors">
+                    <h2 className="text-[18px] sm:text-[22px] lg:text-[28px] font-semibold leading-[128%] text-[#171513] group-hover:text-[#bd4800] transition-colors">
                       {featured.title}
                     </h2>
                     <p className="hidden lg:block text-[18px] xl:text-[20px] leading-[145%] text-[#4c524e] font-medium">
@@ -68,7 +68,7 @@ export default function VideosArchivePage() {
                       <time className="text-[12px] lg:text-[15px] font-bold uppercase tracking-[0.1em] text-[#555e58]">
                         {featured.date}
                       </time>
-                      <span className="wc-slant-bar bg-[#ff6002]" aria-hidden="true" />
+                      <span className="wc-slant-bar bg-[#bd4800]" aria-hidden="true" />
                     </div>
                   </div>
                 </Link>
@@ -82,7 +82,7 @@ export default function VideosArchivePage() {
                   href={`/videos/${vid.slug}`}
                   className="w-full text-left flex flex-col"
                 >
-                  <div className="relative w-full aspect-video overflow-hidden shrink-0 bg-[#ff6002]">
+                  <div className="relative w-full aspect-video overflow-hidden shrink-0 bg-[#bd4800]">
                     <figure className="absolute inset-0 w-full h-full overflow-hidden wc-cutter-bottom">
                       <img
                         src={vid.image}
@@ -90,20 +90,20 @@ export default function VideosArchivePage() {
                         className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                       />
                     </figure>
-                    <span className="absolute bottom-3 left-3 lg:bottom-4 lg:left-3.5 z-10 w-7 h-7 lg:w-10 lg:h-10 rounded-full bg-black/25 border-[1.75px] border-white text-white flex items-center justify-center group-hover:bg-[#ff6002] group-hover:border-[#ff6002] transition-colors">
+                    <span className="absolute bottom-3 left-3 lg:bottom-4 lg:left-3.5 z-10 w-7 h-7 lg:w-10 lg:h-10 rounded-full bg-black/25 border-[1.75px] border-white text-white flex items-center justify-center group-hover:bg-[#bd4800] group-hover:border-[#bd4800] transition-colors">
                       <Play className="w-3 h-3 lg:w-4 lg:h-4 fill-current ml-0.5" />
                     </span>
                   </div>
 
                   <div className="mt-3 lg:mt-3.5 flex flex-col gap-2">
-                    <h3 className="text-[16px] lg:text-[20px] font-semibold leading-[130%] text-[#171513] group-hover:text-[#ff6002] transition-colors line-clamp-3">
+                    <h3 className="text-[16px] lg:text-[20px] font-semibold leading-[130%] text-[#171513] group-hover:text-[#bd4800] transition-colors line-clamp-3">
                       {vid.title}
                     </h3>
                     <div className="pt-0.5 flex flex-col gap-2.5">
                       <time className="text-[12px] lg:text-[14px] font-bold uppercase tracking-[0.1em] text-[#555e58]">
                         {vid.date}
                       </time>
-                      <span className="wc-slant-bar bg-[#ff6002]" aria-hidden="true" />
+                      <span className="wc-slant-bar bg-[#bd4800]" aria-hidden="true" />
                     </div>
                   </div>
                 </Link>

@@ -11,7 +11,7 @@ export default function AboutKoohiiPage() {
         "Small-batch coffee roasted weekly for luminous sweetness and clean acidity.",
         "First-harvest Uji ceremonial matcha, Shizuoka sencha, and charcoal-roasted hojicha.",
         "Direct-trade farm partnerships across Japan, Aceh Gayo, Kintamani, and East Africa.",
-        "Signature #ff6002 Mashiko stoneware crafted exclusively for Koohii bars.",
+        "Signature #bd4800 Mashiko stoneware crafted exclusively for Koohii bars.",
       ]}
       documents={[
         { label: "Koohii 2026 Seasonal Menu & Tasting Notes", meta: "PDF · 2.4 MB" },

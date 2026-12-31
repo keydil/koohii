@@ -67,7 +67,7 @@ export default function SearchPage() {
 
       <section className="py-12 lg:py-16">
         <div className="wc-container max-w-[1040px]">
-          <div className="relative flex items-center border-2 border-[#2c4330] rounded-xl px-4 py-3 bg-white shadow-sm focus-within:border-[#ff6002]">
+          <div className="relative flex items-center border-2 border-[#2c4330] rounded-xl px-4 py-3 bg-white shadow-sm focus-within:border-[#bd4800]">
             <Search className="w-5 h-5 text-[#2c4330] shrink-0 mr-3" />
             <input
               type="text"
@@ -115,7 +115,7 @@ export default function SearchPage() {
                 <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#3f6b47]">
                   {item.type}
                 </span>
-                <h2 className="text-[18px] lg:text-[20px] font-bold text-[#1e3122] group-hover:text-[#ff6002] transition-colors mt-0.5">
+                <h2 className="text-[18px] lg:text-[20px] font-bold text-[#1e3122] group-hover:text-[#bd4800] transition-colors mt-0.5">
                   {item.title}
                 </h2>
                 <p className="text-[13px] text-[#5b6961] mt-1">{item.meta}</p>

@@ -51,7 +51,7 @@ export default function BarMenuPage() {
                   >
                     {cat === "ALL" ? "SEMUA" : cat}
                     {active && (
-                      <span className="absolute left-0 right-0 bottom-0 h-[3px] bg-[#ff6002]" />
+                      <span className="absolute left-0 right-0 bottom-0 h-[3px] bg-[#bd4800]" />
                     )}
                   </button>
                 );
@@ -72,7 +72,7 @@ export default function BarMenuPage() {
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                    <h2 className="text-[20px] font-bold text-[#1e3122] group-hover:text-[#ff6002] transition-colors">
+                    <h2 className="text-[20px] font-bold text-[#1e3122] group-hover:text-[#bd4800] transition-colors">
                       {item.name}
                     </h2>
                     <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#7a827d]">
@@ -102,7 +102,7 @@ export default function BarMenuPage() {
             </p>
             <Link
               href="/shop"
-              className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.1em] text-[#ff6002] hover:text-[#2c4330]"
+              className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.1em] text-[#bd4800] hover:text-[#2c4330]"
             >
               <span>KE KATALOG BIJI KOPI</span>
               <ArrowRight className="w-4 h-4" />

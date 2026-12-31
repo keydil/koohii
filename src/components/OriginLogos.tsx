@@ -18,7 +18,7 @@ function OriginLogoLockup({ name, subtitle, href = "/shop?category=SINGLE+ORIGIN
         {emblem}
       </span>
       <span className="flex flex-col leading-none text-left min-w-0">
-        <span className="text-[11.5px] sm:text-[14px] lg:text-[15px] font-extrabold uppercase tracking-[0.06em] sm:tracking-[0.11em] text-[#2c4330] group-hover:text-[#ff6002] transition-colors truncate">
+        <span className="text-[11.5px] sm:text-[14px] lg:text-[15px] font-extrabold uppercase tracking-[0.06em] sm:tracking-[0.11em] text-[#2c4330] group-hover:text-[#bd4800] transition-colors truncate">
           {name}
         </span>
         <span className="text-[7.5px] sm:text-[9px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.18em] text-[#6a756e] mt-1 truncate">
@@ -38,7 +38,7 @@ export function ManglayangLogo() {
       emblem={
         <svg viewBox="0 0 44 44" className="w-8 h-8 sm:w-10 sm:h-10" fill="none" aria-hidden="true">
           <circle cx="22" cy="22" r="20" stroke="#2c4330" strokeWidth="1.6" />
-          <circle cx="28" cy="14" r="4" fill="#ff6002" />
+          <circle cx="28" cy="14" r="4" fill="#bd4800" />
           <path
             d="M7 29L16.5 14.5L22.5 23.5L27 18L37 29H7Z"
             fill="#2c4330"
@@ -66,7 +66,7 @@ export function PapandayanLogo() {
           {/* Steam plume rising from crater */}
           <path
             d="M19 16C19 13.5 21 12.5 21 10.5M24.5 16C24.5 13.8 26.5 12.5 26.5 10"
-            stroke="#ff6002"
+            stroke="#bd4800"
             strokeWidth="1.9"
             strokeLinecap="round"
           />
@@ -81,7 +81,7 @@ export function PapandayanLogo() {
             strokeWidth="1.8"
             strokeLinejoin="round"
           />
-          <path d="M13 33C17 29.5 27 29.5 31 33" stroke="#ff6002" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M13 33C17 29.5 27 29.5 31 33" stroke="#bd4800" strokeWidth="1.6" strokeLinecap="round" />
         </svg>
       }
     />
@@ -114,8 +114,8 @@ export function CikajangLogo() {
             fill="#3f6b47"
           />
           {/* Ripe coffee cherries */}
-          <circle cx="22" cy="26.5" r="3.4" fill="#ff6002" />
-          <circle cx="29" cy="25.5" r="3.1" fill="#ff6002" />
+          <circle cx="22" cy="26.5" r="3.4" fill="#bd4800" />
+          <circle cx="29" cy="25.5" r="3.1" fill="#bd4800" />
           <circle cx="25.5" cy="31.5" r="2.8" fill="#2c4330" />
         </svg>
       }
@@ -147,7 +147,7 @@ export function GunungManikLogo() {
             strokeLinejoin="round"
           />
           {/* Center bean jewel */}
-          <ellipse cx="22" cy="27.5" rx="4.2" ry="5.5" fill="#ff6002" />
+          <ellipse cx="22" cy="27.5" rx="4.2" ry="5.5" fill="#bd4800" />
           <path
             d="M22 22.8C20.8 25.3 23.2 29.7 22 32.2"
             stroke="#ffffff"
@@ -182,12 +182,12 @@ export function SumedangLogo() {
           {/* Winding heritage Daendels path */}
           <path
             d="M20 36C20 31.5 26 30 24.5 26.5C23.2 23.5 19.5 22.8 21.5 19"
-            stroke="#ff6002"
+            stroke="#bd4800"
             strokeWidth="2.4"
             strokeLinecap="round"
           />
           {/* Sun / altitude star */}
-          <circle cx="22" cy="12.5" r="2.6" fill="#ff6002" />
+          <circle cx="22" cy="12.5" r="2.6" fill="#bd4800" />
         </svg>
       }
     />

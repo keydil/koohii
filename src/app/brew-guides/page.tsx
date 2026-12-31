@@ -101,7 +101,7 @@ export default function BrewGuidesPage() {
                 key={g.id}
                 className="bg-white rounded-lg p-4 border border-[#e8e1d5] shadow-xs"
               >
-                <p className="text-[14px] font-bold uppercase text-[#ff6002]">{g.shortLabel}</p>
+                <p className="text-[14px] font-bold uppercase text-[#bd4800]">{g.shortLabel}</p>
                 <p className="text-[12px] font-semibold text-[#1e3122] mt-0.5">{g.label}</p>
                 <p className="text-[12px] text-[#5b6961] mt-1.5 leading-snug">
                   {g.recommendedFor}
@@ -124,7 +124,7 @@ export default function BrewGuidesPage() {
                 className={[
                   "px-5 py-2.5 rounded text-[13px] font-bold uppercase tracking-[0.06em] transition-colors cursor-pointer",
                   activeId === g.id
-                    ? "bg-[#ff6002] text-white"
+                    ? "bg-[#bd4800] text-white"
                     : "bg-[#f7f4ee] text-[#2c4330] hover:bg-[#ebe0be]",
                 ].join(" ")}
               >
@@ -160,7 +160,7 @@ export default function BrewGuidesPage() {
                     <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#5b6961]">
                       {spec.k}
                     </p>
-                    <p className="mt-1 text-[15px] font-bold text-[#ff6002]">{spec.v}</p>
+                    <p className="mt-1 text-[15px] font-bold text-[#bd4800]">{spec.v}</p>
                   </div>
                 ))}
               </div>

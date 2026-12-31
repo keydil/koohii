@@ -114,7 +114,7 @@ export function PhotoAlbumDetailClient({ album }: { album: ArchivePhotoAlbum }) 
                     type="button"
                     onClick={() => setActiveIndex(globalIdx)}
                     aria-label={photo.caption}
-                    className={`relative block w-full h-full overflow-hidden bg-[#2c4330]/10 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6002] ${spanClass}`}
+                    className={`relative block w-full h-full overflow-hidden bg-[#2c4330]/10 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#bd4800] ${spanClass}`}
                   >
                     <img
                       src={photo.src}
@@ -143,7 +143,7 @@ export function PhotoAlbumDetailClient({ album }: { album: ArchivePhotoAlbum }) 
             )}{" "}
             <a
               href={`mailto:${brand.email}`}
-              className="text-[#3f6b47] underline hover:text-[#ff6002]"
+              className="text-[#3f6b47] underline hover:text-[#bd4800]"
             >
               {brand.email}
             </a>
