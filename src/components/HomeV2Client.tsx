@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Check, ChevronLeft, ChevronRight, Plus } from "lucide-react";
+import { ArrowRight, Check, ChevronLeft, ChevronRight, Plus } from "lucide-react";
 import {
   BeanProduct,
   formatRupiah,
@@ -113,6 +113,25 @@ export function HomeV2Client() {
   const [addedId, setAddedId] = useState<string | null>(null);
   // Featured coffee carousel scroll container ref
   const carouselRef = useRef<HTMLDivElement>(null);
+  // Events 5-card collage scroll-into-view fan-out trigger
+  const collageRef = useRef<HTMLDivElement>(null);
+  const [collageVisible, setCollageVisible] = useState(false);
+
+  useEffect(() => {
+    const el = collageRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setCollageVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const t = setInterval(() => {
@@ -218,9 +237,14 @@ export function HomeV2Client() {
                   <div className="mt-6">
                     <Link
                       href={slide.href}
-                      className="inline-flex items-center justify-center px-7 py-3 border border-white text-white hover:bg-white hover:text-[#171513] text-[12px] font-bold uppercase tracking-[0.16em] transition-colors"
+                      className="btn-slide-arrow btn-slide-arrow--inverse border-2 border-white bg-transparent text-white hover:bg-white hover:text-[#171513] text-[12px] font-bold uppercase tracking-[0.16em]"
                     >
-                      {pick(slide.ctaId, slide.ctaEn)}
+                      <span>{pick(slide.ctaId, slide.ctaEn)}</span>
+                      <ArrowRight
+                        className="btn-slide-arrow__icon w-[18px] h-[18px]"
+                        strokeWidth={2}
+                        aria-hidden="true"
+                      />
                     </Link>
                   </div>
                 </div>
@@ -371,13 +395,18 @@ export function HomeV2Client() {
           </button>
         </div>
 
-        {/* Centered Rimba Green -> Orange Hover VIEW ALL CTA */}
+        {/* Centered Rimba Green -> Orange Hover VIEW ALL CTA with Slide-In Arrow */}
         <div className="mt-10 sm:mt-12 text-center">
           <Link
             href="/shop"
-            className="inline-flex items-center justify-center px-8 py-3.5 bg-[#345039] hover:bg-[#bd4800] text-white text-[12px] font-bold uppercase tracking-[0.16em] transition-colors"
+            className="btn-slide-arrow bg-[#345039] hover:bg-[#bd4800] text-white text-[12px] font-bold uppercase tracking-[0.16em]"
           >
-            {pick("LIHAT SEMUA", "VIEW ALL")}
+            <span>{pick("LIHAT SEMUA", "VIEW ALL")}</span>
+            <ArrowRight
+              className="btn-slide-arrow__icon w-[18px] h-[18px]"
+              strokeWidth={2}
+              aria-hidden="true"
+            />
           </Link>
         </div>
       </section>
@@ -385,100 +414,100 @@ export function HomeV2Client() {
       {/* ===================================================================== */}
       {/* SECTION 3: COFFEE EVENTS COLLAGE CALLOUT ("VIEW EVENTS" — Exact Match) */}
       {/* ===================================================================== */}
-      <section className="max-w-[1160px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-24">
+      <section className="max-w-[1160px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-24 overflow-x-clip">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* LEFT: 5-Card Asymmetric Overlapping Collage (Matches User Screenshot 1:1) */}
-          <div className="lg:col-span-6 flex justify-center">
-            <Link
-              href="/events"
-              aria-label={pick("Jelajahi Javanica Coffee Events", "Explore Javanica Coffee Events")}
-              className="group relative block w-[290px] h-[250px] sm:w-[400px] sm:h-[340px] lg:w-[450px] lg:h-[375px] select-none"
+          {/* LEFT: 5-Card Fan-Out Collage (Non-clickable decorative showcase — exact match to reference!) */}
+          <div ref={collageRef} className="lg:col-span-6 flex justify-center">
+            <div
+              className={`events-callout-images select-none ${collageVisible ? "is-visible" : ""}`}
             >
-              {/* 1. Top-Left Card */}
-              <div className="absolute top-0 left-[4%] w-[40%] aspect-square overflow-hidden shadow-lg transition-transform duration-500 group-hover:-translate-x-1 group-hover:-translate-y-1">
-                <img
-                  src="/images/events/origin-brew.png"
-                  alt="Origin Open Trip"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-x-0 bottom-0 h-[58%] bg-[#2c4330]/88 px-2.5 py-2 flex flex-col justify-between text-center text-white">
-                  <span className="font-editorial text-[10px] sm:text-[13px] uppercase tracking-[0.06em] leading-tight mt-0.5">
-                    ORIGIN OPEN TRIP
-                  </span>
-                  <span className="border-t border-white/35 pt-1 text-[8px] sm:text-[10px] uppercase tracking-[0.14em] text-[#ebe0be]">
-                    MANGLAYANG
-                  </span>
+              <div className="events-callout-centered">
+                {/* Card 1: Center-Front Hero Card (z-2, anchors the stack) */}
+                <div className="events-callout-card events-callout-card--1 aspect-square">
+                  <img
+                    src="/images/events/origin-highland.png"
+                    alt="Coffee Origin Experience"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 h-[54%] bg-[#2c4330]/90 px-2.5 sm:px-5 py-2 sm:py-4 flex flex-col justify-between text-center text-white">
+                    <span className="font-editorial text-[11px] sm:text-[19px] uppercase tracking-[0.06em] leading-[1.2] mt-0.5">
+                      COFFEE ORIGIN EXPERIENCE
+                    </span>
+                    <span className="border-t border-white/35 pt-1 sm:pt-2 text-[7.5px] sm:text-[11.5px] font-semibold uppercase tracking-[0.15em] text-[#ebe0be]">
+                      OPEN &amp; PRIVATE
+                    </span>
+                  </div>
                 </div>
-              </div>
 
-              {/* 2. Bottom-Left Card */}
-              <div className="absolute bottom-0 left-[9%] w-[43%] aspect-square overflow-hidden shadow-lg transition-transform duration-500 group-hover:-translate-x-1 group-hover:translate-y-1">
-                <img
-                  src="/images/events/post-harvest-sorting.png"
-                  alt="Post Harvest Basic Class"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-x-0 bottom-0 h-[56%] bg-[#7a2f00]/86 px-2.5 py-2 flex flex-col justify-between text-center text-white">
-                  <span className="font-editorial text-[10px] sm:text-[13px] uppercase tracking-[0.06em] leading-tight mt-0.5">
-                    POST HARVEST CLASS
-                  </span>
-                  <span className="border-t border-white/35 pt-1 text-[8px] sm:text-[10px] uppercase tracking-[0.14em] text-white/90">
-                    BASIC LEVEL
-                  </span>
+                {/* Card 2: Top-Left (fans out to -128px, -40px on desktop / -64px, -30px on mobile) */}
+                <div className="events-callout-card events-callout-card--2 aspect-square">
+                  <img
+                    src="/images/events/origin-brew.png"
+                    alt="Origin Open Trip"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 h-[58%] bg-[#2c4330]/88 px-1.5 sm:px-2.5 py-1.5 sm:py-2 flex flex-col justify-between text-center text-white">
+                    <span className="font-editorial text-[8px] sm:text-[13px] uppercase tracking-[0.06em] leading-tight mt-0.5">
+                      ORIGIN OPEN TRIP
+                    </span>
+                    <span className="border-t border-white/35 pt-0.5 sm:pt-1 text-[6.5px] sm:text-[10px] uppercase tracking-[0.12em] text-[#ebe0be]">
+                      MANGLAYANG
+                    </span>
+                  </div>
                 </div>
-              </div>
 
-              {/* 3. Top-Right Small Card */}
-              <div className="absolute top-[19%] right-[5%] w-[29%] aspect-square overflow-hidden shadow-md transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1">
-                <img
-                  src="/images/events/post-harvest-lab.png"
-                  alt="Fermentation Lab"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-x-0 bottom-0 h-[62%] bg-[#2c4330]/88 px-1.5 py-1.5 flex flex-col justify-between text-center text-white">
-                  <span className="font-editorial text-[8px] sm:text-[10px] uppercase tracking-[0.05em] leading-tight">
-                    LAB FERMENTATION
-                  </span>
-                  <span className="border-t border-white/30 pt-0.5 text-[7px] sm:text-[8.5px] uppercase tracking-[0.12em] text-[#ebe0be]">
-                    BKR 155
-                  </span>
+                {/* Card 3: Bottom-Right (fans out to +120px, +13% on desktop / +64px, +13% on mobile) */}
+                <div className="events-callout-card events-callout-card--3 aspect-square">
+                  <img
+                    src="/images/news-3.jpg"
+                    alt="Private Charter"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 h-[56%] bg-[#7a2f00]/88 px-1.5 sm:px-2 py-1 sm:py-1.5 flex flex-col justify-between text-center text-white">
+                    <span className="font-editorial text-[7.5px] sm:text-[12px] uppercase tracking-[0.06em] leading-tight mt-0.5">
+                      PRIVATE CHARTER
+                    </span>
+                    <span className="border-t border-white/35 pt-0.5 sm:pt-1 text-[6px] sm:text-[9.5px] uppercase tracking-[0.12em] text-white/90">
+                      MAX 3 GUESTS
+                    </span>
+                  </div>
                 </div>
-              </div>
 
-              {/* 4. Bottom-Right Card */}
-              <div className="absolute bottom-[5%] right-[1%] w-[37%] aspect-square overflow-hidden shadow-lg transition-transform duration-500 group-hover:translate-x-1 group-hover:translate-y-1">
-                <img
-                  src="/images/news-3.jpg"
-                  alt="Private Charter"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-x-0 bottom-0 h-[56%] bg-[#7a2f00]/88 px-2 py-1.5 flex flex-col justify-between text-center text-white">
-                  <span className="font-editorial text-[9px] sm:text-[12px] uppercase tracking-[0.06em] leading-tight mt-0.5">
-                    PRIVATE CHARTER
-                  </span>
-                  <span className="border-t border-white/35 pt-1 text-[7.5px] sm:text-[9.5px] uppercase tracking-[0.12em] text-white/90">
-                    MAX 3 GUESTS
-                  </span>
+                {/* Card 4: Bottom-Left (fans out to -100px, +80px on desktop / -50px, +40px on mobile) */}
+                <div className="events-callout-card events-callout-card--4 aspect-square">
+                  <img
+                    src="/images/events/post-harvest-sorting.png"
+                    alt="Post Harvest Basic Class"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 h-[56%] bg-[#7a2f00]/86 px-1.5 sm:px-2.5 py-1.5 sm:py-2 flex flex-col justify-between text-center text-white">
+                    <span className="font-editorial text-[8px] sm:text-[13px] uppercase tracking-[0.06em] leading-tight mt-0.5">
+                      POST HARVEST CLASS
+                    </span>
+                    <span className="border-t border-white/35 pt-0.5 sm:pt-1 text-[6.5px] sm:text-[10px] uppercase tracking-[0.12em] text-white/90">
+                      BASIC LEVEL
+                    </span>
+                  </div>
                 </div>
-              </div>
 
-              {/* 5. Center-Front Hero Card (Primary Focus) */}
-              <div className="absolute top-[11%] left-[24%] w-[57%] aspect-square overflow-hidden shadow-[0_18px_42px_rgba(20,34,23,0.3)] z-20 transition-transform duration-500 group-hover:scale-[1.02]">
-                <img
-                  src="/images/events/origin-highland.png"
-                  alt="Coffee Origin Experience"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-x-0 bottom-0 h-[54%] bg-[#2c4330]/90 px-3 sm:px-5 py-2.5 sm:py-4 flex flex-col justify-between text-center text-white">
-                  <span className="font-editorial text-[13px] sm:text-[19px] uppercase tracking-[0.06em] leading-[1.2] mt-0.5">
-                    COFFEE ORIGIN EXPERIENCE
-                  </span>
-                  <span className="border-t border-white/35 pt-1.5 sm:pt-2 text-[9px] sm:text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[#ebe0be]">
-                    OPEN &amp; PRIVATE
-                  </span>
+                {/* Card 5: Top-Right Small Card (fans out to +84px, +36px on desktop / +40px, +10px on mobile) */}
+                <div className="events-callout-card events-callout-card--5 aspect-square">
+                  <img
+                    src="/images/events/post-harvest-lab.png"
+                    alt="Fermentation Lab"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 h-[62%] bg-[#2c4330]/88 px-1 sm:px-1.5 py-1 sm:py-1.5 flex flex-col justify-between text-center text-white">
+                    <span className="font-editorial text-[6.5px] sm:text-[10px] uppercase tracking-[0.05em] leading-tight">
+                      LAB CLASS
+                    </span>
+                    <span className="border-t border-white/30 pt-0.5 text-[5.5px] sm:text-[8.5px] uppercase tracking-[0.1em] text-[#ebe0be]">
+                      BKR 155
+                    </span>
+                  </div>
                 </div>
               </div>
-            </Link>
+            </div>
           </div>
 
           {/* RIGHT: Editorial Heading + Description + VIEW EVENTS CTA */}
@@ -496,9 +525,14 @@ export function HomeV2Client() {
             </p>
             <Link
               href="/events"
-              className="mt-6 sm:mt-7 inline-flex items-center justify-center px-7 py-3.5 bg-[#345039] hover:bg-[#bd4800] text-white text-[12px] font-bold uppercase tracking-[0.16em] transition-colors"
+              className="btn-slide-arrow mt-6 sm:mt-7 bg-[#345039] hover:bg-[#bd4800] text-white text-[12px] font-bold uppercase tracking-[0.16em]"
             >
-              {pick("LIHAT EVENT", "VIEW EVENTS")}
+              <span>{pick("LIHAT EVENT", "VIEW EVENTS")}</span>
+              <ArrowRight
+                className="btn-slide-arrow__icon w-[18px] h-[18px]"
+                strokeWidth={2}
+                aria-hidden="true"
+              />
             </Link>
           </div>
         </div>
@@ -546,9 +580,14 @@ export function HomeV2Client() {
                 </p>
                 <Link
                   href={slide.href}
-                  className="mt-6 inline-flex items-center justify-center px-7 py-3 border border-white text-white hover:bg-white hover:text-[#171513] text-[12px] font-bold uppercase tracking-[0.16em] transition-colors"
+                  className="btn-slide-arrow btn-slide-arrow--inverse mt-6 border-2 border-white bg-transparent text-white hover:bg-white hover:text-[#171513] text-[12px] font-bold uppercase tracking-[0.16em]"
                 >
-                  {pick(slide.ctaId, slide.ctaEn)}
+                  <span>{pick(slide.ctaId, slide.ctaEn)}</span>
+                  <ArrowRight
+                    className="btn-slide-arrow__icon w-[18px] h-[18px]"
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  />
                 </Link>
               </div>
             </div>

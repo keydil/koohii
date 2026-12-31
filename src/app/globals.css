@@ -187,6 +187,191 @@ body {
   animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+/* Colombia-style Coffee Events 5-Card Fan-Out Collage Animation */
+.events-callout-images {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 240px;
+  max-width: 100%;
+  margin: 24px auto;
+}
+
+.events-callout-centered {
+  position: relative;
+  width: 140px;
+}
+
+.events-callout-card {
+  position: absolute;
+  overflow: hidden;
+  z-index: 1;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.5s cubic-bezier(0.29, 0.65, 0.58, 1),
+    transform 2.5s cubic-bezier(0.39, 0.68, 0.29, 1) 0.5s,
+    box-shadow 1.2s ease-out 0.3s;
+}
+
+.events-callout-card--1 {
+  position: relative;
+  width: 100%;
+  margin: 40px auto;
+  z-index: 2;
+  box-shadow: 0 4px 12px rgba(20, 34, 23, 0.12);
+}
+
+.events-callout-card--2 {
+  left: 0;
+  top: 40px;
+  width: 90px;
+}
+
+.events-callout-card--3 {
+  right: 0;
+  bottom: 40px;
+  width: 82px;
+}
+
+.events-callout-card--4 {
+  left: 0;
+  bottom: 40px;
+  width: 100px;
+}
+
+.events-callout-card--5 {
+  right: 0;
+  top: 40px;
+  width: 58px;
+}
+
+.events-callout-images.is-visible .events-callout-card {
+  opacity: 1;
+}
+
+.events-callout-images.is-visible .events-callout-card--1 {
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+.events-callout-images.is-visible .events-callout-card--2 {
+  transform: translate3d(-64px, -30px, 0);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+.events-callout-images.is-visible .events-callout-card--3 {
+  transform: translate3d(64px, 13%, 0);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+.events-callout-images.is-visible .events-callout-card--4 {
+  transform: translate3d(-50px, 40px, 0);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+.events-callout-images.is-visible .events-callout-card--5 {
+  transform: translate3d(40px, 10px, 0);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+}
+
+@media only screen and (min-width: 590px) {
+  .events-callout-images {
+    width: 450px;
+    margin: 36px auto;
+  }
+
+  .events-callout-centered {
+    width: 280px;
+  }
+
+  .events-callout-card--2 {
+    width: 180px;
+  }
+
+  .events-callout-card--3 {
+    width: 160px;
+  }
+
+  .events-callout-card--4 {
+    width: 200px;
+  }
+
+  .events-callout-card--5 {
+    width: 112px;
+  }
+
+  .events-callout-images.is-visible .events-callout-card--2 {
+    transform: translate3d(-128px, -40px, 0);
+  }
+
+  .events-callout-images.is-visible .events-callout-card--3 {
+    transform: translate3d(120px, 13%, 0);
+  }
+
+  .events-callout-images.is-visible .events-callout-card--4 {
+    transform: translate3d(-100px, 80px, 0);
+  }
+
+  .events-callout-images.is-visible .events-callout-card--5 {
+    transform: translate3d(84px, 36px, 0);
+  }
+}
+
+/* Colombia-style Hover Arrow Slide-In Buttons (VIEW ALL, VIEW EVENTS, BUY NOW, SHOP NOW) */
+.btn-slide-arrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 13px 26px;
+  transition:
+    padding-right 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.btn-slide-arrow--inverse {
+  transition:
+    padding-right 0.4s ease,
+    background-color 0.4s ease,
+    color 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.btn-slide-arrow__icon {
+  position: absolute;
+  right: -28px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    right 0.3s ease,
+    opacity 0.25s ease;
+}
+
+.btn-slide-arrow--inverse .btn-slide-arrow__icon {
+  transition:
+    right 0.4s ease,
+    opacity 0.3s ease;
+}
+
+.btn-slide-arrow:hover {
+  padding-right: 54px;
+}
+
+.btn-slide-arrow:hover .btn-slide-arrow__icon {
+  right: 18px;
+  opacity: 1;
+}
+
+.btn-slide-arrow:active {
+  opacity: 0.72;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-zoom,
   .animate-hero-up,
@@ -195,5 +380,11 @@ body {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+  .events-callout-card,
+  .btn-slide-arrow,
+  .btn-slide-arrow__icon {
+    transition: none !important;
+    opacity: 1 !important;
   }
 }
