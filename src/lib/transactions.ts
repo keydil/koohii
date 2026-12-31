@@ -5,8 +5,11 @@ export type TransactionKind = "shop" | "event";
 export type TransactionPaymentMethod = "qris" | "bank_transfer";
 export type TransactionDeliveryMethod = "pickup" | "instant" | "ekspedisi";
 export type TransactionStatus =
+  | "awaiting_shipping"
+  | "awaiting_payment"
   | "pending_verification"
   | "verified"
+  | "rejected"
   | "processing"
   | "completed"
   | "cancelled";
@@ -15,12 +18,15 @@ export interface TransactionRecord {
   orderCode: string;
   kind: TransactionKind;
   status: TransactionStatus;
+  rejectionReason?: string;
   createdAt: string;
 
   customerName: string;
   whatsapp: string;
   email?: string;
   deliveryMethod?: TransactionDeliveryMethod;
+  shippingLabel?: string;
+  shippingCost?: number;
   city?: string;
   address?: string;
   notes?: string;

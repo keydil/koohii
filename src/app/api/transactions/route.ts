@@ -6,6 +6,7 @@ import type {
   TransactionKind,
   TransactionPaymentMethod,
   TransactionRecord,
+  TransactionStatus,
 } from "@/lib/transactions";
 import type { BagItem } from "@/components/CartContext";
 import type { EventBookingDraft } from "@/data/eventsData";
@@ -29,15 +30,18 @@ interface IncomingPayload {
   whatsapp: string;
   email?: string;
   deliveryMethod?: TransactionDeliveryMethod;
+  shippingLabel?: string;
+  shippingCost?: number;
   city?: string;
   address?: string;
   notes?: string;
   items?: BagItem[];
   eventDetails?: EventBookingDraft | null;
   subtotal: number;
-  paymentMethod: TransactionPaymentMethod;
+  paymentMethod?: TransactionPaymentMethod;
   selectedBank?: string;
   senderName?: string;
+  awaitingShipping?: boolean;
 }
 
 function generateOrderCode(kind: TransactionKind): string {
@@ -96,10 +100,25 @@ export async function POST(req: NextRequest) {
       paymentMethod === "bank_transfer" ? String(payload.selectedBank || "BCA").trim() : undefined;
     const deliveryMethod: TransactionDeliveryMethod | undefined =
       kind === "shop" ? payload.deliveryMethod || "pickup" : undefined;
+    const shippingCost =
+      kind === "shop" && deliveryMethod !== "pickup"
+        ? Math.max(0, Number(payload.shippingCost || 0))
+        : 0;
+    const shippingLabel =
+      kind === "shop" && deliveryMethod !== "pickup"
+        ? String(payload.shippingLabel || "").trim() || undefined
+        : undefined;
     const items: BagItem[] = Array.isArray(payload.items) ? payload.items : [];
     const eventDetails: EventBookingDraft | null =
       kind === "event" && payload.eventDetails ? payload.eventDetails : null;
     const subtotal = Number(payload.subtotal || 0);
+    const isAwaitingShipping =
+      kind === "shop" &&
+      deliveryMethod !== "pickup" &&
+      (Boolean(payload.awaitingShipping) || !(proofFile instanceof File) || proofFile.size === 0);
+    const initialStatus: TransactionStatus = isAwaitingShipping
+      ? "awaiting_shipping"
+      : "pending_verification";
 
     if (!customerName || whatsapp.replace(/\D/g, "").length < 9) {
       return NextResponse.json(
@@ -122,22 +141,24 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    if (!(proofFile instanceof File) || proofFile.size === 0) {
+    const hasProofFile = proofFile instanceof File && proofFile.size > 0;
+
+    if (!isAwaitingShipping && !hasProofFile) {
       return NextResponse.json(
         { ok: false, error: "Bukti pembayaran wajib diunggah." },
         { status: 400 }
       );
     }
 
-    if (proofFile.size > MAX_PROOF_BYTES) {
+    if (hasProofFile && proofFile.size > MAX_PROOF_BYTES) {
       return NextResponse.json(
         { ok: false, error: "Ukuran file bukti pembayaran maksimal 5 MB." },
         { status: 400 }
       );
     }
 
-    const mimeType = proofFile.type || "application/octet-stream";
-    if (!ALLOWED_MIME_TYPES.has(mimeType) && !mimeType.startsWith("image/")) {
+    const mimeType = hasProofFile ? proofFile.type || "application/octet-stream" : "";
+    if (hasProofFile && !ALLOWED_MIME_TYPES.has(mimeType) && !mimeType.startsWith("image/")) {
       return NextResponse.json(
         { ok: false, error: "Format bukti bayar harus berupa gambar (JPG/PNG/WebP) atau PDF." },
         { status: 400 }
@@ -146,8 +167,8 @@ export async function POST(req: NextRequest) {
 
     const orderCode = generateOrderCode(kind);
     const createdAt = new Date().toISOString();
-    const proofIsPdf = mimeType === "application/pdf";
-    const safeFileName = sanitizeFilename(proofFile.name || "bukti-bayar.jpg");
+    const proofIsPdf = hasProofFile ? mimeType === "application/pdf" : false;
+    const safeFileName = hasProofFile ? sanitizeFilename(proofFile.name || "bukti-bayar.jpg") : "";
 
     let proofUrl: string | null = null;
     let proofPath: string | null = null;
@@ -156,41 +177,45 @@ export async function POST(req: NextRequest) {
     const supabase = getSupabaseAdmin();
 
     if (supabase) {
-      const arrayBuf = await proofFile.arrayBuffer();
-      const buffer = Buffer.from(arrayBuf);
-      proofPath = `${orderCode}/${Date.now()}-${safeFileName}`;
+      if (hasProofFile) {
+        const arrayBuf = await proofFile.arrayBuffer();
+        const buffer = Buffer.from(arrayBuf);
+        proofPath = `${orderCode}/${Date.now()}-${safeFileName}`;
 
-      const { error: uploadErr } = await supabase.storage
-        .from(PAYMENT_PROOFS_BUCKET)
-        .upload(proofPath, buffer, {
-          contentType: mimeType,
-          upsert: true,
-        });
+        const { error: uploadErr } = await supabase.storage
+          .from(PAYMENT_PROOFS_BUCKET)
+          .upload(proofPath, buffer, {
+            contentType: mimeType,
+            upsert: true,
+          });
 
-      if (uploadErr) {
-        console.error("[Supabase Storage Upload Error]", uploadErr);
-        return NextResponse.json(
-          {
-            ok: false,
-            error: `Gagal mengunggah bukti pembayaran ke server (${uploadErr.message}).`,
-          },
-          { status: 500 }
-        );
+        if (uploadErr) {
+          console.error("[Supabase Storage Upload Error]", uploadErr);
+          return NextResponse.json(
+            {
+              ok: false,
+              error: `Gagal mengunggah bukti pembayaran ke server (${uploadErr.message}).`,
+            },
+            { status: 500 }
+          );
+        }
+
+        const { data: pubData } = supabase.storage
+          .from(PAYMENT_PROOFS_BUCKET)
+          .getPublicUrl(proofPath);
+        proofUrl = pubData.publicUrl;
       }
-
-      const { data: pubData } = supabase.storage
-        .from(PAYMENT_PROOFS_BUCKET)
-        .getPublicUrl(proofPath);
-      proofUrl = pubData.publicUrl;
 
       const { error: insertErr } = await supabase.from("transactions").insert({
         order_code: orderCode,
         kind,
-        status: "pending_verification",
+        status: initialStatus,
         customer_name: customerName,
         whatsapp,
         email: email || null,
         delivery_method: deliveryMethod || null,
+        shipping_label: shippingLabel || null,
+        shipping_cost: shippingCost,
         city: city || null,
         address: address || null,
         notes: notes || null,
@@ -202,7 +227,7 @@ export async function POST(req: NextRequest) {
         sender_name: senderName,
         proof_url: proofUrl,
         proof_path: proofPath,
-        proof_file_name: proofFile.name,
+        proof_file_name: hasProofFile ? proofFile.name : null,
         proof_is_pdf: proofIsPdf,
         created_at: createdAt,
       });
@@ -238,7 +263,8 @@ export async function POST(req: NextRequest) {
             `Lokasi: ${eventDetails.location}`,
           ]
         : [
-            `Pengiriman: ${getDeliveryLabel(deliveryMethod)}`,
+            `Pengiriman: ${getDeliveryLabel(deliveryMethod)}${shippingLabel ? ` (${shippingLabel})` : ""}`,
+            ...(shippingCost > 0 ? [`Ongkir: ${formatRupiah(shippingCost)}`] : []),
             ...(deliveryMethod !== "pickup" && address
               ? [`Alamat: ${address}${city ? `, ${city}` : ""}`]
               : []),
@@ -250,7 +276,7 @@ export async function POST(req: NextRequest) {
           ];
 
     const adminMessage = [
-      `*[${kind === "event" ? "PENDAFTARAN EVENT BARU" : "ORDER BARU"}] JAVANICA*`,
+      `*[${kind === "event" ? "PENDAFTARAN EVENT BARU" : isAwaitingShipping ? "ORDER BARU — HITUNG ONGKIR" : "ORDER BARU"}] JAVANICA*`,
       `Kode: *${orderCode}*`,
       "",
       `Nama: ${customerName}`,
@@ -260,23 +286,40 @@ export async function POST(req: NextRequest) {
       "",
       ...summaryLines,
       "",
-      `Total: *${formatRupiah(subtotal)}*`,
-      `Metode: ${paymentLabel}`,
-      `Pengirim: ${senderName}`,
-      `Struk & Bukti Bayar: ${receiptUrl}`,
+      isAwaitingShipping
+        ? `Subtotal Item: *${formatRupiah(subtotal)}* (+ Ongkir oleh Admin)`
+        : `Total: *${formatRupiah(subtotal)}*`,
+      ...(isAwaitingShipping
+        ? [`Status: Menunggu Konfirmasi Ongkir`]
+        : [`Metode: ${paymentLabel}`, `Pengirim: ${senderName}`]),
+      `Link Transaksi: ${receiptUrl}`,
     ].join("\n");
 
-    const customerMessage = [
-      `Halo *${customerName}*,`,
-      `Terima kasih! ${kind === "event" ? "Pendaftaran event" : "Pesanan"} & bukti pembayaran kamu di *Javanica Coffee & Roastery* sudah kami terima.`,
-      "",
-      `Kode Transaksi: *${orderCode}*`,
-      `Total: *${formatRupiah(subtotal)}* (${paymentLabel})`,
-      `Status: Menunggu Verifikasi Pembayaran`,
-      "",
-      `Lihat struk & status transaksimu kapan saja di sini:`,
-      receiptUrl,
-    ].join("\n");
+    const customerMessage = isAwaitingShipping
+      ? [
+          `Halo *${customerName}*,`,
+          `Terima kasih! Pesanan biji kopi kamu di *Javanica Coffee & Roastery* sudah kami terima.`,
+          "",
+          `Kode Pesanan: *${orderCode}*`,
+          `Kurir: ${shippingLabel || getDeliveryLabel(deliveryMethod)}`,
+          `Subtotal Item: *${formatRupiah(subtotal)}*`,
+          `Status: Menunggu Konfirmasi Ongkir`,
+          "",
+          `Tim kami akan segera menghitung ongkir dan mengirimkan link pembayaran resmi via WhatsApp.`,
+          `Cek status pesananmu kapan saja di sini:`,
+          receiptUrl,
+        ].join("\n")
+      : [
+          `Halo *${customerName}*,`,
+          `Terima kasih! ${kind === "event" ? "Pendaftaran event" : "Pesanan"} & bukti pembayaran kamu di *Javanica Coffee & Roastery* sudah kami terima.`,
+          "",
+          `Kode Transaksi: *${orderCode}*`,
+          `Total: *${formatRupiah(subtotal)}* (${paymentLabel})`,
+          `Status: Menunggu Verifikasi Pembayaran`,
+          "",
+          `Lihat struk & status transaksimu kapan saja di sini:`,
+          receiptUrl,
+        ].join("\n");
 
     const adminWa =
       process.env.ADMIN_WA_NUMBER || process.env.NEXT_PUBLIC_BRAND_WA || "";
@@ -309,12 +352,14 @@ export async function POST(req: NextRequest) {
     const transaction: TransactionRecord = {
       orderCode,
       kind,
-      status: "pending_verification",
+      status: initialStatus,
       createdAt,
       customerName,
       whatsapp,
       email: email || undefined,
       deliveryMethod,
+      shippingLabel,
+      shippingCost,
       city: city || undefined,
       address: address || undefined,
       notes: notes || undefined,
@@ -325,7 +370,7 @@ export async function POST(req: NextRequest) {
       selectedBank,
       senderName,
       proofUrl,
-      proofFileName: proofFile.name,
+      proofFileName: hasProofFile ? proofFile.name : undefined,
       proofIsPdf,
       persistedToSupabase,
       waAdminNotified: adminRes.sent,
