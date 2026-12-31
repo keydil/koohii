@@ -18,6 +18,7 @@ interface CartContextValue {
   subtotal: number;
   addItem: (item: Omit<BagItem, "qty">, qty?: number) => void;
   updateQty: (id: string, variant: string | undefined, delta: number) => void;
+  updateVariant: (id: string, oldVariant: string | undefined, newVariant: string) => void;
   removeItem: (id: string, variant?: string) => void;
   clearBag: () => void;
 }
@@ -78,6 +79,27 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     );
   };
 
+  const updateVariant = (id: string, oldVariant: string | undefined, newVariant: string) => {
+    if (oldVariant === newVariant) return;
+    setItems((prev) => {
+      const target = prev.find((i) => i.id === id && i.variant === oldVariant);
+      if (!target) return prev;
+      const existingSame = prev.find((i) => i.id === id && i.variant === newVariant);
+      if (existingSame) {
+        return prev
+          .filter((i) => !(i.id === id && i.variant === oldVariant))
+          .map((i) =>
+            i.id === id && i.variant === newVariant
+              ? { ...i, qty: i.qty + target.qty }
+              : i
+          );
+      }
+      return prev.map((i) =>
+        i.id === id && i.variant === oldVariant ? { ...i, variant: newVariant } : i
+      );
+    });
+  };
+
   const removeItem = (id: string, variant?: string) => {
     setItems((prev) => prev.filter((i) => !(i.id === id && i.variant === variant)));
   };
@@ -93,6 +115,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       subtotal,
       addItem,
       updateQty,
+      updateVariant,
       removeItem,
       clearBag,
     };

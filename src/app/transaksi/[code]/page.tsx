@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { TransactionReceiptClient } from "@/components/TransactionReceiptClient";
 
@@ -13,5 +13,9 @@ export default async function TransactionReceiptPage({
   params: Promise<{ code: string }>;
 }) {
   const { code } = await params;
-  return <TransactionReceiptClient orderCode={decodeURIComponent(code)} />;
+  return (
+    <Suspense fallback={<div className="min-h-[70vh] bg-[#f9f7f2]" />}>
+      <TransactionReceiptClient orderCode={decodeURIComponent(code)} />
+    </Suspense>
+  );
 }
