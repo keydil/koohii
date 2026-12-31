@@ -371,11 +371,11 @@ export function HomeV2Client() {
           </button>
         </div>
 
-        {/* Centered Dark Charcoal VIEW ALL CTA */}
+        {/* Centered Rimba Green -> Orange Hover VIEW ALL CTA */}
         <div className="mt-10 sm:mt-12 text-center">
           <Link
             href="/shop"
-            className="inline-flex items-center justify-center px-8 py-3.5 bg-[#1c1d1d] hover:bg-[#bd4800] text-white text-[12px] font-bold uppercase tracking-[0.16em] transition-colors"
+            className="inline-flex items-center justify-center px-8 py-3.5 bg-[#345039] hover:bg-[#bd4800] text-white text-[12px] font-bold uppercase tracking-[0.16em] transition-colors"
           >
             {pick("LIHAT SEMUA", "VIEW ALL")}
           </Link>
@@ -496,7 +496,7 @@ export function HomeV2Client() {
             </p>
             <Link
               href="/events"
-              className="mt-6 sm:mt-7 inline-flex items-center justify-center px-7 py-3.5 bg-[#1c1d1d] hover:bg-[#bd4800] text-white text-[12px] font-bold uppercase tracking-[0.16em] transition-colors"
+              className="mt-6 sm:mt-7 inline-flex items-center justify-center px-7 py-3.5 bg-[#345039] hover:bg-[#bd4800] text-white text-[12px] font-bold uppercase tracking-[0.16em] transition-colors"
             >
               {pick("LIHAT EVENT", "VIEW EVENTS")}
             </Link>
