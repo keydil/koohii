@@ -3,6 +3,7 @@ import "./globals.css";
 import { getBrandIdentity } from "@/lib/brandConfig";
 import { SITE_URL } from "@/lib/metaPixel";
 import { Header } from "@/components/Header";
+import { MainShell } from "@/components/MainShell";
 import { Footer } from "@/components/Footer";
 import { CartProvider } from "@/components/CartContext";
 import { NavigationProgressBar } from "@/components/NavigationProgressBar";
@@ -77,6 +78,12 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://api.fontshare.com/v2/css?f[]=general-sans@300,301,400,500,501,600,700&display=swap"
         />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&family=Red+Hat+Mono:wght@500;600&display=swap"
+        />
       </head>
       <body className="antialiased bg-white text-[#171513]" suppressHydrationWarning>
         <MetaPixel />
@@ -86,7 +93,7 @@ export default function RootLayout({
               <NavigationProgressBar />
               <div className="min-h-screen flex flex-col bg-white text-[#171513]">
                 <Header />
-                <main className="flex-1 pt-[76px] lg:pt-[100px]">{children}</main>
+                <MainShell>{children}</MainShell>
                 <Footer />
               </div>
             </CartProvider>
