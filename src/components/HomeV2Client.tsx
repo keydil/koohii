@@ -157,7 +157,7 @@ export function HomeV2Client() {
   };
 
   return (
-    <div className="bg-white text-[#171513]">
+    <div className="bg-[#F9F7F2] text-[#171513]">
       {/* ===================================================================== */}
       {/* SECTION 1: FULL-BLEED HERO SLIDESHOW (Under Transparent Mode 1 Header) */}
       {/* ===================================================================== */}
@@ -507,7 +507,7 @@ export function HomeV2Client() {
       {/* ===================================================================== */}
       {/* SECTION 4: ARTISAN COFFEE ROAST (Centered Narrow Brand Story)         */}
       {/* ===================================================================== */}
-      <section className="max-w-[740px] mx-auto px-5 sm:px-8 py-12 sm:py-16 lg:py-20 text-center border-t border-[#f0ece4]">
+      <section className="max-w-[740px] mx-auto px-5 sm:px-8 py-12 sm:py-16 lg:py-20 text-center border-t border-[#E5DFD3]">
         <h2 className="text-[24px] sm:text-[30px] font-extrabold uppercase tracking-[0.04em] text-[#171513]">
           {pick("ROASTERY KOPI ARTISAN BANDUNG", "ARTISAN COFFEE ROAST")}
         </h2>
