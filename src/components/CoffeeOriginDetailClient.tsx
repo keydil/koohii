@@ -1,65 +1,68 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   AlertCircle,
   ArrowLeft,
-  ArrowRight,
-  Calendar,
   Check,
-  Clock,
+  ChevronDown,
   Download,
-  MapPin,
-  MessageCircle,
-  Mountain,
-  Users,
 } from "lucide-react";
 import { PartnersSection } from "@/components/GalleriesAndPartnersSections";
 import {
   COFFEE_ORIGIN_EVENTS,
   EVENT_BOOKING_STORAGE_KEY,
   EventBookingDraft,
+  ORIGIN_FIELD_ITINERARY,
+  ORIGIN_PRIVATE_CHARTER_FEATURES,
+  ORIGIN_PRIVATE_INCLUDED,
+  ORIGIN_SESSION_FOCUS_OPTIONS,
 } from "@/data/eventsData";
 import { formatRupiah } from "@/data/javanicaContent";
-import { getBrandIdentity } from "@/lib/brandConfig";
 import { useLanguage } from "@/components/LanguageContext";
 
-function getTomorrowIso(): string {
+function getMinPrivateDateIso(): string {
   const d = new Date();
-  d.setDate(d.getDate() + 1);
+  d.setDate(d.getDate() + 5);
   return d.toISOString().split("T")[0];
 }
 
-function formatIsoDateId(iso: string): string {
+function formatIsoDateShort(iso: string): string {
   if (!iso) return "";
   const [y, m, d] = iso.split("-").map(Number);
   if (!y || !m || !d) return iso;
   const dateObj = new Date(y, m - 1, d);
-  return dateObj.toLocaleDateString("id-ID", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
+  return dateObj.toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "short",
     year: "numeric",
   });
 }
 
 export function CoffeeOriginDetailClient() {
   const router = useRouter();
-  const brand = getBrandIdentity();
+  const searchParams = useSearchParams();
   const { lang, pick } = useLanguage();
-  const minDate = useMemo(() => getTomorrowIso(), []);
+  const minDate = useMemo(() => getMinPrivateDateIso(), []);
 
   const [selectedOriginId, setSelectedOriginId] = useState(COFFEE_ORIGIN_EVENTS[0].id);
-  const [originMode, setOriginMode] = useState<"OPEN" | "PRIVATE">("OPEN");
+  const [originMode, setOriginMode] = useState<"OPEN" | "PRIVATE">(
+    searchParams.get("mode") === "private" ? "PRIVATE" : "OPEN"
+  );
   const [originOpenScheduleId, setOriginOpenScheduleId] = useState(
     COFFEE_ORIGIN_EVENTS[0].openSchedules[0].id
   );
   const [originPrivateDate, setOriginPrivateDate] = useState("");
-  const [originOpenPax, setOriginOpenPax] = useState(1);
-  const [originPrivatePax, setOriginPrivatePax] = useState(3);
+  const [sessionFocusId, setSessionFocusId] = useState(ORIGIN_SESSION_FOCUS_OPTIONS[0].id);
   const [originError, setOriginError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (searchParams.get("mode") === "private") {
+      setOriginMode("PRIVATE");
+    }
+  }, [searchParams]);
 
   const activeOrigin =
     COFFEE_ORIGIN_EVENTS.find((e) => e.id === selectedOriginId) || COFFEE_ORIGIN_EVENTS[0];
@@ -67,6 +70,10 @@ export function CoffeeOriginDetailClient() {
   const activeOriginSchedule =
     activeOrigin.openSchedules.find((s) => s.id === originOpenScheduleId) ||
     activeOrigin.openSchedules[0];
+
+  const activeFocusOption =
+    ORIGIN_SESSION_FOCUS_OPTIONS.find((f) => f.id === sessionFocusId) ||
+    ORIGIN_SESSION_FOCUS_OPTIONS[0];
 
   const handleSelectOrigin = (eventId: string) => {
     const found = COFFEE_ORIGIN_EVENTS.find((e) => e.id === eventId);
@@ -76,9 +83,9 @@ export function CoffeeOriginDetailClient() {
     setOriginError(null);
   };
 
-  const originTotal =
+  const displayRate =
     originMode === "OPEN"
-      ? activeOrigin.openPricePerPerson * originOpenPax
+      ? activeOrigin.openPricePerPerson
       : activeOrigin.privatePackagePrice;
 
   const handleApplyOrigin = () => {
@@ -87,36 +94,46 @@ export function CoffeeOriginDetailClient() {
       setOriginError(
         pick(
           "Silakan pilih tanggal pelaksanaan terlebih dahulu untuk opsi Private.",
-          "Please pick your preferred event date for the Private option."
+          "Please pick your preferred date for the Private Charter."
         )
       );
       return;
     }
 
+    const focusLabel = lang === "id" ? activeFocusOption.labelId : activeFocusOption.labelEn;
+    const defaultPax = originMode === "OPEN" ? 1 : 3;
+    const maxPax =
+      originMode === "OPEN" ? Math.min(10, activeOriginSchedule.slotsLeft) : 3;
+
     const draft: EventBookingDraft = {
       bookingType: "coffee-origin-experience",
       eventId: activeOrigin.id,
-      eventTitle: activeOrigin.name,
+      eventTitle: "Coffee Origin Experience",
       subLabel:
         originMode === "OPEN"
-          ? `OPEN (Max 10 Person) · ${originOpenPax} ${pick("orang", "pax")}`
-          : `PRIVATE (Max 3 Person) · ${originPrivatePax} ${pick("orang", "pax")}`,
+          ? `Open Trip (10 max) · 1 ${pick("orang", "guest")}`
+          : `Private Trip (Max 3) · 3 ${pick("orang", "guests")}`,
       mode: originMode,
+      sessionFocus: originMode === "PRIVATE" ? focusLabel : undefined,
       scheduledDate:
         originMode === "OPEN"
-          ? `${activeOriginSchedule.dateLabel} (${activeOriginSchedule.timeLabel}) — Jadwal JAVANICA`
-          : `${formatIsoDateId(originPrivateDate)} — Tanggal pilihan konsumen`,
-      participants: originMode === "OPEN" ? originOpenPax : originPrivatePax,
+          ? `${activeOriginSchedule.shortDate} · 06:30–17:00 WIB`
+          : `${formatIsoDateShort(originPrivateDate)} (Custom) · 06:30–17:00 WIB`,
+      participants: defaultPax,
+      maxParticipants: maxPax,
       unitPrice:
         originMode === "OPEN"
           ? activeOrigin.openPricePerPerson
           : activeOrigin.privatePackagePrice,
-      totalPrice: originTotal,
+      totalPrice:
+        originMode === "OPEN"
+          ? activeOrigin.openPricePerPerson
+          : activeOrigin.privatePackagePrice,
       pricingNote:
         originMode === "OPEN"
-          ? `${formatRupiah(activeOrigin.openPricePerPerson)} × ${originOpenPax} ${pick("orang", "pax")}`
-          : pick("Paket Private (maks. 3 orang)", "Private package (max 3 persons)"),
-      location: activeOrigin.location,
+          ? `${formatRupiah(activeOrigin.openPricePerPerson)} × 1 ${pick("orang", "guest")}`
+          : pick("Paket Private (1–3 orang)", "Private group charter (1–3 guests)"),
+      location: `${activeOrigin.shortName}, West Java`,
       image: activeOrigin.image,
     };
 
@@ -129,186 +146,208 @@ export function CoffeeOriginDetailClient() {
     router.push("/checkout?type=event");
   };
 
-  const extraPersonelWaUrl = `https://wa.me/${brand.whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent(
-    `Halo Javanica, saya tertarik ikut ${activeOrigin.name} opsi PRIVATE untuk lebih dari 3 orang. Boleh info penawaran extra personel?`
-  )}`;
+  const includedItems =
+    originMode === "PRIVATE"
+      ? lang === "id"
+        ? ORIGIN_PRIVATE_INCLUDED.id
+        : ORIGIN_PRIVATE_INCLUDED.en
+      : lang === "id"
+        ? activeOrigin.highlightsId
+        : activeOrigin.highlightsEn;
 
   return (
-    <div className="bg-[#f9f7f2]">
-      {/* Clean Top Back Bar */}
-      <div className="bg-white border-b border-[#eae3d6]">
-        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-3">
+    <div className="bg-[#f9f7f2] text-[#1e3122]">
+      <section className="pt-8 sm:pt-10 pb-14 sm:pb-16">
+        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Top Back Link */}
           <Link
             href="/events"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#f5f1e8] hover:bg-[#ece5d7] text-[12.5px] font-semibold text-[#2c4330] transition-colors"
+            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#55635a] hover:text-[#1e3122] transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>{pick("Semua Events", "All Events")}</span>
+            <ArrowLeft className="w-4 h-4" />
+            <span>{pick("Kembali ke Events", "Back to Events")}</span>
           </Link>
 
-          <Link
-            href="/events/post-harvest-processing"
-            className="text-[12.5px] font-semibold text-[#5c6961] hover:text-[#ff6002] transition-colors"
-          >
-            Post Harvest Processing →
-          </Link>
-        </div>
-      </div>
+          {/* Editorial Title + Duration Meta */}
+          <div className="mt-5 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#bd4800]">
+                WEST JAVA ORIGIN TRIP
+              </span>
+              <h1 className="font-editorial mt-1 text-[34px] sm:text-[46px] font-bold tracking-tight leading-[106%] text-[#1e3122]">
+                Coffee Origin Experience
+              </h1>
+              <span className="mt-3 block h-[2px] w-10 bg-[#bd4800]" aria-hidden="true" />
+              <p className="mt-4 text-[14.5px] sm:text-[15.5px] text-[#55635a] max-w-2xl leading-relaxed">
+                {lang === "id" ? activeOrigin.summaryId : activeOrigin.summaryEn}
+              </p>
+            </div>
 
-      <section className="py-8 sm:py-12">
-        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-7">
-            <span className="inline-flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#3f6b47]">
-              <Mountain className="w-4 h-4" />
-              <span>WEST JAVA ORIGIN TRIP</span>
-            </span>
-            <h1 className="mt-1.5 text-[28px] sm:text-[38px] font-bold uppercase leading-[110%] text-[#1e3122]">
-              COFFEE ORIGIN EXPERIENCE
-            </h1>
-          </div>
-
-          {/* Step A: Pilih Nama Event */}
-          <div className="mb-6">
-            <span className="block text-[12px] font-bold uppercase tracking-[0.1em] text-[#55635a] mb-2.5">
-              {pick("1. Pilih Nama Event", "1. Select Event Name")}
-            </span>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-              {COFFEE_ORIGIN_EVENTS.map((ev) => {
-                const active = ev.id === activeOrigin.id;
-                return (
-                  <button
-                    key={ev.id}
-                    type="button"
-                    onClick={() => handleSelectOrigin(ev.id)}
-                    className={[
-                      "group text-left rounded-2xl border p-3 transition-all cursor-pointer flex items-center gap-3.5",
-                      active
-                        ? "border-[#2c4330] bg-[#2c4330] text-white shadow-sm"
-                        : "border-[#e3dcd0] bg-white hover:border-[#2c4330]/50 text-[#1e3122]",
-                    ].join(" ")}
-                  >
-                    <img
-                      src={ev.image}
-                      alt={ev.name}
-                      className="w-16 h-16 rounded-xl object-cover shrink-0"
-                    />
-                    <div className="min-w-0">
-                      <span
-                        className={`block text-[10.5px] font-bold uppercase tracking-[0.08em] ${
-                          active ? "text-[#ff7f33]" : "text-[#3f6b47]"
-                        }`}
-                      >
-                        {ev.elevation}
-                      </span>
-                      <span className="block text-[14px] font-bold leading-snug mt-0.5 line-clamp-2">
-                        {ev.name.replace("Coffee Origin Experience — ", "")}
-                      </span>
-                      <span
-                        className={`block text-[11.5px] mt-1 tabular-nums ${
-                          active ? "text-[#ebe0be]" : "text-[#6d7871]"
-                        }`}
-                      >
-                        {pick("Mulai", "From")} {formatRupiah(ev.openPricePerPerson)}/org
-                      </span>
-                    </div>
-                  </button>
-                );
-              })}
+            <div className="hidden lg:block shrink-0 border-l border-[#dcd5c9] pl-4">
+              <span className="block text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#6d7871]">
+                {pick("DURASI", "DURATION")}
+              </span>
+              <span className="mt-0.5 block text-[13px] font-mono font-medium text-[#1e3122]">
+                {activeOrigin.duration}
+              </span>
             </div>
           </div>
 
-          {/* Selected Event Detail + Booking Configurator */}
-          <div className="grid grid-cols-1 lg:grid-cols-[1.02fr_0.98fr] gap-6 lg:gap-8 items-start">
-            {/* LEFT: Penjelasan Singkat + Harga + Download Proposal */}
-            <div className="rounded-2xl bg-white border border-[#e5ded0] overflow-hidden shadow-[0_6px_24px_rgba(30,49,34,0.04)]">
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#2c4330]">
-                <img
-                  src={activeOrigin.image}
-                  alt={activeOrigin.name}
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 text-white">
-                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#ff6002] text-white text-[10.5px] font-bold uppercase tracking-[0.08em]">
-                    {activeOrigin.elevation}
-                  </span>
-                  <h2 className="mt-2 text-[20px] sm:text-[24px] font-bold leading-tight">
-                    {activeOrigin.name}
+          {/* Wide Editorial Hero Photograph */}
+          <div className="mt-7 relative w-full aspect-[16/9] lg:aspect-[21/9] rounded-md overflow-hidden bg-[#2c4330]">
+            <img
+              src={activeOrigin.image}
+              alt={activeOrigin.name}
+              className="w-full h-full object-cover"
+            />
+          </div>
+
+          {/* 2-Column Content Split: Left Editorial Details | Right Sticky Ledger */}
+          <div className="mt-10 lg:mt-12 grid grid-cols-1 lg:grid-cols-[1.18fr_0.82fr] gap-10 lg:gap-12 items-start">
+            {/* LEFT COLUMN: Swaps between Field Itinerary (Open) & Your Private Charter (Private) */}
+            <div className="space-y-12 order-2 lg:order-1">
+              {originMode === "OPEN" ? (
+                <div>
+                  <h2 className="font-editorial text-[22px] sm:text-[26px] font-bold tracking-tight text-[#1e3122]">
+                    {pick("Rangkaian Kegiatan", "Field Itinerary")}
                   </h2>
-                </div>
-              </div>
+                  <p className="mt-1 text-[13.5px] text-[#5c6961]">
+                    {pick(
+                      "Berangkat dari Javanica Roastery Bandung dalam grup kecil (maks. 10 peserta).",
+                      "Departing from Javanica Roastery Bandung in small groups (max 10 guests)."
+                    )}
+                  </p>
 
-              <div className="p-5 sm:p-6 space-y-5">
-                <div className="flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-[#55635a]">
-                  <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="w-4 h-4 text-[#3f6b47]" />
-                    {activeOrigin.location}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Clock className="w-4 h-4 text-[#3f6b47]" />
-                    {activeOrigin.duration}
-                  </span>
+                  <div className="mt-5 border-t border-[#e3dcd0] divide-y divide-[#e3dcd0]">
+                    {ORIGIN_FIELD_ITINERARY.map((step) => (
+                      <div
+                        key={step.time}
+                        className="py-4 grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-1.5 sm:gap-5 items-baseline"
+                      >
+                        <span className="text-[12.5px] font-mono font-medium text-[#bd4800] tabular-nums">
+                          {step.time}
+                        </span>
+                        <div>
+                          <h3 className="text-[14.5px] font-bold text-[#1e3122]">
+                            {lang === "id" ? step.titleId : step.titleEn}
+                          </h3>
+                          <p className="mt-0.5 text-[13.5px] text-[#55635a] leading-relaxed">
+                            {lang === "id" ? step.descId : step.descEn}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
+              ) : (
+                <div>
+                  <h2 className="font-editorial text-[22px] sm:text-[26px] font-bold tracking-tight text-[#1e3122]">
+                    {pick("Program Private Charter", "Your Private Charter")}
+                  </h2>
+                  <p className="mt-1 text-[13.5px] text-[#5c6961]">
+                    {pick(
+                      "Perjalanan sehari penuh khusus untuk grupmu sendiri—bebas pilih tanggal, titik jemput, dan fokus sesi.",
+                      "Dedicated full-day trip for your own group—pick your date, pickup point, and tasting focus."
+                    )}
+                  </p>
 
-                <p className="text-[14.5px] leading-[165%] text-[#3d4741]">
-                  {lang === "id" ? activeOrigin.summaryId : activeOrigin.summaryEn}
+                  <div className="mt-5 border-t border-[#e3dcd0] divide-y divide-[#e3dcd0]">
+                    {ORIGIN_PRIVATE_CHARTER_FEATURES.map((feat) => (
+                      <div
+                        key={feat.labelEn}
+                        className="py-4 grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1 sm:gap-5 items-baseline"
+                      >
+                        <span className="text-[11.5px] font-bold uppercase tracking-[0.06em] text-[#bd4800]">
+                          {lang === "id" ? feat.labelId : feat.labelEn}
+                        </span>
+                        <p className="text-[13.5px] text-[#55635a] leading-relaxed">
+                          {lang === "id" ? feat.descId : feat.descEn}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Highland Origins (Static Informational List) */}
+              <div>
+                <h2 className="font-editorial text-[22px] sm:text-[26px] font-bold tracking-tight text-[#1e3122]">
+                  {pick("Pilihan Kebun Jawa Barat", "Highland Origins")}
+                </h2>
+                <p className="mt-1 text-[13.5px] text-[#5c6961]">
+                  {pick(
+                    "Tiga kebun mitra Javanica di dataran tinggi Jawa Barat sesuai musim panen.",
+                    "Each batch visits one of three West Java partner terroirs depending on harvest season."
+                  )}
                 </p>
 
-                <div className="grid grid-cols-2 gap-3 rounded-xl bg-[#f9f7f2] border border-[#eae3d6] p-4">
-                  <div>
-                    <span className="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#6d7871]">
-                      OPEN (10 Person)
-                    </span>
-                    <span className="mt-0.5 block text-[18px] sm:text-[20px] font-bold text-[#1e3122] tabular-nums">
-                      {formatRupiah(activeOrigin.openPricePerPerson)}
-                    </span>
-                    <span className="text-[11.5px] text-[#6d7871]">/ {pick("orang", "person")}</span>
-                  </div>
-                  <div className="border-l border-[#e3dcd0] pl-3.5">
-                    <span className="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#6d7871]">
-                      PRIVATE (Max 3 Person)
-                    </span>
-                    <span className="mt-0.5 block text-[18px] sm:text-[20px] font-bold text-[#ff6002] tabular-nums">
-                      {formatRupiah(activeOrigin.privatePackagePrice)}
-                    </span>
-                    <span className="text-[11.5px] text-[#6d7871]">/ {pick("paket", "package")}</span>
-                  </div>
+                <div className="mt-5 border-t border-[#e3dcd0] divide-y divide-[#e3dcd0]">
+                  {COFFEE_ORIGIN_EVENTS.map((ev) => (
+                    <div key={ev.id} className="py-4 space-y-1">
+                      <div className="flex items-baseline justify-between gap-3">
+                        <span className="text-[14.5px] font-bold text-[#1e3122]">
+                          {ev.shortName}
+                        </span>
+                        <span className="text-[12.5px] font-mono text-[#6d7871] shrink-0 tabular-nums">
+                          {ev.elevation}
+                        </span>
+                      </div>
+                      <p className="text-[13px] text-[#5c6961] leading-relaxed">
+                        {lang === "id" ? ev.varietalsId : ev.varietalsEn}
+                      </p>
+                    </div>
+                  ))}
                 </div>
+              </div>
 
-                <ul className="space-y-2">
-                  {(lang === "id" ? activeOrigin.highlightsId : activeOrigin.highlightsEn).map(
-                    (hl) => (
-                      <li
-                        key={hl}
-                        className="flex items-start gap-2.5 text-[13.5px] text-[#3d4741]"
-                      >
-                        <Check className="w-4 h-4 text-[#3f6b47] shrink-0 mt-0.5" strokeWidth={2.6} />
-                        <span>{hl}</span>
-                      </li>
-                    )
-                  )}
-                </ul>
-
-                <div className="pt-2 border-t border-[#efe9dc]">
-                  <a
-                    href={activeOrigin.proposalUrl}
-                    download
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-[#2c4330] text-[#2c4330] hover:bg-[#2c4330] hover:text-white text-[13px] font-bold transition-colors"
-                  >
-                    <Download className="w-4 h-4" />
-                    <span>{pick("Download Proposal (PDF)", "Download Proposal (PDF)")}</span>
-                  </a>
+              {/* Included Section: Swaps between Open & Private Group */}
+              <div>
+                <h2 className="font-editorial text-[22px] sm:text-[26px] font-bold tracking-tight text-[#1e3122]">
+                  {originMode === "PRIVATE"
+                    ? pick("Termasuk untuk Grupmu", "Included for Your Group")
+                    : pick("Sudah Termasuk", "Included in Your Trip")}
+                </h2>
+                <div className="mt-4 pt-4 border-t border-[#e3dcd0] grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  {includedItems.map((item) => (
+                    <div
+                      key={item}
+                      className="flex items-start gap-2.5 text-[13.5px] text-[#3d4741]"
+                    >
+                      <Check className="w-4 h-4 text-[#2c4330] shrink-0 mt-0.5" strokeWidth={2.5} />
+                      <span>{item}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
 
-            {/* RIGHT: Opsi OPEN/PRIVATE + Tanggal + Apply */}
-            <div className="rounded-2xl bg-white border border-[#e5ded0] p-5 sm:p-6 lg:p-7 shadow-[0_6px_24px_rgba(30,49,34,0.04)] space-y-6">
-              <div>
-                <span className="block text-[12px] font-bold uppercase tracking-[0.1em] text-[#55635a] mb-2.5">
-                  {pick("2. Pilih Opsi Program", "2. Choose Program Option")}
+            {/* RIGHT COLUMN: Sticky Reservation Ledger (1st on mobile right below photo, 2nd on lg+) */}
+            <aside className="order-1 lg:order-2 lg:sticky lg:top-[116px] rounded-md bg-white border border-[#dfd9cd] p-5 sm:p-6 space-y-5">
+              {/* Price Header + Bottom Hairline */}
+              <div className="border-b border-[#ebe5d9] pb-4">
+                <span className="hidden lg:block text-[11px] font-bold uppercase tracking-[0.12em] text-[#bd4800] mb-1">
+                  {originMode === "PRIVATE"
+                    ? pick("TARIF PRIVATE CHARTER", "PRIVATE CHARTER RATE")
+                    : pick("RESERVASI PROGRAM", "RESERVE EXPERIENCE")}
                 </span>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="font-editorial text-[24px] sm:text-[28px] font-bold text-[#1e3122] tabular-nums leading-none whitespace-nowrap shrink-0">
+                    {formatRupiah(displayRate)}
+                  </span>
+                  <span className="text-[12.5px] sm:text-[13px] text-[#5c6961] text-right">
+                    {originMode === "OPEN"
+                      ? pick("/ peserta (Open Trip)", "/ guest (Open Trip)")
+                      : pick("/ grup (1–3 orang)", "/ group (1–3 guests)")}
+                  </span>
+                </div>
+              </div>
+
+              {/* Trip Format Toggle: Open (10 max) | Private (Max 3) */}
+              <div>
+                <span className="hidden lg:block text-[11px] font-bold uppercase tracking-[0.08em] text-[#5c6961] mb-1.5">
+                  {pick("FORMAT TRIP", "TRIP FORMAT")}
+                </span>
+                <div className="grid grid-cols-2 gap-2.5">
                   <button
                     type="button"
                     onClick={() => {
@@ -316,29 +355,14 @@ export function CoffeeOriginDetailClient() {
                       setOriginError(null);
                     }}
                     className={[
-                      "rounded-xl p-4 border text-left transition-all cursor-pointer",
+                      "py-2.5 px-3.5 rounded-[6px] border text-[13.5px] font-semibold text-left transition-colors cursor-pointer",
                       originMode === "OPEN"
-                        ? "border-[#2c4330] bg-[#f4f7f4] ring-1 ring-[#2c4330]"
-                        : "border-[#dfd8cb] bg-white hover:border-[#2c4330]/45",
+                        ? "border-[#345039] bg-[#345039] text-white"
+                        : "border-[#cfc9bd] bg-white text-[#1e3122] hover:bg-[#f7f4ee]",
                     ].join(" ")}
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[15px] font-bold text-[#1e3122]">OPEN</span>
-                      <span className="px-2 py-0.5 rounded-full bg-[#2c4330] text-[#ebe0be] text-[10px] font-bold uppercase">
-                        10 Person
-                      </span>
-                    </div>
-                    <p className="mt-1.5 text-[12px] text-[#5c6961]">
-                      {pick(
-                        "Tanggal pelaksanaan ditentukan oleh JAVANICA.",
-                        "Event date is scheduled by JAVANICA."
-                      )}
-                    </p>
-                    <p className="mt-2 text-[14px] font-bold text-[#2c4330] tabular-nums">
-                      {formatRupiah(activeOrigin.openPricePerPerson)} / org
-                    </p>
+                    Open (10 max)
                   </button>
-
                   <button
                     type="button"
                     onClick={() => {
@@ -346,116 +370,65 @@ export function CoffeeOriginDetailClient() {
                       setOriginError(null);
                     }}
                     className={[
-                      "rounded-xl p-4 border text-left transition-all cursor-pointer",
+                      "py-2.5 px-3.5 rounded-[6px] border text-[13.5px] font-semibold text-left transition-colors cursor-pointer",
                       originMode === "PRIVATE"
-                        ? "border-[#2c4330] bg-[#f4f7f4] ring-1 ring-[#2c4330]"
-                        : "border-[#dfd8cb] bg-white hover:border-[#2c4330]/45",
+                        ? "border-[#345039] bg-[#345039] text-white"
+                        : "border-[#cfc9bd] bg-white text-[#1e3122] hover:bg-[#f7f4ee]",
                     ].join(" ")}
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[15px] font-bold text-[#1e3122]">PRIVATE</span>
-                      <span className="px-2 py-0.5 rounded-full bg-[#fff0e6] text-[#ff6002] text-[10px] font-bold uppercase">
-                        Max 3 Person
-                      </span>
-                    </div>
-                    <p className="mt-1.5 text-[12px] text-[#5c6961]">
-                      {pick(
-                        "Bebas pilih tanggal pelaksanaan sendiri.",
-                        "Choose your own preferred date."
-                      )}
-                    </p>
-                    <p className="mt-2 text-[14px] font-bold text-[#ff6002] tabular-nums">
-                      {formatRupiah(activeOrigin.privatePackagePrice)} / paket
-                    </p>
+                    Private (Max 3)
                   </button>
                 </div>
               </div>
 
-              {originMode === "OPEN" ? (
-                <div className="space-y-4">
-                  <div>
-                    <span className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.1em] text-[#55635a] mb-2.5">
-                      <Calendar className="w-4 h-4 text-[#3f6b47]" />
-                      <span>
-                        {pick(
-                          "3. Pilih Jadwal OPEN (Ditentukan oleh JAVANICA)",
-                          "3. Choose OPEN Date (Scheduled by JAVANICA)"
-                        )}
-                      </span>
-                    </span>
-                    <div className="space-y-2">
-                      {activeOrigin.openSchedules.map((sch) => {
-                        const selected = sch.id === activeOriginSchedule.id;
-                        return (
-                          <button
-                            key={sch.id}
-                            type="button"
-                            onClick={() => setOriginOpenScheduleId(sch.id)}
-                            className={[
-                              "w-full rounded-xl px-4 py-3 border text-left transition-all cursor-pointer flex items-center justify-between gap-3",
-                              selected
-                                ? "border-[#2c4330] bg-[#2c4330] text-white"
-                                : "border-[#e3dcd0] bg-[#faf8f3] hover:border-[#2c4330]/50 text-[#1e3122]",
-                            ].join(" ")}
-                          >
-                            <div>
-                              <span className="block text-[14px] font-bold">{sch.dateLabel}</span>
-                              <span
-                                className={`block text-[12px] ${
-                                  selected ? "text-[#ebe0be]" : "text-[#6d7871]"
-                                }`}
-                              >
-                                {sch.timeLabel}
-                              </span>
-                            </div>
-                            <span
-                              className={`text-[11px] font-bold px-2.5 py-1 rounded-full shrink-0 ${
-                                selected
-                                  ? "bg-[#ff6002] text-white"
-                                  : "bg-[#e7efe8] text-[#2c4330]"
-                              }`}
-                            >
-                              {pick(`Sisa ${sch.slotsLeft} slot`, `${sch.slotsLeft} slots left`)}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
+              {/* Origin Destination Select */}
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#5c6961] mb-1.5">
+                  {pick("DESTINASI KEBUN", "ORIGIN DESTINATION")}
+                </label>
+                <div className="relative">
+                  <select
+                    value={activeOrigin.id}
+                    onChange={(e) => handleSelectOrigin(e.target.value)}
+                    className="w-full appearance-none rounded-[6px] border border-[#cfc9bd] bg-white px-3.5 py-2.5 pr-9 text-[13.5px] font-medium leading-snug text-[#1e3122] focus:outline-none focus:border-[#2c4330] cursor-pointer"
+                  >
+                    {COFFEE_ORIGIN_EVENTS.map((ev) => (
+                      <option key={ev.id} value={ev.id}>
+                        {ev.shortName}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="w-4 h-4 text-[#55635a] pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
+                </div>
+              </div>
 
-                  <div className="flex items-center justify-between gap-4 pt-2">
-                    <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#2c4330]">
-                      <Users className="w-4 h-4 text-[#3f6b47]" />
-                      <span>{pick("Jumlah Peserta (maks. 10)", "Participants (max 10)")}</span>
-                    </span>
+              {/* Mode-Specific Controls */}
+              {originMode === "OPEN" ? (
+                <div>
+                  <label className="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#5c6961] mb-1.5">
+                    {pick("JADWAL BATCH", "SCHEDULED BATCH")}
+                  </label>
+                  <div className="relative">
                     <select
-                      value={originOpenPax}
-                      onChange={(e) => setOriginOpenPax(Number(e.target.value))}
-                      className="h-10 px-3 rounded-xl border border-[#dcd5c9] bg-white text-[14px] font-bold text-[#1e3122] focus:outline-none focus:border-[#2c4330]"
+                      value={activeOriginSchedule.id}
+                      onChange={(e) => setOriginOpenScheduleId(e.target.value)}
+                      className="w-full appearance-none rounded-[6px] border border-[#cfc9bd] bg-white px-3.5 py-2.5 pr-9 text-[13.5px] font-medium leading-snug text-[#1e3122] focus:outline-none focus:border-[#2c4330] cursor-pointer"
                     >
-                      {Array.from(
-                        { length: Math.min(10, activeOriginSchedule.slotsLeft) },
-                        (_, idx) => idx + 1
-                      ).map((n) => (
-                        <option key={n} value={n}>
-                          {n} {pick("Orang", n > 1 ? "Persons" : "Person")}
+                      {activeOrigin.openSchedules.map((sch) => (
+                        <option key={sch.id} value={sch.id}>
+                          {sch.shortDate} —{" "}
+                          {pick(`sisa ${sch.slotsLeft} slot`, `${sch.slotsLeft} seats left`)}
                         </option>
                       ))}
                     </select>
+                    <ChevronDown className="w-4 h-4 text-[#55635a] pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
                   </div>
                 </div>
               ) : (
-                <div className="space-y-4">
+                <>
                   <div>
-                    <label className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.1em] text-[#55635a] mb-2">
-                      <Calendar className="w-4 h-4 text-[#ff6002]" />
-                      <span>
-                        {pick(
-                          "3. Pilih Tanggal Pelaksanaan (Konsumen)",
-                          "3. Choose Preferred Date (Customer)"
-                        )}{" "}
-                        <span className="text-[#ff6002]">*</span>
-                      </span>
+                    <label className="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#5c6961] mb-1.5">
+                      {pick("TANGGAL PILIHAN", "PREFERRED DATE")}
                     </label>
                     <input
                       type="date"
@@ -465,82 +438,91 @@ export function CoffeeOriginDetailClient() {
                         setOriginPrivateDate(e.target.value);
                         setOriginError(null);
                       }}
-                      className="w-full h-11 px-3.5 rounded-xl border border-[#dcd5c9] bg-white text-[14px] font-medium text-[#1e3122] focus:outline-none focus:border-[#2c4330]"
+                      className="w-full rounded-[6px] border border-[#cfc9bd] bg-white px-3.5 py-2.5 text-[13.5px] font-medium leading-snug text-[#1e3122] focus:outline-none focus:border-[#2c4330]"
                     />
-                  </div>
-
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#2c4330]">
-                      <Users className="w-4 h-4 text-[#3f6b47]" />
-                      <span>{pick("Jumlah Peserta (Max 3)", "Participants (Max 3)")}</span>
-                    </span>
-                    <select
-                      value={originPrivatePax}
-                      onChange={(e) => setOriginPrivatePax(Number(e.target.value))}
-                      className="h-10 px-3 rounded-xl border border-[#dcd5c9] bg-white text-[14px] font-bold text-[#1e3122] focus:outline-none focus:border-[#2c4330]"
-                    >
-                      {[1, 2, 3].map((n) => (
-                        <option key={n} value={n}>
-                          {n} {pick("Orang", n > 1 ? "Persons" : "Person")}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div className="rounded-xl bg-[#fff8f3] border border-[#f5d8c4] p-3.5 flex flex-wrap items-center justify-between gap-3 text-[12.5px]">
-                    <span className="text-[#5c3d28]">
+                    <p className="mt-1.5 text-[12.5px] text-[#5c6961] leading-snug">
                       {pick(
-                        "Paket Private maksimal 3 orang. Butuh tambahan peserta?",
-                        "Private package covers max 3 persons. Need extra participants?"
+                        "Hari kerja atau akhir pekan · dikonfirmasi maks. 24 jam via WhatsApp.",
+                        "Weekdays or weekends · confirmed within 24h via WhatsApp."
                       )}
-                    </span>
-                    <a
-                      href={extraPersonelWaUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 font-bold text-[#ff6002] hover:underline shrink-0"
-                    >
-                      <MessageCircle className="w-3.5 h-3.5" />
-                      <span>Contact for more extra personel</span>
-                    </a>
+                    </p>
                   </div>
-                </div>
+
+                  <div>
+                    <label className="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#5c6961] mb-1.5">
+                      {pick("FOKUS SESI", "SESSION FOCUS")}
+                    </label>
+                    <div className="relative">
+                      <select
+                        value={sessionFocusId}
+                        onChange={(e) => setSessionFocusId(e.target.value)}
+                        className="w-full appearance-none rounded-[6px] border border-[#cfc9bd] bg-white px-3.5 py-2.5 pr-9 text-[13.5px] font-medium leading-snug text-[#1e3122] focus:outline-none focus:border-[#2c4330] cursor-pointer"
+                      >
+                        {ORIGIN_SESSION_FOCUS_OPTIONS.map((opt) => (
+                          <option key={opt.id} value={opt.id}>
+                            {lang === "id" ? opt.labelId : opt.labelEn}
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown className="w-4 h-4 text-[#55635a] pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
+                    </div>
+                  </div>
+                </>
               )}
 
-              <div className="pt-5 border-t border-[#efe9dc] space-y-4">
-                <div className="flex items-baseline justify-between gap-3">
-                  <div>
-                    <span className="block text-[12px] font-bold uppercase tracking-[0.08em] text-[#6d7871]">
-                      {pick("Total Biaya", "Total Fee")}
-                    </span>
-                    <span className="text-[12px] text-[#75817a]">
-                      {originMode === "OPEN"
-                        ? `${formatRupiah(activeOrigin.openPricePerPerson)} × ${originOpenPax} ${pick("orang", "pax")}`
-                        : pick("Paket Private (maks. 3 orang)", "Private package (max 3 persons)")}
-                    </span>
-                  </div>
-                  <span className="text-[24px] font-bold text-[#ff6002] tabular-nums">
-                    {formatRupiah(originTotal)}
-                  </span>
-                </div>
+              {originError && (
+                <p className="text-[12.5px] font-medium text-red-600 flex items-center gap-1.5">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>{originError}</span>
+                </p>
+              )}
 
-                {originError && (
-                  <p className="text-[12.5px] font-medium text-red-600 flex items-center gap-1.5">
-                    <AlertCircle className="w-4 h-4 shrink-0" />
-                    <span>{originError}</span>
-                  </p>
-                )}
-
+              <div className="space-y-3 pt-1">
                 <button
                   type="button"
                   onClick={handleApplyOrigin}
-                  className="w-full h-12 px-5 rounded-xl bg-[#ff6002] hover:bg-[#e85500] text-white font-bold text-[14px] uppercase tracking-[0.06em] inline-flex items-center justify-center gap-2 transition-colors shadow-xs cursor-pointer"
+                  className="w-full py-3 px-4 rounded-[6px] bg-[#345039] hover:bg-[#2c4330] text-white text-[14px] font-semibold transition-colors cursor-pointer"
                 >
-                  <span>{pick("Apply & Lanjut Transaksi", "Apply & Proceed to Payment")}</span>
-                  <ArrowRight className="w-4 h-4" />
+                  {originMode === "PRIVATE"
+                    ? pick("Lanjut ke Data Peserta", "Continue to Guest Details")
+                    : pick("Daftar Sekarang", "Reserve Spot")}
                 </button>
+
+                <div className="text-center">
+                  <a
+                    href={activeOrigin.proposalUrl}
+                    download
+                    className="inline-flex items-center justify-center gap-1.5 py-1 text-[13px] font-semibold text-[#1e3122] underline underline-offset-4 hover:text-[#bd4800] transition-colors"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>Download Proposal (PDF)</span>
+                  </a>
+                </div>
               </div>
-            </div>
+
+              {originMode === "PRIVATE" && (
+                <>
+                  <p className="text-[12.5px] text-[#5c6961] leading-relaxed">
+                    {pick(
+                      "Tarif grup berlaku untuk 1–3 peserta. Tim Javanica Bandung akan mengonfirmasi kesiapan kebun untuk tanggal pilihanmu.",
+                      "Flat group rate for 1–3 guests. Our Bandung coordinator will confirm farm availability for your chosen date."
+                    )}
+                  </p>
+
+                  <div className="pt-4 border-t border-[#ebe5d9]">
+                    <Link
+                      href="/events/custom-group-charter"
+                      className="inline-block text-[13px] font-semibold text-[#bd4800] hover:text-[#2c4330] underline underline-offset-4 transition-colors"
+                    >
+                      {pick(
+                        "Berangkat 4+ orang? Request Custom Group Charter →",
+                        "Traveling with 4+ guests? Request Custom Group Charter →"
+                      )}
+                    </Link>
+                  </div>
+                </>
+              )}
+            </aside>
           </div>
         </div>
       </section>

@@ -1,37 +1,38 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Calendar,
-  Check,
-  Download,
-  GraduationCap,
-  MapPin,
-  Users,
-} from "lucide-react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { ArrowLeft, Check, ChevronDown, Download } from "lucide-react";
 import { PartnersSection } from "@/components/GalleriesAndPartnersSections";
 import {
   EVENT_BOOKING_STORAGE_KEY,
   EventBookingDraft,
   POST_HARVEST_LEVELS,
+  POST_HARVEST_MODULES,
 } from "@/data/eventsData";
 import { formatRupiah } from "@/data/javanicaContent";
 import { useLanguage } from "@/components/LanguageContext";
 
 export function PostHarvestDetailClient() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { lang, pick } = useLanguage();
 
-  const [selectedLevelId, setSelectedLevelId] = useState<"basic" | "intermediate">("basic");
+  const [selectedLevelId, setSelectedLevelId] = useState<"basic" | "intermediate">(
+    searchParams.get("level") === "intermediate" ? "intermediate" : "basic"
+  );
   const [harvestScheduleByLevel, setHarvestScheduleByLevel] = useState<Record<string, string>>({
     basic: POST_HARVEST_LEVELS[0].openSchedules[0].id,
     intermediate: POST_HARVEST_LEVELS[1].openSchedules[0].id,
   });
-  const [harvestPax, setHarvestPax] = useState(1);
+
+  useEffect(() => {
+    const lvl = searchParams.get("level");
+    if (lvl === "basic" || lvl === "intermediate") {
+      setSelectedLevelId(lvl);
+    }
+  }, [searchParams]);
 
   const activeLevel =
     POST_HARVEST_LEVELS.find((l) => l.id === selectedLevelId) || POST_HARVEST_LEVELS[0];
@@ -40,22 +41,21 @@ export function PostHarvestDetailClient() {
     activeLevel.openSchedules.find((s) => s.id === harvestScheduleByLevel[activeLevel.id]) ||
     activeLevel.openSchedules[0];
 
-  const harvestTotal = activeLevel.pricePerPerson * harvestPax;
-
   const handleApplyPostHarvest = () => {
     const draft: EventBookingDraft = {
       bookingType: "post-harvest-processing",
       eventId: `post-harvest-${activeLevel.id}`,
       eventTitle: activeLevel.title,
-      subLabel: `OPEN Class · Level ${activeLevel.levelLabel} · ${harvestPax} ${pick("orang", "pax")}`,
+      subLabel: `OPEN Class · Level ${activeLevel.levelLabel} · 1 ${pick("orang", "seat")}`,
       mode: "OPEN",
       level: activeLevel.levelLabel as "Basic" | "Intermediate",
-      scheduledDate: `${activeHarvestSchedule.dateLabel} (${activeHarvestSchedule.timeLabel}) — Jadwal JAVANICA`,
-      participants: harvestPax,
+      scheduledDate: `${activeHarvestSchedule.shortDate} · ${activeHarvestSchedule.timeLabel}`,
+      participants: 1,
+      maxParticipants: Math.min(10, activeHarvestSchedule.slotsLeft),
       unitPrice: activeLevel.pricePerPerson,
-      totalPrice: harvestTotal,
-      pricingNote: `${formatRupiah(activeLevel.pricePerPerson)} × ${harvestPax} ${pick("orang", "pax")}`,
-      location: "Javanica Coffee & Roastery, Jl. BKR No. 155, Bandung",
+      totalPrice: activeLevel.pricePerPerson,
+      pricingNote: `${formatRupiah(activeLevel.pricePerPerson)} × 1 ${pick("orang", "seat")}`,
+      location: "Javanica Roastery, Bandung",
       image: activeLevel.image,
     };
 
@@ -69,274 +69,250 @@ export function PostHarvestDetailClient() {
   };
 
   return (
-    <div className="bg-[#f9f7f2]">
-      {/* Clean Top Back Bar */}
-      <div className="bg-white border-b border-[#eae3d6]">
-        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-3">
+    <div className="bg-[#f9f7f2] text-[#1e3122]">
+      <section className="pt-8 sm:pt-10 pb-14 sm:pb-16">
+        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Top Back Link */}
           <Link
             href="/events"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#f5f1e8] hover:bg-[#ece5d7] text-[12.5px] font-semibold text-[#2c4330] transition-colors"
+            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#55635a] hover:text-[#1e3122] transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>{pick("Semua Events", "All Events")}</span>
+            <ArrowLeft className="w-4 h-4" />
+            <span>{pick("Kembali ke Events", "Back to Events")}</span>
           </Link>
 
-          <Link
-            href="/events/coffee-origin-experience"
-            className="text-[12.5px] font-semibold text-[#5c6961] hover:text-[#ff6002] transition-colors"
-          >
-            Coffee Origin Experience →
-          </Link>
-        </div>
-      </div>
-
-      <section className="py-8 sm:py-12">
-        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-7">
+          {/* Editorial Title + Schedule Meta */}
+          <div className="mt-5 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div>
-              <span className="inline-flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#3f6b47]">
-                <GraduationCap className="w-4 h-4" />
-                <span>OPEN CLASS · JADWAL JAVANICA</span>
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#bd4800]">
+                COFFEE PROCESSING CLASS
               </span>
-              <h1 className="mt-1.5 text-[28px] sm:text-[38px] font-bold uppercase leading-[110%] text-[#1e3122]">
-                POST HARVEST PROCESSING{" "}
-                <span className="text-[#ff6002]">(OPEN)</span>
+              <h1 className="font-editorial mt-1 text-[34px] sm:text-[46px] font-bold tracking-tight leading-[106%] text-[#1e3122]">
+                Post Harvest Processing (Open)
               </h1>
+              <span className="mt-3 block h-[3px] w-10 bg-[#bd4800]" aria-hidden="true" />
+              <p className="mt-4 text-[14.5px] sm:text-[15.5px] text-[#55635a] max-w-xl leading-relaxed">
+                {lang === "id" ? activeLevel.summaryId : activeLevel.summaryEn}
+              </p>
             </div>
 
-            <a
-              href="/proposals/proposal-post-harvest-processing.pdf"
-              download
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#2c4330] bg-white text-[#2c4330] hover:bg-[#2c4330] hover:text-white text-[13px] font-bold transition-colors"
-            >
-              <Download className="w-4 h-4" />
-              <span>{pick("Download Proposal (PDF)", "Download Proposal (PDF)")}</span>
-            </a>
+            <div className="hidden lg:block lg:text-right shrink-0">
+              <span className="block text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#75817a]">
+                {pick("JADWAL & LOKASI", "SCHEDULE & VENUE")}
+              </span>
+              <span className="mt-0.5 block text-[13px] font-mono font-semibold text-[#1e3122]">
+                {lang === "id" ? activeLevel.durationId : activeLevel.durationEn}
+              </span>
+            </div>
           </div>
 
-          {/* Step 1: Pilih Level Basic / Intermediate */}
-          <div className="mb-6">
-            <span className="block text-[12px] font-bold uppercase tracking-[0.1em] text-[#55635a] mb-2.5">
-              {pick("1. Pilih Level Kelas", "1. Choose Class Level")}
-            </span>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {POST_HARVEST_LEVELS.map((lvl) => {
-                const active = lvl.id === activeLevel.id;
-                return (
-                  <button
-                    key={lvl.id}
-                    type="button"
-                    onClick={() => setSelectedLevelId(lvl.id)}
-                    className={[
-                      "rounded-2xl p-5 sm:p-6 border text-left transition-all cursor-pointer",
-                      active
-                        ? "border-[#2c4330] bg-[#2c4330] text-white shadow-md"
-                        : "border-[#e3dcd0] bg-white hover:border-[#2c4330]/50 text-[#1e3122]",
-                    ].join(" ")}
-                  >
-                    <div className="flex items-center justify-between gap-3">
-                      <span
-                        className={`px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-[0.08em] ${
-                          active ? "bg-[#ff6002] text-white" : "bg-[#2c4330] text-[#ebe0be]"
-                        }`}
-                      >
-                        OPEN · {lvl.levelLabel}
+          {/* Wide Editorial Hero Photograph */}
+          <div className="mt-7 relative w-full aspect-[16/9] lg:aspect-[21/9] rounded-xl overflow-hidden bg-[#2c4330] shadow-sm">
+            <img
+              src={activeLevel.image}
+              alt={activeLevel.title}
+              className="w-full h-full object-cover"
+            />
+          </div>
+
+          {/* 2-Column Content Split: Left Modules & Levels | Right Sticky Seat Card */}
+          <div className="mt-10 lg:mt-12 grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-12 items-start">
+            {/* LEFT COLUMN: Workshop Modules, Class Levels, Included (2nd on mobile, 1st on lg+) */}
+            <div className="space-y-12 order-2 lg:order-1">
+              {/* Workshop Modules */}
+              <div>
+                <h2 className="font-editorial text-[22px] sm:text-[26px] font-bold tracking-tight text-[#1e3122]">
+                  {pick("Modul Praktik", "Workshop Modules")}
+                </h2>
+                <p className="mt-1 text-[13.5px] text-[#5c6961]">
+                  {pick(
+                    "Sesi laboratorium praktik dengan kuota maksimal 10 peserta per batch di Javanica Bandung.",
+                    "Practical lab sessions capped at 10 participants per batch at Javanica Bandung."
+                  )}
+                </p>
+
+                <div className="mt-5 border-t border-[#e3dcd0] divide-y divide-[#e3dcd0]">
+                  {POST_HARVEST_MODULES.map((mod) => (
+                    <div
+                      key={mod.time}
+                      className="py-4 grid grid-cols-1 sm:grid-cols-[100px_1fr] gap-1.5 sm:gap-5 items-baseline"
+                    >
+                      <span className="text-[12px] font-mono font-bold text-[#bd4800]">
+                        {mod.time}
                       </span>
-                      <span
-                        className={`text-[18px] sm:text-[20px] font-bold tabular-nums ${
-                          active ? "text-[#ff7f33]" : "text-[#2c4330]"
-                        }`}
-                      >
-                        {formatRupiah(lvl.pricePerPerson)}
-                        <span className="text-[12px] font-normal opacity-80"> /org</span>
-                      </span>
+                      <div>
+                        <h3 className="text-[14.5px] font-bold text-[#1e3122]">
+                          {lang === "id" ? mod.titleId : mod.titleEn}
+                        </h3>
+                        <p className="mt-0.5 text-[13.5px] text-[#55635a] leading-relaxed">
+                          {lang === "id" ? mod.descId : mod.descEn}
+                        </p>
+                      </div>
                     </div>
-
-                    <h2 className="mt-3 text-[20px] sm:text-[22px] font-bold leading-snug">
-                      {lvl.title}
-                    </h2>
-                    <p
-                      className={`mt-1.5 text-[13.5px] leading-relaxed ${
-                        active ? "text-[#ebe0be]/90" : "text-[#55635a]"
-                      }`}
-                    >
-                      {lang === "id" ? lvl.summaryId : lvl.summaryEn}
-                    </p>
-                    <p
-                      className={`mt-3 text-[12px] font-semibold ${
-                        active ? "text-white/80" : "text-[#3f6b47]"
-                      }`}
-                    >
-                      {lang === "id" ? lvl.durationId : lvl.durationEn}
-                    </p>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Curriculum + JAVANICA Open Dates + Apply */}
-          <div className="grid grid-cols-1 lg:grid-cols-[1.02fr_0.98fr] gap-6 lg:gap-8 items-start">
-            <div className="rounded-2xl bg-white border border-[#e5ded0] overflow-hidden shadow-[0_6px_24px_rgba(30,49,34,0.04)]">
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#2c4330]">
-                <img
-                  src={activeLevel.image}
-                  alt={activeLevel.title}
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 text-white">
-                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#ff6002] text-white text-[10.5px] font-bold uppercase tracking-[0.08em]">
-                    OPEN CLASS · {activeLevel.levelLabel}
-                  </span>
-                  <h3 className="mt-2 text-[20px] sm:text-[24px] font-bold leading-tight">
-                    {activeLevel.title}
-                  </h3>
+                  ))}
                 </div>
               </div>
 
-              <div className="p-5 sm:p-6 space-y-5">
-                <span className="block text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#3f6b47]">
-                  {pick("MATERI YANG DIPELAJARI", "CLASS CURRICULUM")}
-                </span>
-                <ul className="space-y-2.5">
+              {/* Class Levels (Informational list matching Stitch) */}
+              <div>
+                <h2 className="font-editorial text-[22px] sm:text-[26px] font-bold tracking-tight text-[#1e3122]">
+                  {pick("Pilihan Level Kelas", "Class Levels")}
+                </h2>
+                <p className="mt-1 text-[13.5px] text-[#5c6961]">
+                  {pick(
+                    "Pilih track yang sesuai dengan kebutuhan roastery, kebun, maupun baristamu.",
+                    "Choose the track that fits your roastery, farm, or barista background."
+                  )}
+                </p>
+
+                <div className="mt-5 border-t border-[#e3dcd0] divide-y divide-[#e3dcd0]">
+                  {POST_HARVEST_LEVELS.map((lvl) => (
+                    <div key={lvl.id} className="py-4 space-y-1">
+                      <div className="flex items-baseline justify-between gap-3">
+                        <span className="text-[14.5px] font-bold text-[#1e3122]">
+                          {lvl.levelLabel} Level
+                        </span>
+                        <span className="text-[12.5px] font-mono font-medium text-[#5c6961] shrink-0 tabular-nums">
+                          {formatRupiah(lvl.pricePerPerson)}
+                          <span className="hidden sm:inline"> / {pick("org", "seat")}</span>
+                        </span>
+                      </div>
+                      <p className="text-[13px] text-[#5c6961] leading-relaxed">
+                        {lvl.id === "basic"
+                          ? pick(
+                              "Dasar proses Washed & Natural · Grading ceri, pulping, & penjemuran",
+                              "Washed & Natural fundamentals · Cherry grading, pulping, and sun-drying basics"
+                            )
+                          : pick(
+                              "Honey & Fermentasi Anaerob · Pencatatan pH/Brix & evaluasi cacat rasa",
+                              "Honey & Anaerobic fermentation · pH/Brix logging, thermal control, and defect diagnostics"
+                            )}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Included in Your Class */}
+              <div>
+                <h2 className="font-editorial text-[22px] sm:text-[26px] font-bold tracking-tight text-[#1e3122]">
+                  {pick("Sudah Termasuk", "Included in Your Class")}
+                </h2>
+                <div className="mt-4 pt-4 border-t border-[#e3dcd0] grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   {(lang === "id" ? activeLevel.curriculumId : activeLevel.curriculumEn).map(
                     (item) => (
-                      <li
+                      <div
                         key={item}
-                        className="flex items-start gap-2.5 text-[14px] text-[#3d4741]"
+                        className="flex items-start gap-2.5 text-[13.5px] text-[#3d4741]"
                       >
-                        <Check className="w-4 h-4 text-[#ff6002] shrink-0 mt-0.5" strokeWidth={2.6} />
+                        <Check className="w-4 h-4 text-[#2c4330] shrink-0 mt-0.5" strokeWidth={2.5} />
                         <span>{item}</span>
-                      </li>
+                      </div>
                     )
                   )}
-                </ul>
-
-                <div className="pt-4 border-t border-[#efe9dc] flex flex-wrap gap-4 text-[13px] text-[#55635a]">
-                  <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="w-4 h-4 text-[#3f6b47]" />
-                    Javanica Roastery, Jl. BKR No. 155, Bandung
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Users className="w-4 h-4 text-[#3f6b47]" />
-                    {pick(
-                      `Kuota ${activeLevel.quota} peserta / batch`,
-                      `Max ${activeLevel.quota} seats / batch`
-                    )}
-                  </span>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-2xl bg-white border border-[#e5ded0] p-5 sm:p-6 lg:p-7 shadow-[0_6px_24px_rgba(30,49,34,0.04)] space-y-5">
-              <div>
-                <span className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.1em] text-[#55635a] mb-2.5">
-                  <Calendar className="w-4 h-4 text-[#3f6b47]" />
-                  <span>
-                    {pick(
-                      "2. Jadwal OPEN (Ditentukan oleh JAVANICA)",
-                      "2. OPEN Dates (Scheduled by JAVANICA)"
-                    )}
-                  </span>
+            {/* RIGHT COLUMN: Sticky Seat Reservation Card (1st on mobile right below photo, 2nd on lg+) */}
+            <aside className="order-1 lg:order-2 lg:sticky lg:top-[116px] rounded-md bg-white border border-[#dfd9cd] p-5 sm:p-6 space-y-5">
+              <div className="border-b border-[#ebe5d9] pb-4">
+                <span className="hidden lg:block text-[11px] font-bold uppercase tracking-[0.12em] text-[#bd4800] mb-1">
+                  {pick("RESERVASI KELAS", "RESERVE SEAT")}
                 </span>
-                <div className="space-y-2">
-                  {activeLevel.openSchedules.map((sch) => {
-                    const selected = sch.id === activeHarvestSchedule.id;
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="font-editorial text-[24px] sm:text-[28px] font-bold text-[#1e3122] tabular-nums leading-none whitespace-nowrap shrink-0">
+                    {formatRupiah(activeLevel.pricePerPerson)}
+                  </span>
+                  <span className="text-[12.5px] sm:text-[13px] text-[#5c6961] text-right">
+                    / {pick("peserta", "seat")} ({activeLevel.levelLabel})
+                  </span>
+                </div>
+              </div>
+
+              {/* Level Toggle: Basic | Intermediate */}
+              <div>
+                <span className="hidden lg:block text-[11px] font-bold uppercase tracking-[0.08em] text-[#5c6961] mb-1.5">
+                  {pick("LEVEL KELAS", "CLASS LEVEL")}
+                </span>
+                <div className="grid grid-cols-2 gap-2.5">
+                  {POST_HARVEST_LEVELS.map((lvl) => {
+                    const active = lvl.id === activeLevel.id;
                     return (
                       <button
-                        key={sch.id}
+                        key={lvl.id}
                         type="button"
-                        onClick={() =>
-                          setHarvestScheduleByLevel((prev) => ({
-                            ...prev,
-                            [activeLevel.id]: sch.id,
-                          }))
-                        }
+                        onClick={() => setSelectedLevelId(lvl.id)}
                         className={[
-                          "w-full rounded-xl px-4 py-3 border text-left transition-all cursor-pointer flex items-center justify-between gap-3",
-                          selected
-                            ? "border-[#2c4330] bg-[#2c4330] text-white"
-                            : "border-[#e3dcd0] bg-[#faf8f3] hover:border-[#2c4330]/50 text-[#1e3122]",
+                          "py-2.5 px-3.5 rounded-[6px] border text-[13.5px] font-semibold text-left transition-colors cursor-pointer",
+                          active
+                            ? "border-[#345039] bg-[#345039] text-white"
+                            : "border-[#cfc9bd] bg-white text-[#1e3122] hover:bg-[#f7f4ee]",
                         ].join(" ")}
                       >
-                        <div>
-                          <span className="block text-[14px] font-bold">{sch.dateLabel}</span>
-                          <span
-                            className={`block text-[12px] ${
-                              selected ? "text-[#ebe0be]" : "text-[#6d7871]"
-                            }`}
-                          >
-                            {sch.timeLabel}
-                          </span>
-                        </div>
-                        <span
-                          className={`text-[11px] font-bold px-2.5 py-1 rounded-full shrink-0 ${
-                            selected
-                              ? "bg-[#ff6002] text-white"
-                              : "bg-[#e7efe8] text-[#2c4330]"
-                          }`}
-                        >
-                          {pick(`Sisa ${sch.slotsLeft} slot`, `${sch.slotsLeft} slots left`)}
-                        </span>
+                        {lvl.levelLabel}
                       </button>
                     );
                   })}
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-4">
-                <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#2c4330]">
-                  <Users className="w-4 h-4 text-[#3f6b47]" />
-                  <span>{pick("Jumlah Peserta", "Participants")}</span>
-                </span>
-                <select
-                  value={harvestPax}
-                  onChange={(e) => setHarvestPax(Number(e.target.value))}
-                  className="h-10 px-3 rounded-xl border border-[#dcd5c9] bg-white text-[14px] font-bold text-[#1e3122] focus:outline-none focus:border-[#2c4330]"
-                >
-                  {Array.from(
-                    { length: Math.min(10, activeHarvestSchedule.slotsLeft) },
-                    (_, idx) => idx + 1
-                  ).map((n) => (
-                    <option key={n} value={n}>
-                      {n} {pick("Orang", n > 1 ? "Persons" : "Person")}
-                    </option>
-                  ))}
-                </select>
+              {/* Scheduled Batch (By JAVANICA) */}
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#5c6961] mb-1.5">
+                  {pick("JADWAL BATCH", "SCHEDULED BATCH")}
+                </label>
+                <div className="relative">
+                  <select
+                    value={activeHarvestSchedule.id}
+                    onChange={(e) =>
+                      setHarvestScheduleByLevel((prev) => ({
+                        ...prev,
+                        [activeLevel.id]: e.target.value,
+                      }))
+                    }
+                    className="w-full appearance-none rounded-[6px] border border-[#cfc9bd] bg-white px-3.5 py-2.5 pr-9 text-[13.5px] font-medium leading-snug text-[#1e3122] focus:outline-none focus:border-[#2c4330] cursor-pointer"
+                  >
+                    {activeLevel.openSchedules.map((sch) => (
+                      <option key={sch.id} value={sch.id}>
+                        {sch.shortDate} — {pick(`sisa ${sch.slotsLeft} slot`, `${sch.slotsLeft} seats left`)}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="w-4 h-4 text-[#55635a] pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
+                </div>
               </div>
 
-              <div className="pt-4 border-t border-[#efe9dc] space-y-4">
-                <div className="flex items-baseline justify-between gap-3">
-                  <div>
-                    <span className="block text-[12px] font-bold uppercase tracking-[0.08em] text-[#6d7871]">
-                      {pick("Total Biaya", "Total Fee")}
-                    </span>
-                    <span className="text-[12px] text-[#75817a]">
-                      {formatRupiah(activeLevel.pricePerPerson)} × {harvestPax}{" "}
-                      {pick("orang", "pax")}
-                    </span>
-                  </div>
-                  <span className="text-[24px] font-bold text-[#ff6002] tabular-nums">
-                    {formatRupiah(harvestTotal)}
-                  </span>
-                </div>
+              <div className="pt-3 border-t border-[#ebe5d9] flex items-baseline justify-between gap-3 text-[13px]">
+                <span className="text-[#5c6961] uppercase tracking-[0.08em] text-[11px] font-bold">
+                  {pick("LOKASI", "LOCATION")}
+                </span>
+                <span className="font-medium text-[#1e3122] text-right">
+                  Javanica Roastery, Bandung
+                </span>
+              </div>
 
+              <div className="space-y-3 pt-1">
                 <button
                   type="button"
                   onClick={handleApplyPostHarvest}
-                  className="w-full h-12 px-5 rounded-xl bg-[#ff6002] hover:bg-[#e85500] text-white font-bold text-[14px] uppercase tracking-[0.06em] inline-flex items-center justify-center gap-2 transition-colors shadow-xs cursor-pointer"
+                  className="w-full py-3 px-4 rounded-[6px] bg-[#345039] hover:bg-[#2c4330] text-white text-[14px] font-semibold transition-colors cursor-pointer"
                 >
-                  <span>
-                    {pick(
-                      `Apply Kelas ${activeLevel.levelLabel}`,
-                      `Apply ${activeLevel.levelLabel} Class`
-                    )}
-                  </span>
-                  <ArrowRight className="w-4 h-4" />
+                  {pick("Daftar Kelas", "Reserve Seat")}
                 </button>
+
+                <div className="text-center">
+                  <a
+                    href={activeLevel.proposalUrl}
+                    download
+                    className="inline-flex items-center justify-center gap-1.5 py-1 text-[13px] font-semibold text-[#1e3122] underline underline-offset-4 hover:text-[#bd4800] transition-colors"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>Download Proposal (PDF)</span>
+                  </a>
+                </div>
               </div>
-            </div>
+            </aside>
           </div>
         </div>
       </section>

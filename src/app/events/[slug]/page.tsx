@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { CoffeeOriginDetailClient } from "@/components/CoffeeOriginDetailClient";
@@ -41,10 +41,18 @@ export default async function EventDetailPage({
   const { slug } = await params;
 
   if (slug === "coffee-origin-experience") {
-    return <CoffeeOriginDetailClient />;
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-[#f9f7f2]" />}>
+        <CoffeeOriginDetailClient />
+      </Suspense>
+    );
   }
   if (slug === "post-harvest-processing") {
-    return <PostHarvestDetailClient />;
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-[#f9f7f2]" />}>
+        <PostHarvestDetailClient />
+      </Suspense>
+    );
   }
 
   notFound();
