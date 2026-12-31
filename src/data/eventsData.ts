@@ -235,7 +235,7 @@ export const COFFEE_ORIGIN_EVENTS: OriginEventOption[] = [
     image: "/images/events/origin-highland.png",
     openPricePerPerson: 450000,
     privatePackagePrice: 1650000,
-    proposalUrl: "/proposals/proposal-coffee-origin-experience.pdf",
+    proposalUrl: "/proposals/Javanica_Coffee_Origin_EN.pdf",
     highlightsId: [
       "Transportasi PP dari titik kumpul Javanica Bandung (Jl. BKR 155)",
       "Tur kebun kopi & diskusi langsung bersama petani Manglayang",
@@ -288,7 +288,7 @@ export const COFFEE_ORIGIN_EVENTS: OriginEventOption[] = [
     image: "/images/events/origin-brew.png",
     openPricePerPerson: 525000,
     privatePackagePrice: 1850000,
-    proposalUrl: "/proposals/proposal-coffee-origin-experience.pdf",
+    proposalUrl: "/proposals/Javanica_Coffee_Origin_EN.pdf",
     highlightsId: [
       "Transportasi PP Bandung – Cikajang Garut",
       "Kunjungan kebun & area jemur raised-bed proses Natural",
@@ -334,7 +334,7 @@ export const COFFEE_ORIGIN_EVENTS: OriginEventOption[] = [
     image: "/images/events/origin-highland.png",
     openPricePerPerson: 450000,
     privatePackagePrice: 1650000,
-    proposalUrl: "/proposals/proposal-coffee-origin-experience.pdf",
+    proposalUrl: "/proposals/Javanica_Coffee_Origin_EN.pdf",
     highlightsId: [
       "Transportasi PP dari Jl. BKR 155 Bandung",
       "Edukasi varietas lokal & sortasi ceri bersama petani Sumedang",
@@ -392,7 +392,7 @@ export const POST_HARVEST_LEVELS: PostHarvestLevel[] = [
       "200g sample roast from your class lot",
     ],
     image: "/images/events/post-harvest-lab.png",
-    proposalUrl: "/proposals/proposal-post-harvest-processing.pdf",
+    proposalUrl: "/proposals/Javanica_Post_Harvest_EN.pdf",
     openSchedules: [
       {
         id: "phb-1",
@@ -442,7 +442,7 @@ export const POST_HARVEST_LEVELS: PostHarvestLevel[] = [
       "Blind sensory evaluation & 200g sample roast",
     ],
     image: "/images/events/post-harvest-sorting.png",
-    proposalUrl: "/proposals/proposal-post-harvest-processing.pdf",
+    proposalUrl: "/proposals/Javanica_Post_Harvest_EN.pdf",
     openSchedules: [
       {
         id: "phi-1",

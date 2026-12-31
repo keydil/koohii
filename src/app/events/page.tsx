@@ -207,7 +207,7 @@ export default function EventsListingPage() {
                     {pick("Pilih & Apply", "Reserve Spot")}
                   </Link>
                   <a
-                    href="/proposals/proposal-coffee-origin-experience.pdf"
+                    href="/proposals/Javanica_Coffee_Origin_EN.pdf"
                     download
                     className="inline-flex items-center gap-1.5 py-2 text-[13px] font-semibold text-[#1e3122] underline underline-offset-4 hover:text-[#bd4800] transition-colors whitespace-nowrap"
                   >
@@ -276,7 +276,7 @@ export default function EventsListingPage() {
                     {pick("Pilih Level & Apply", "Reserve Spot")}
                   </Link>
                   <a
-                    href="/proposals/proposal-post-harvest-processing.pdf"
+                    href="/proposals/Javanica_Post_Harvest_EN.pdf"
                     download
                     className="inline-flex items-center gap-1.5 py-2 text-[13px] font-semibold text-[#1e3122] underline underline-offset-4 hover:text-[#bd4800] transition-colors whitespace-nowrap"
                   >

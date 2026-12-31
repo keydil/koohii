@@ -302,8 +302,8 @@ export function TransactionReceiptClient({ orderCode }: { orderCode: string }) {
   });
 
   const proposalUrl = isPostHarvest
-    ? "/proposals/proposal-post-harvest-processing.pdf"
-    : "/proposals/proposal-coffee-origin-experience.pdf";
+    ? "/proposals/Javanica_Post_Harvest_EN.pdf"
+    : "/proposals/Javanica_Coffee_Origin_EN.pdf";
 
   const headerEyebrow = isRejected
     ? pick("PERLU TINDAKAN · BUKTI DITOLAK", "ACTION REQUIRED · RECEIPT DECLINED")
