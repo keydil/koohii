@@ -181,7 +181,7 @@ export function Header() {
           <Link
             href="/"
             aria-label="Javanica Coffee & Roastery Homepage"
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-0.5"
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center"
           >
             <div
               className={[
@@ -191,14 +191,6 @@ export function Header() {
             >
               <BrandMark size="header" />
             </div>
-            <span
-              className={[
-                "hidden sm:block text-[9.5px] font-semibold uppercase tracking-[0.26em] text-[#ebe0be]/85 transition-all duration-300",
-                isOverlayMode ? "opacity-90 mt-0.5" : "opacity-0 h-0 overflow-hidden",
-              ].join(" ")}
-            >
-              BANDUNG
-            </span>
           </Link>
 
           {/* RIGHT: Utility Icons (Language pill on sm+, Search, Shopping Bag) */}
