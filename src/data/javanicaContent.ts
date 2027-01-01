@@ -98,7 +98,7 @@ export const DEFAULT_BRAND: BrandIdentity = {
   instagramHandle: "javanica_coffeeroastery",
   email: "hello@javanicaroastery.id",
   copyright: "@2026 Javanica Coffee & Roastery Bandung. All Rights Reserved.",
-  logoImageUrl: "/images/javanica-logo-horizontal.png",
+  logoImageUrl: "/images/javanica-logo-horizontal-fix.png",
   storeAddress: "Jl. BKR No. 155, Cigereleng, Kec. Regol, Kota Bandung, Jawa Barat",
   storeLandmark: "Sebelah sebelum Patung Ikan BKR · Mesin Roaster & Grinder tepat di depan pintu",
   storeHours: "Senin – Sabtu · 09.00 – 18.00 WIB",
